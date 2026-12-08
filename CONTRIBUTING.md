@@ -8,7 +8,9 @@ Install the released extension from the [VS Code Marketplace](https://marketplac
 
 ## Generator
 
-Both theme JSON files and the markdown-preview CSS variables are generated from the Python package in `theme_gen/`. The project (`pyproject.toml`, `uv.lock`) lives at the repo root and needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). From the repo root:
+Both theme JSON files and the markdown-preview CSS variables are generated from the Python package in `theme_gen/`. The project (`pyproject.toml`, `uv.lock`) lives at the repo root and needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). On Windows, the recipes use PowerShell 7.5 or later (`pwsh.exe` on PATH).
+
+From the repo root:
 
 ```bash
 uv sync  # once: creates .venv from uv.lock, with theme_gen installed editable
