@@ -12,6 +12,7 @@ class BaseSection(UISection):
     def build(self, theme: Theme) -> dict[str, TCol]:
         p = theme.palette
         fg = p.foreground
+        button_bg, button_hover_bg = p.primary_button_fills
 
         return {
             "foreground": fg,
@@ -24,9 +25,7 @@ class BaseSection(UISection):
             "descriptionForeground": p.fg_muted,
             "errorForeground": p.error,
             "disabledForeground": p.fg_disabled,
-            # Text -- active uses accent_hover (darker shade) for click/press
-            # feedback, matching the button hover and editorLink.activeForeground
-            # treatment. Without this, links give no visual confirmation when pressed.
+            # Text links share the active accent with editor links.
             "textLink.foreground": p.accent,
             "textLink.activeForeground": p.accent_hover,
             "textBlockQuote.background": p.panel_bg,
@@ -35,22 +34,38 @@ class BaseSection(UISection):
             # Markdown preview alerts
             "markdownAlert.note.foreground": p.accent,
             "markdownAlert.tip.foreground": p.success,
-            "markdownAlert.important.foreground": p.secondary,
+            "markdownAlert.important.foreground": theme.syntax.type,
             "markdownAlert.warning.foreground": p.warning,
             "markdownAlert.caution.foreground": p.error,
             "textPreformat.foreground": fg,
             "textPreformat.background": p.panel_bg,
             "textSeparator.foreground": p.text_separator,
             # Button
-            "button.background": p.accent,
+            "button.background": button_bg,
             "button.foreground": p.fg_on_accent,
             "button.border": p.shadow,
-            "button.hoverBackground": p.accent_hover,
+            "button.hoverBackground": button_hover_bg,
             "button.secondaryBackground": p.btn_secondary_bg,
             "button.secondaryForeground": fg,
             # Secondary hover stays in the neutral family -- using accent blue
             # would create false primary-action affordance on Cancel/Dismiss buttons.
             "button.secondaryHoverBackground": p.border_subtle,
+            "button.secondaryBorder": p.secondary_button_border,
+            "button.separator": p.fg_on_accent.a25,
+            "checkbox.background": p.background,
+            "checkbox.foreground": fg,
+            "checkbox.border": p.secondary_button_border,
+            "checkbox.selectBackground": p.background,
+            "checkbox.selectBorder": p.accent,
+            "checkbox.disabled.background": p.panel_bg,
+            "checkbox.disabled.foreground": p.fg_disabled,
+            "radio.activeForeground": fg,
+            "radio.activeBackground": p.selection_bg,
+            "radio.activeBorder": p.accent,
+            "radio.inactiveForeground": p.fg_muted,
+            "radio.inactiveBackground": p.background,
+            "radio.inactiveBorder": p.secondary_button_border,
+            "radio.inactiveHoverBackground": p.hover_bg_neutral,
             # Input
             "input.background": p.background,
             # Input/dropdown/search borders use `border` (not `border_subtle`) so
@@ -62,21 +77,23 @@ class BaseSection(UISection):
             "input.foreground": fg,
             "input.placeholderForeground": p.fg_muted,
             "inputOption.activeBorder": p.accent,
-            "inputOption.activeBackground": p.hover_bg_neutral,
+            "inputOption.activeBackground": p.selection_bg,
             "inputOption.activeForeground": fg,
+            "inputOption.hoverBackground": p.hover_bg_neutral,
             "inputValidation.errorBackground": p.error_bg,
-            "inputValidation.errorForeground": p.error,
+            "inputValidation.errorForeground": p.validation_error_fg,
             "inputValidation.errorBorder": p.error_border,
             "inputValidation.warningBackground": p.warn_bg,
-            "inputValidation.warningForeground": p.warning,
+            "inputValidation.warningForeground": p.validation_warning_fg,
             "inputValidation.warningBorder": p.warn_border,
             "inputValidation.infoBackground": p.info_bg,
-            "inputValidation.infoForeground": p.accent,
+            "inputValidation.infoForeground": p.validation_info_fg,
             "inputValidation.infoBorder": p.info_border,
             # Dropdown (menu inherits from these)
             "dropdown.background": p.surface_elevated,
             "dropdown.border": p.border,
             "dropdown.foreground": fg,
+            "dropdown.listBackground": p.surface_elevated,
             # Scrollbar
             "scrollbar.shadow": p.shadow,
             "scrollbarSlider.background": p.scrollbar_thumb,

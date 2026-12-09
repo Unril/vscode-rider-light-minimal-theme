@@ -115,7 +115,7 @@ fun ktShowcase(result: KtResult<KtUser>, any: Any?) {
   throw last ?: IllegalStateException("failed after ${MAX_RETRIES + 1} retries")
 }
 
-// In-memory user repository with pagination support
+// In-memory user repository with filtering and counts
 class InMemoryUserRepository : KtRepository<KtUserId, KtUser> {
   private val store = mutableMapOf<KtUserId, KtUser>()
 

@@ -79,15 +79,27 @@ class TestSemanticTokenStyle:
     def test_to_dict(self) -> None:
         col = TCol("#AABBCC")
         style = SemanticTokenStyle(foreground=col, font_style=FontStyle.ITALIC)
-        d = style.to_dict()
-        assert d["foreground"] == col.hex
-        assert d["fontStyle"] == "italic"
+        assert style.to_dict() == {"foreground": col.hex, "fontStyle": "italic"}
 
     def test_to_dict_none_style(self) -> None:
         col = TCol("#112233")
         style = SemanticTokenStyle(foreground=col, font_style=FontStyle.NONE)
-        d = style.to_dict()
-        assert d["fontStyle"] == ""
+        assert style.to_dict() == {"foreground": col.hex, "fontStyle": ""}
+
+    def test_explicit_strikethrough_false_is_a_setting(self) -> None:
+        assert SemanticTokenStyle(strikethrough=False).to_dict() == {"strikethrough": False}
+
+    def test_rejects_empty_style(self) -> None:
+        with pytest.raises(ValueError, match="needs a foreground or font style"):
+            _ = SemanticTokenStyle()
+
+    def test_rejects_translucent_foreground(self) -> None:
+        with pytest.raises(ValueError, match="must be opaque"):
+            _ = SemanticTokenStyle(foreground=TCol("#AABBCC80"))
+
+    def test_rejects_mixed_font_style_and_strikethrough_flag(self) -> None:
+        with pytest.raises(ValueError, match="cannot be combined"):
+            _ = SemanticTokenStyle(font_style=FontStyle.NONE, strikethrough=False)
 
     def test_frozen(self) -> None:
         style = SemanticTokenStyle(foreground=TCol("#000000"), font_style=FontStyle.BOLD)
@@ -126,10 +138,10 @@ class TestBaseSyntax:
         rules = BaseSyntax().textmate_rules(theme)
         assert len(rules) >= _MIN_BASE_RULES
 
-    def test_first_rule_is_global_settings(self, theme: Theme) -> None:
+    def test_first_rule_styles_comments(self, theme: Theme) -> None:
         rules = BaseSyntax().textmate_rules(theme)
-        assert rules[0].name == "Global settings"
-        assert rules[0].color == theme.syntax.foreground
+        assert rules[0].name == "Comments"
+        assert rules[0].color == theme.syntax.comment
 
     def test_last_rule_is_cross_lang(self, theme: Theme) -> None:
         rules = BaseSyntax().textmate_rules(theme)

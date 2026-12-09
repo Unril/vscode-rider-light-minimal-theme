@@ -1,4 +1,4 @@
-"""EditorSection -- editor core, line numbers, brackets, gutter, inlay hints, overview ruler, Markdown All in One code spans."""
+"""EditorSection -- editor core, line numbers, brackets, gutter, inlay hints, overview ruler."""
 
 from typing import override
 
@@ -20,6 +20,11 @@ class EditorSection(UISection):
             "editor.background": p.background,
             "editor.foreground": fg,
             "editorCursor.foreground": c.caret,
+            "editorCursor.background": p.fg_on_accent,
+            "editorMultiCursor.primary.foreground": c.caret,
+            "editorMultiCursor.primary.background": p.fg_on_accent,
+            "editorMultiCursor.secondary.foreground": p.secondary,
+            "editorMultiCursor.secondary.background": p.fg_on_accent,
             "editor.lineHighlightBackground": c.caret_row,
             "editor.selectionBackground": sel.primary,
             "editor.inactiveSelectionBackground": sel.inactive,
@@ -27,8 +32,11 @@ class EditorSection(UISection):
             "editor.wordHighlightBackground": sel.word_read,
             "editor.wordHighlightTextBackground": sel.word_text,
             "editor.wordHighlightStrongBackground": sel.word_write,
+            "editor.wordHighlightStrongBorder": p.secondary,
             "editor.findMatchBackground": sel.find_match,
             "editor.findMatchHighlightBackground": sel.find_hl,
+            "editor.findMatchBorder": p.accent,
+            "editor.findMatchHighlightBorder": p.warning.a50,
             "editor.rangeHighlightBackground": sel.hover_bg,
             "editor.hoverHighlightBackground": sel.hover_bg,
             "editorLineNumber.foreground": c.line_num,
@@ -49,11 +57,17 @@ class EditorSection(UISection):
             "editorError.foreground": p.error,
             "editorWarning.foreground": p.warning,
             "editorInfo.foreground": p.accent,
+            "problemsErrorIcon.foreground": p.error,
+            "problemsWarningIcon.foreground": p.warning,
+            "problemsInfoIcon.foreground": p.accent,
             # Marker navigation (go-to-error widget)
             "editorMarkerNavigation.background": p.background,
-            "editorMarkerNavigationError.background": p.error.a15,
-            "editorMarkerNavigationWarning.background": p.warning.a15,
-            "editorMarkerNavigationInfo.background": p.accent.a15,
+            "editorMarkerNavigationError.background": p.error,
+            "editorMarkerNavigationWarning.background": p.warning,
+            "editorMarkerNavigationInfo.background": p.accent,
+            "editorMarkerNavigationError.headerBackground": p.error_bg,
+            "editorMarkerNavigationWarning.headerBackground": p.warn_bg,
+            "editorMarkerNavigationInfo.headerBackground": p.info_bg,
             "editorUnnecessaryCode.opacity": fg.a50,
             # Overview ruler -- density-map treatment (markers at 80% so stacked hits
             # read as intensity instead of an oversaturated clown stripe).
@@ -71,23 +85,29 @@ class EditorSection(UISection):
             # Ruler markers for editor highlights (word occurrences, selections,
             # range highlights from Quick Open / goto-symbol). Reference requires
             # non-opaque values so underlying ruler content isn't hidden.
-            "editorOverviewRuler.wordHighlightForeground": sel.word_read,
-            "editorOverviewRuler.wordHighlightStrongForeground": sel.word_write,
-            "editorOverviewRuler.wordHighlightTextForeground": sel.word_text,
-            "editorOverviewRuler.selectionHighlightForeground": sel.highlight,
-            "editorOverviewRuler.rangeHighlightForeground": sel.hover_bg,
+            "editorOverviewRuler.wordHighlightForeground": sel.ruler_read,
+            "editorOverviewRuler.wordHighlightStrongForeground": sel.ruler_write,
+            "editorOverviewRuler.wordHighlightTextForeground": sel.ruler_text,
+            "editorOverviewRuler.selectionHighlightForeground": sel.ruler_selection,
+            "editorOverviewRuler.rangeHighlightForeground": sel.ruler_range,
             # Sticky scroll (shadow inherits from scrollbar.shadow)
             "editorStickyScroll.background": p.background,
+            "editorStickyScroll.border": p.border_subtle,
+            "editorStickyScrollGutter.background": p.background,
             "editorStickyScrollHover.background": p.hover_bg_opaque,
             "editorLink.activeForeground": p.accent_hover,
             "editor.foldBackground": sel.hover_bg,
+            "editor.snippetTabstopHighlightBackground": sel.hover_bg,
+            "editor.snippetTabstopHighlightBorder": p.accent,
+            "editor.snippetFinalTabstopHighlightBackground": sel.word_text,
+            "editor.snippetFinalTabstopHighlightBorder": p.secondary,
             "editorGutter.foldingControlForeground": p.fg_muted,
-            "editorGhostText.foreground": p.fg_disabled,
+            "editorGhostText.foreground": p.fg_muted,
             "editorHint.foreground": p.fg_muted,
             # Bracket pair colorization — hue-shifted series matching heading colors
             **{
                 f"editorBracketHighlight.foreground{i}": color
-                for i, color in enumerate(theme.syntax.hue_shifted, start=1)
+                for i, color in enumerate(theme.syntax.editor_depth_colors, start=1)
             },
             "editorBracketHighlight.unexpectedBracket.foreground": p.error,
             # Stack frames
@@ -96,11 +116,9 @@ class EditorSection(UISection):
             # Editor lightbulb -- warm gold for code action attention
             "editorLightBulb.foreground": p.secondary,
             "editorLightBulbAutoFix.foreground": p.secondary,
+            "editorLightBulbAi.foreground": theme.syntax.type,
             # Gutter comment markers -- warm attention for annotations/reviews
             "editorGutter.commentGlyphForeground": p.secondary,
-            "editorGutter.commentUnresolvedGlyphForeground": p.secondary,
+            "editorGutter.commentUnresolvedGlyphForeground": p.warning,
             "editorGutter.commentDraftGlyphForeground": p.secondary.a50,
-            # Markdown All in One outlines inline code in the Markdown editor; its border defaults to
-            # editor.selectionBackground. Inline code already stands out through its color.
-            "markdown.extension.editor.codeSpan.border": fg.with_alpha(0.0),
         }

@@ -50,13 +50,21 @@ class YamlLang(BaseLanguage):
             # Booleans -- compound scope beats string.unquoted.plain.out.yaml
             tcr(
                 "YAML booleans",
-                ["string.unquoted.plain.out.yaml constant.language.boolean.yaml", "constant.language.boolean.yaml"],
+                [
+                    "string.unquoted.plain.out.yaml constant.language.boolean.yaml",
+                    "string.unquoted.plain.in.yaml constant.language.boolean.yaml",
+                    "constant.language.boolean.yaml",
+                ],
                 s.keyword,
             ),
             # Null -- compound scope beats string.unquoted.plain.out.yaml
             tcr(
                 "YAML null",
-                ["string.unquoted.plain.out.yaml constant.language.null.yaml", "constant.language.null.yaml"],
+                [
+                    "string.unquoted.plain.out.yaml constant.language.null.yaml",
+                    "string.unquoted.plain.in.yaml constant.language.null.yaml",
+                    "constant.language.null.yaml",
+                ],
                 s.keyword,
             ),
             tcr("YAML merge key", "constant.language.merge.yaml", s.keyword),

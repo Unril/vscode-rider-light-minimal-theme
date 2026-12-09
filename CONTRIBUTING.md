@@ -33,7 +33,9 @@ Never edit those outputs by hand. Change the Python source and regenerate.
 2. Press `F5` to launch the Extension Development Host
 3. `Cmd+K Cmd+T` and select "Rider Light Minimal" or "Rider Light Minimal Dark"
 
-`just js-test` runs the behavior tests for `src/extension.js` (needs Node; it installs `test/`'s dev dependencies from the lockfile first). The contract tests that keep `src/extension.js`, `package.json`, `.vscodeignore` and the preview CSS in agreement run under `just py-verify`.
+`just js-test` installs the locked Node dev dependencies and tests the Markdown renderer and webview table behavior. The contract tests for the shipped scripts, manifest, package allowlist, and preview CSS run under `just py-verify`.
+
+The `@ts-check` directive in `src/extension.js` applies to editor diagnostics. The JavaScript CI gate runs Prettier and the Node behavior tests.
 
 ## Build the extension
 
@@ -44,14 +46,9 @@ Packaging the extension as a `.vsix` uses [`vsce`](https://github.com/microsoft/
 just package
 ```
 
-Install the resulting `.vsix` locally for a smoke test. Name it exactly: old builds stay in the repo root (`*.vsix` is gitignored), so a `*.vsix` glob can pick the previous version.
+To smoke-test your checkout in local VS Code, run `just install`. It runs `just package` and installs the VSIX for the version in `package.json`, including when the same version is already installed. The `code` CLI must be on your PATH.
 
-```bash
-code --uninstall-extension nikolaifedorov.vscode-rider-light-minimal-theme
-code --install-extension "vscode-rider-light-minimal-theme-$(jq -r .version package.json).vsix"
-```
-
-Reload the editor window (`Cmd+Shift+P` -> `Developer: Reload Window`) and select the theme via `Cmd+K Cmd+T`.
+Run **Developer: Reload Window**, then **Preferences: Color Theme** to select a variant. Run `just remove` to uninstall the extension locally.
 
 ### Publishing
 

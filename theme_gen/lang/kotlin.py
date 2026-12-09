@@ -34,7 +34,6 @@ class KotlinLang(BaseLanguage):
                 ],
                 s.metadata,
             ),
-            tcr("Enum members", "variable.other.enummember", s.enum_member),
             tcr("Kotlin interpolated variables", "variable.other.interpolated.kotlin", s.field),
             tcr("Kotlin interpolated expressions", "variable.other.interpolated.expression.kotlin", s.function),
         ]

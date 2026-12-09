@@ -15,11 +15,9 @@ from theme_gen.lang.js import JavaScriptLang
 from theme_gen.lang.json_lang import JsonLang
 from theme_gen.lang.kotlin import KotlinLang
 from theme_gen.lang.markdown import MarkdownLang
-from theme_gen.lang.protocol import Language
+from theme_gen.lang.protocol import Language, SemanticTokenColors
 from theme_gen.lang.python import PythonLang
 from theme_gen.lang.registry import LanguageRegistry
-from theme_gen.lang.script import ScriptLang
-from theme_gen.lang.semantic import GlobalSemanticTokens
 from theme_gen.lang.ts import TypeScriptLang
 from theme_gen.lang.yaml import YamlLang
 from theme_gen.palette.theme import Theme
@@ -48,12 +46,12 @@ ThemeDocument = TypedDict(
         "semanticHighlighting": bool,
         "colors": dict[str, str],
         "tokenColors": list[dict[str, object]],
-        "semanticTokenColors": dict[str, str | dict[str, str]],
+        "semanticTokenColors": SemanticTokenColors,
     },
 )
 
-# Order matters: BaseSyntax first, then per-language overrides (TextMate is last-match-wins; see LanguageRegistry).
-_LANGUAGES: tuple[Callable[[], Language], ...] = (
+# BaseSyntax comes first so later language rules can override equally specific scopes.
+LANGUAGES: tuple[Callable[[], Language], ...] = (
     BaseSyntax,
     JavaLang,
     KotlinLang,
@@ -66,10 +64,9 @@ _LANGUAGES: tuple[Callable[[], Language], ...] = (
     MarkdownLang,
     YamlLang,
     JsonLang,
-    ScriptLang,
 )
 
-_UI_SECTIONS: tuple[Callable[[], UISection], ...] = (
+UI_SECTIONS: tuple[Callable[[], UISection], ...] = (
     BaseSection,
     ListSection,
     EditorSection,
@@ -86,19 +83,22 @@ _UI_SECTIONS: tuple[Callable[[], UISection], ...] = (
 
 
 def build_theme_document(*, is_dark: bool) -> ThemeDocument:
-    theme = Theme.create(is_dark=is_dark)
+    return serialize_theme(Theme.create(is_dark=is_dark))
 
-    composition = ColorMapComposition([cls() for cls in _UI_SECTIONS])
+
+def serialize_theme(theme: Theme) -> ThemeDocument:
+    """Serialize a built theme into a VS Code color theme document."""
+    composition = ColorMapComposition([cls() for cls in UI_SECTIONS])
     colors = {k: v.hex for k, v in composition.build(theme).items()}
 
-    registry = LanguageRegistry(GlobalSemanticTokens(theme.syntax))
-    for lang_cls in _LANGUAGES:
+    registry = LanguageRegistry()
+    for lang_cls in LANGUAGES:
         registry.register(lang_cls())
 
     return {
         "$schema": "vscode://schemas/color-theme",
-        "name": "Rider Light Minimal Dark" if is_dark else "Rider Light Minimal",
-        "type": "dark" if is_dark else "light",
+        "name": "Rider Light Minimal Dark" if theme.is_dark else "Rider Light Minimal",
+        "type": "dark" if theme.is_dark else "light",
         "semanticHighlighting": True,
         "colors": colors,
         "tokenColors": [rule.to_dict() for rule in registry.build_token_colors(theme)],

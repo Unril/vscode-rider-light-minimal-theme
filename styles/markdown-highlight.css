@@ -1,6 +1,6 @@
 /*
- * Rider light minimal -- Syntax highlighting for markdown preview code blocks.
- * Maps highlight.js scopes to Rider light minimal syntax colors via CSS variables.
+ * Rider Light Minimal -- Syntax highlighting for Markdown preview code blocks.
+ * Maps highlight.js scopes to Rider Light Minimal syntax colors via CSS variables.
  * Scoped to .rlm-preview for the enable/disable toggle.
  *
  * Scope reference: https://highlightjs.readthedocs.io/en/latest/css-classes-reference.html
@@ -10,13 +10,13 @@
 /* ── Root: default text + .subst reset (theme guide requirement) ── */
 
 .rlm-preview .hljs,
-.rlm-preview .hljs-subst {
+.rlm-preview .hljs-subst,
+.rlm-preview pre :is(.hljs-class, .hljs-function) {
     color: var(--rlm-fg);
 }
 
 .rlm-preview pre code.hljs {
     display: block;
-    overflow-x: auto;
     background: transparent;
     padding: 0;
 }
@@ -29,6 +29,7 @@
 /* ── Keywords ── */
 
 .rlm-preview .hljs-keyword,
+.rlm-preview .hljs-literal,
 .rlm-preview .hljs-doctag,
 .rlm-preview .hljs-template-tag,
 .rlm-preview .hljs-template-variable,
@@ -62,10 +63,9 @@
     color: var(--rlm-string);
 }
 
-/* ── Numbers, literals, operators ── */
+/* ── Numbers and operators ── */
 
-.rlm-preview .hljs-number,
-.rlm-preview .hljs-literal {
+.rlm-preview .hljs-number {
     color: var(--rlm-number);
 }
 
@@ -168,6 +168,12 @@
  * Dark mode uses 15% mix (dark backgrounds need stronger tint to register).
  * VS Code also gives high contrast light the vscode-high-contrast class, hence the :not().
  */
+
+:where(body:not(.wordWrap)) .rlm-preview pre > code:has(.hljs-addition, .hljs-deletion) {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+}
 
 body.vscode-light .rlm-preview .hljs-addition,
 body.vscode-high-contrast-light .rlm-preview .hljs-addition {

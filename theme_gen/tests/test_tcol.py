@@ -1,10 +1,27 @@
 """Tests for TCol and FontStyle."""
 
+from typing import ClassVar
+
 import pytest
 from coloraide import Color
+from coloraide.everything import ColorAll
 
 from theme_gen.core.font_style import FontStyle
+from theme_gen.core.hue_series import hue_series
 from theme_gen.core.tcol import TCol
+
+
+@pytest.mark.parametrize("lightness", [-0.2, 1.2])
+def test_color_input_rejects_extended_lightness(lightness: float) -> None:
+    with pytest.raises(ValueError, match="lightness"):
+        _ = TCol(Color("oklch", [lightness, 0.1, 120]))
+
+
+def test_endpoint_roundoff_is_normalized_on_a_private_copy() -> None:
+    source = Color("oklch", [1.0 + 2.0**-52, 0.0, 0.0])
+    result = TCol(source)
+    assert source.get("lightness") > 1.0
+    assert result.lightness == result.color.get("lightness") == 1.0
 
 
 class TestTColHexRoundTrip:
@@ -31,7 +48,6 @@ _HEX_8_LEN = 9
 _HEX_6_LEN = 7
 _ALPHA_TOLERANCE = 0.01
 _BLACK_WHITE_CONTRAST_MIN = 15.0
-_WCAG_AA = 4.5
 
 
 class TestTColAlpha:
@@ -40,8 +56,9 @@ class TestTColAlpha:
         assert len(t.hex) == _HEX_8_LEN
         assert t.hex.endswith("80")
 
-    def test_with_alpha_1_produces_6_digit_hex(self) -> None:
-        t = TCol.from_hex("#FF000080").with_alpha(1.0)
+    @pytest.mark.parametrize("alpha", [1.0, 0.999])
+    def test_alpha_that_rounds_to_opaque_produces_6_digit_hex(self, alpha: float) -> None:
+        t = TCol.from_hex("#FF000080").with_alpha(alpha)
         assert len(t.hex) == _HEX_6_LEN
 
     def test_alpha_property(self) -> None:
@@ -55,6 +72,63 @@ class TestTColAlpha:
 
 
 class TestTColContrast:
+    def test_color_subclasses_cannot_change_theme_metrics(self) -> None:
+        class CustomDefaults(ColorAll):
+            FIT: ClassVar[str] = "clip"
+            CONTRAST: ClassVar[str] = "lstar"
+
+        coords = [0.65, 0.39, 25.0]
+        color = TCol(CustomDefaults("oklch", coords))
+        default = TCol(Color("oklch", coords))
+        white = TCol("#FFFFFF")
+        assert color.hex == default.hex
+        assert color.contrast(white) == pytest.approx(default.contrast(white))
+
+    def test_out_of_gamut_contrast_uses_fitted_srgb(self) -> None:
+        color = TCol.from_oklch(0.55, 0.30, 145.0)
+        white = TCol("#FFFFFF")
+        rendered = TCol(color.hex)
+        assert color.contrast(white) == pytest.approx(rendered.contrast(white), abs=0.02)
+
+    def test_minimum_contrast_preserves_alpha(self) -> None:
+        white = TCol("#FFFFFF")
+        color = TCol("#DDDDDDCC")
+        floor = 4.5
+        adjusted = color.with_min_contrast(white, floor)
+        assert adjusted.a == color.a
+        assert adjusted.rendered_contrast(white) >= floor
+        assert adjusted.rendered_contrast(white) < floor + 0.05
+
+    @pytest.mark.parametrize("as_sequence", [False, True])
+    def test_minimum_contrast_checks_the_emitted_hex(self, *, as_sequence: bool) -> None:
+        white = TCol("#FFFFFF")
+        floor = 4.5
+        adjusted = TCol("#A6A6A6").with_min_contrast((white,) if as_sequence else white, floor)
+        assert Color(adjusted.hex).contrast(white.hex) >= floor
+
+    def test_multi_surface_contrast_can_try_another_direction(self) -> None:
+        backgrounds = (TCol("#000000"), TCol("#757575"))
+        floor = 4.5
+        adjusted = TCol("#6B6B6B").with_min_contrast(backgrounds, floor)
+        assert all(adjusted.rendered_contrast(bg) >= floor for bg in backgrounds)
+
+    def test_multi_surface_contrast_can_find_an_intermediate_color(self) -> None:
+        backgrounds = (TCol("#000000"), TCol("#707070"), TCol("#FFFFFF"))
+        floor = 2.1
+        adjusted = TCol("#6B6B6B").with_min_contrast(backgrounds, floor)
+        assert all(adjusted.rendered_contrast(bg) >= floor for bg in backgrounds)
+
+    @pytest.mark.parametrize(("background", "expected"), [("#FFFFFF", "#000000"), ("#000000", "#FFFFFF")])
+    def test_minimum_contrast_accepts_the_wcag_maximum(self, background: str, expected: str) -> None:
+        floor = 21.0
+        adjusted = TCol("#6B6B6B").with_min_contrast(TCol(background), floor)
+        assert adjusted.hex == expected
+        assert adjusted.rendered_contrast(TCol(background)) == floor
+
+    def test_unreachable_contrast_explains_the_failure(self) -> None:
+        with pytest.raises(ValueError, match="cannot reach"):
+            _ = TCol("#DDDDDD20").with_min_contrast(TCol("#FFFFFF"), 4.5)
+
     def test_black_white_contrast(self) -> None:
         black = TCol.from_hex("#000000")
         white = TCol.from_hex("#FFFFFF")
@@ -99,22 +173,98 @@ class TestTColShiftHue:
         shifted = t.shift_hue(30)
         assert abs(shifted.h - 20.0) < 1.0
 
+    @pytest.mark.parametrize("shift", [360.0, 1e-12])
+    def test_shift_hue_returns_same_color_for_effectively_zero_rotation(self, shift: float) -> None:
+        base = TCol.from_oklch(0.5, 0.1, 350.0)
+        assert base.shift_hue(shift) is base
 
-class TestTColSetChroma:
-    def test_set_chroma(self) -> None:
+
+class TestTColWithChroma:
+    def test_with_chroma(self) -> None:
         t = TCol.from_hex("#FF0000")
-        muted = t.set_chroma(0.05)
+        muted = t.with_chroma(0.05)
         assert abs(muted.c - 0.05) < _ALPHA_TOLERANCE
 
-    def test_set_chroma_zero_is_achromatic(self) -> None:
+    def test_with_chroma_zero_is_achromatic(self) -> None:
         t = TCol.from_hex("#FF0000")
-        gray = t.set_chroma(0.0)
+        gray = t.with_chroma(0.0)
         assert gray.c == pytest.approx(0.0, abs=0.001)
 
-    def test_negative_chroma_raises(self) -> None:
+    @pytest.mark.parametrize("chroma", [-0.1, float("nan")])
+    def test_invalid_chroma_raises(self, chroma: float) -> None:
         t = TCol.from_hex("#FF0000")
         with pytest.raises(ValueError, match="chroma must be"):
-            _ = t.set_chroma(-0.1)
+            _ = t.with_chroma(chroma)
+
+
+@pytest.mark.parametrize(
+    ("lightness", "chroma", "hue", "invalid_channel"),
+    [
+        (-0.1, 0.1, 120.0, "lightness"),
+        (1.1, 0.1, 120.0, "lightness"),
+        (float("nan"), 0.1, 120.0, "lightness"),
+        (0.5, -0.1, 120.0, "chroma"),
+        (0.5, float("nan"), 120.0, "chroma"),
+        (0.5, 0.1, float("nan"), "hue"),
+    ],
+)
+def test_from_oklch_rejects_invalid_components(
+    lightness: float, chroma: float, hue: float, invalid_channel: str
+) -> None:
+    with pytest.raises(ValueError, match=rf"^{invalid_channel} must be"):
+        _ = TCol.from_oklch(lightness, chroma, hue)
+
+
+def test_mix_interpolates_in_srgb() -> None:
+    mixed = TCol("#000000").mix(TCol("#FFFFFF"), 0.25)
+    assert mixed.color.convert("srgb").coords() == pytest.approx([0.25, 0.25, 0.25])
+
+
+def test_mix_interpolates_fitted_endpoints() -> None:
+    red = TCol.from_oklch(0.65, 0.39, 25.0)
+    blue = TCol("#4C8BCC")
+    assert red.mix(blue).hex == "#A55F84"
+    assert red.mix(blue, -0.5) is red
+    assert red.mix(blue, 1.5).hex == blue.hex
+
+
+@pytest.mark.parametrize("amount", [float("nan"), float("inf")])
+def test_mix_rejects_nonfinite_amount(amount: float) -> None:
+    with pytest.raises(ValueError, match="amount must be finite"):
+        _ = TCol("#000000").mix(TCol("#FFFFFF"), amount)
+
+
+@pytest.mark.parametrize(
+    ("css", "channel"),
+    [
+        ("oklch(none 0.1 30)", "lightness"),
+        ("oklch(0.5 none 30)", "chroma"),
+        ("oklch(0.5 0.1 30 / none)", "alpha"),
+    ],
+)
+def test_constructor_rejects_undefined_color_components(css: str, channel: str) -> None:
+    with pytest.raises(ValueError, match=rf"^{channel} must be"):
+        _ = TCol(Color(css))
+
+
+@pytest.mark.parametrize(("lightness", "hex_color"), [(0.0, "#000000"), (100.0, "#FFFFFF")])
+def test_lab_endpoints_have_no_chroma(lightness: float, hex_color: str) -> None:
+    assert TCol.from_lab_l(lightness, 0.15, 40.0).hex == hex_color
+
+
+def test_lab_conversion_checks_inputs_and_reports_unreachable_target() -> None:
+    with pytest.raises(ValueError, match="target_lab_l must be"):
+        _ = TCol.from_lab_l(101.0, 0.15, 40.0)
+    with pytest.raises(ValueError, match="cannot reach Lab L"):
+        _ = TCol.from_lab_l(99.99, 0.15, 40.0)
+
+
+def test_hue_series_starts_at_base_and_wraps_at_full_rotation() -> None:
+    base = TCol.from_oklch(0.5, 0.1, 350.0)
+    series = hue_series(base, 3)
+    assert isinstance(series, tuple)
+    assert series[0] is base
+    assert [color.h for color in series] == pytest.approx([350.0, 14.0, 38.0])
 
 
 class TestTColDefensiveCopy:

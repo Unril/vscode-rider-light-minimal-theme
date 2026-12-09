@@ -28,10 +28,8 @@ py-lint:
     uv run ruff check .
     uv run ruff format --check .
 
-# Warnings fail too. Existing debt (mostly `Any` from the untyped ruamel.yaml load in token_query.py) is recorded in
-# .basedpyright/baseline.json, so only NEW diagnostics fail. A run that finds debt paid off shrinks the baseline itself
-# -- commit that diff. `uv run basedpyright --writebaseline` records EVERY current diagnostic, new ones included; use it
-# only to accept them deliberately (e.g. after enabling a rule) and review its diff.
+# Warnings fail too. The baseline is currently empty. If it contains entries later, basedpyright suppresses those
+# diagnostics and removes resolved entries on its next run. Review any baseline diff before committing it.
 
 # Type-check with basedpyright; only diagnostics not in the baseline fail
 [group('python')]
@@ -73,7 +71,7 @@ _js-deps:
 # Run the extension behavior tests (node:test)
 [group('extension')]
 js-test: _js-deps
-    node --test test/extension.test.js
+    node --test test/extension.test.js test/markdown-preview.test.js
 
 # Check the extension's JS formatting without writing; the read-only half of js-fmt
 [group('extension')]
@@ -94,6 +92,16 @@ js-update:
 [group('extension')]
 package: test gen
     ./test/node_modules/.bin/vsce{{ npm_bin_suffix }} package
+
+# Build and install the current checkout in local VS Code
+[group('extension')]
+install: package
+    code --install-extension "./{{ `node -p "const p = require('./package.json'); p.name + '-' + p.version"` }}.vsix" --force
+
+# Remove the extension from local VS Code
+[group('extension')]
+remove:
+    code --uninstall-extension "{{ `node -p "const p = require('./package.json'); p.publisher + '.' + p.name"` }}"
 
 # Format TOML files (taplo; scope in .taplo.toml)
 [group('config')]

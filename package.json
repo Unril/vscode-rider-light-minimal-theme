@@ -55,6 +55,9 @@
   ],
   "contributes": {
     "markdown.markdownItPlugins": true,
+    "markdown.previewScripts": [
+      "./src/markdown-preview.js"
+    ],
     "markdown.previewStyles": [
       "./styles/markdown-variables.css",
       "./styles/markdown-preview.css",

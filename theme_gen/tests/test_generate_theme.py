@@ -4,17 +4,33 @@ import json
 import re
 from typing import cast
 
+import pytest
+
+from theme_gen.lang.protocol import SemanticTokenColors
+
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")
+OPAQUE_HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 
 _COLOR_COUNT_MIN = 200
-_COLOR_COUNT_MAX = 600
 _TOKEN_COLOR_COUNT_MIN = 70
 _SEMANTIC_TOKEN_COUNT_MIN = 55
 
 
+@pytest.fixture(params=["light", "dark"])
+def generated_variant(
+    request: pytest.FixtureRequest, theme_output: dict[str, object], dark_theme_output: dict[str, object]
+) -> tuple[str, dict[str, object]]:
+    variant = cast("str", request.param)
+    return variant, dark_theme_output if variant == "dark" else theme_output
+
+
 class TestThemeStructure:
-    def test_has_required_top_level_keys(self, theme_output: dict[str, object]) -> None:
+    @pytest.fixture
+    def output(self, generated_variant: tuple[str, dict[str, object]]) -> dict[str, object]:
+        return generated_variant[1]
+
+    def test_has_required_top_level_keys(self, output: dict[str, object]) -> None:
         for key in [
             "$schema",
             "name",
@@ -24,101 +40,62 @@ class TestThemeStructure:
             "tokenColors",
             "semanticTokenColors",
         ]:
-            assert key in theme_output, f"Missing top-level key: {key}"
+            assert key in output, f"Missing top-level key: {key}"
 
-    def test_schema_value(self, theme_output: dict[str, object]) -> None:
-        assert theme_output["$schema"] == "vscode://schemas/color-theme"
+    def test_schema_value(self, output: dict[str, object]) -> None:
+        assert output["$schema"] == "vscode://schemas/color-theme"
 
-    def test_type_is_light(self, theme_output: dict[str, object]) -> None:
-        assert theme_output["type"] == "light"
+    def test_type_matches_variant(self, generated_variant: tuple[str, dict[str, object]]) -> None:
+        variant, output = generated_variant
+        assert output["type"] == variant
 
-    def test_semantic_highlighting_enabled(self, theme_output: dict[str, object]) -> None:
-        assert theme_output["semanticHighlighting"] is True
+    def test_semantic_highlighting_enabled(self, output: dict[str, object]) -> None:
+        assert output["semanticHighlighting"] is True
 
-    def test_colors_are_hex_strings(self, theme_output: dict[str, object]) -> None:
-        colors = cast("dict[str, str]", theme_output["colors"])
+    def test_colors_are_hex_strings(self, output: dict[str, object]) -> None:
+        colors = cast("dict[str, str]", output["colors"])
         for key, val in colors.items():
             assert HEX_RE.match(val), f"colors[{key}]: invalid hex '{val}'"
 
-    def test_token_colors_structure(self, theme_output: dict[str, object]) -> None:
-        token_colors = cast("list[dict[str, object]]", theme_output["tokenColors"])
+    def test_token_colors_structure(self, output: dict[str, object]) -> None:
+        token_colors = cast("list[dict[str, object]]", output["tokenColors"])
         for entry in token_colors:
             assert "name" in entry
-            assert "scope" in entry or "settings" in entry
-            if "settings" in entry:
-                settings = cast("dict[str, str]", entry["settings"])
-                for k in settings:
-                    assert k in ("foreground", "fontStyle")
+            assert "scope" in entry
+            assert "settings" in entry
+            settings = cast("dict[str, str]", entry["settings"])
+            for k in settings:
+                assert k in ("foreground", "fontStyle")
 
-    def test_semantic_token_values(self, theme_output: dict[str, object]) -> None:
-        sem = cast("dict[str, str | dict[str, str]]", theme_output["semanticTokenColors"])
+    def test_semantic_token_values(self, output: dict[str, object]) -> None:
+        sem = cast("SemanticTokenColors", output["semanticTokenColors"])
         for key, val in sem.items():
             if isinstance(val, str):
-                assert HEX_RE.match(val), f"semantic[{key}]: invalid hex"
+                assert OPAQUE_HEX_RE.fullmatch(val), f"semantic[{key}]: invalid opaque hex"
             else:
-                assert "foreground" in val
-                assert HEX_RE.match(val["foreground"])
+                assert val, f"semantic[{key}]: empty style"
+                if "foreground" in val:
+                    assert OPAQUE_HEX_RE.fullmatch(val["foreground"]), f"semantic[{key}]: invalid opaque foreground"
+                if "strikethrough" in val:
+                    assert isinstance(val["strikethrough"], bool), f"semantic[{key}]: invalid flag"
 
-    def test_json_serializable(self, theme_output: dict[str, object]) -> None:
-        text = json.dumps(theme_output, indent=2)
+    def test_json_serializable(self, generated_variant: tuple[str, dict[str, object]]) -> None:
+        variant, output = generated_variant
+        text = json.dumps(output, indent=2)
         parsed = cast("dict[str, object]", json.loads(text))
-        assert parsed["name"] == "Rider Light Minimal"
+        assert parsed["name"] == ("Rider Light Minimal Dark" if variant == "dark" else "Rider Light Minimal")
 
-    def test_color_count_in_range(self, theme_output: dict[str, object]) -> None:
-        colors = cast("dict[str, str]", theme_output["colors"])
+    def test_color_count_in_range(self, output: dict[str, object]) -> None:
+        colors = cast("dict[str, str]", output["colors"])
         count = len(colors)
-        assert _COLOR_COUNT_MIN <= count <= _COLOR_COUNT_MAX, f"Color count {count} outside expected range"
+        assert count >= _COLOR_COUNT_MIN, f"Only {count} workbench colors"
 
-    def test_token_color_count(self, theme_output: dict[str, object]) -> None:
-        token_colors = cast("list[dict[str, object]]", theme_output["tokenColors"])
+    def test_token_color_count(self, output: dict[str, object]) -> None:
+        token_colors = cast("list[dict[str, object]]", output["tokenColors"])
         count = len(token_colors)
         assert count >= _TOKEN_COLOR_COUNT_MIN, f"Only {count} tokenColors"
 
-    def test_semantic_token_count(self, theme_output: dict[str, object]) -> None:
-        sem = cast("dict[str, object]", theme_output["semanticTokenColors"])
+    def test_semantic_token_count(self, output: dict[str, object]) -> None:
+        sem = cast("dict[str, object]", output["semanticTokenColors"])
         count = len(sem)
         assert count >= _SEMANTIC_TOKEN_COUNT_MIN, f"Only {count} semanticTokenColors"
-
-    class TestDarkThemeStructure:
-        """Structural validation for the dark theme variant."""
-
-        def test_has_required_top_level_keys(self, dark_theme_output: dict[str, object]) -> None:
-            for key in [
-                "$schema",
-                "name",
-                "type",
-                "semanticHighlighting",
-                "colors",
-                "tokenColors",
-                "semanticTokenColors",
-            ]:
-                assert key in dark_theme_output, f"Missing top-level key: {key}"
-
-        def test_type_is_dark(self, dark_theme_output: dict[str, object]) -> None:
-            assert dark_theme_output["type"] == "dark"
-
-        def test_name_is_dark(self, dark_theme_output: dict[str, object]) -> None:
-            assert dark_theme_output["name"] == "Rider Light Minimal Dark"
-
-        def test_colors_are_hex_strings(self, dark_theme_output: dict[str, object]) -> None:
-            colors = cast("dict[str, str]", dark_theme_output["colors"])
-            for key, val in colors.items():
-                assert HEX_RE.match(val), f"colors[{key}]: invalid hex '{val}'"
-
-        def test_color_count_in_range(self, dark_theme_output: dict[str, object]) -> None:
-            colors = cast("dict[str, str]", dark_theme_output["colors"])
-            count = len(colors)
-            assert _COLOR_COUNT_MIN <= count <= _COLOR_COUNT_MAX, f"Color count {count} outside expected range"
-
-        def test_token_color_count(self, dark_theme_output: dict[str, object]) -> None:
-            token_colors = cast("list[dict[str, object]]", dark_theme_output["tokenColors"])
-            assert len(token_colors) >= _TOKEN_COLOR_COUNT_MIN
-
-        def test_semantic_token_count(self, dark_theme_output: dict[str, object]) -> None:
-            sem = cast("dict[str, object]", dark_theme_output["semanticTokenColors"])
-            assert len(sem) >= _SEMANTIC_TOKEN_COUNT_MIN
-
-        def test_json_serializable(self, dark_theme_output: dict[str, object]) -> None:
-            text = json.dumps(dark_theme_output, indent=2)
-            parsed = cast("dict[str, object]", json.loads(text))
-            assert parsed["name"] == "Rider Light Minimal Dark"

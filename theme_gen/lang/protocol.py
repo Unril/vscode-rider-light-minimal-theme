@@ -1,8 +1,9 @@
 """Language protocol, shared types, and BaseLanguage default implementation."""
 
 from abc import ABC, abstractmethod
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Protocol
+from typing import Protocol, TypedDict
 
 from theme_gen.core.font_style import FontStyle
 from theme_gen.core.tcol import TCol
@@ -13,13 +14,17 @@ from theme_gen.palette.theme import Theme
 class TokenColorRule:
     """A single VS Code tokenColors entry.
 
-    scope accepts a single string or list of strings. color and style are optional -- omitted keys are absent from output.
+    Scope accepts a string or a sequence of strings. Color and style are optional and omitted from output when absent.
     """
 
     name: str
-    scope: str | list[str]
+    scope: str | Sequence[str]
     color: TCol | None = None
     style: FontStyle | None = None
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.scope, str):
+            object.__setattr__(self, "scope", tuple(self.scope))
 
     def to_dict(self) -> dict[str, object]:
         """Serialize to VS Code tokenColors format."""
@@ -28,36 +33,55 @@ class TokenColorRule:
             settings["foreground"] = self.color.hex
         if self.style is not None:
             settings["fontStyle"] = self.style.value
-        scopes = self.scope if isinstance(self.scope, list) else [self.scope]
+        scopes = [self.scope] if isinstance(self.scope, str) else list(self.scope)
         result: dict[str, object] = {"name": self.name, "scope": scopes, "settings": settings}
         return result
 
 
 def tcr(
     name: str,
-    scope: str | list[str],
+    scope: str | Sequence[str],
     color: TCol | None = None,
     style: FontStyle | None = None,
 ) -> TokenColorRule:
     return TokenColorRule(name=name, scope=scope, color=color, style=style)
 
 
+class SemanticTokenSettings(TypedDict, total=False):
+    foreground: str
+    fontStyle: str
+    strikethrough: bool
+
+
 @dataclass(frozen=True)
 class SemanticTokenStyle:
-    """Value for a semanticTokenColors entry that needs both color and font style.
+    """A semantic token value with at least one setting and one way to express font style."""
 
-    Unlike TokenColorRule (which models a full tokenColors array entry with name, scope, and optional settings), this is just the value half of a key->value pair in the semanticTokenColors map. Most entries are plain TCol (color only); this class covers
-    the ~8 entries that also set bold/italic. Serializes to {"foreground": "#hex", "fontStyle": "..."}.
-    """
+    foreground: TCol | None = None
+    font_style: FontStyle | None = None
+    strikethrough: bool | None = None
 
-    foreground: TCol
-    font_style: FontStyle
+    def __post_init__(self) -> None:
+        if self.foreground is None and self.font_style is None and self.strikethrough is None:
+            raise ValueError("Semantic token style needs a foreground or font style")
+        if self.foreground is not None and self.foreground.a != 1.0:
+            raise ValueError("Semantic token foreground must be opaque")
+        if self.font_style is not None and self.strikethrough is not None:
+            raise ValueError("Semantic token fontStyle and strikethrough cannot be combined")
 
-    def to_dict(self) -> dict[str, str]:
-        return {"foreground": self.foreground.hex, "fontStyle": self.font_style.value}
+    def to_dict(self) -> SemanticTokenSettings:
+        settings: SemanticTokenSettings = {}
+        if self.foreground is not None:
+            settings["foreground"] = self.foreground.hex
+        if self.font_style is not None:
+            settings["fontStyle"] = self.font_style.value
+        if self.strikethrough is not None:
+            settings["strikethrough"] = self.strikethrough
+        return settings
 
 
 type SemanticTokenValue = TCol | SemanticTokenStyle
+type SemanticTokenColors = dict[str, str | SemanticTokenSettings]
 
 
 class Language(Protocol):

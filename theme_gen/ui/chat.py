@@ -33,7 +33,8 @@ class ChatSection(UISection):
             "chat.requestBubbleHoverBackground": p.drop_bg,
             "chat.checkpointSeparator": p.border,
             # Inline Chat — white bg, shadow handles separation
-            "inlineChat.background": p.background,
+            "inlineChat.background": p.surface_elevated,
+            "inlineChat.border": p.border,
             "inlineChat.foreground": fg,
             "inlineChat.shadow": p.shadow,
             "inlineChatInput.border": p.border,

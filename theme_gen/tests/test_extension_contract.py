@@ -10,13 +10,12 @@ from typing import NamedTuple, TypedDict, cast
 
 import pytest
 
+from theme_gen.tests.css_rules import css_rules
+
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _GENERATED_STYLESHEET = "styles/markdown-variables.css"  # variables on body only; nothing to scope
-_WRAPPER_CLASS_RE = re.compile(r'class="([\w-]+)"')
 _CONFIGURATION_SECTION_RE = re.compile(r"getConfiguration\((\w+)")
 _SETTING_GET_RE = re.compile(r"\.get\((\w+), (true|false)\)")
-_RULE_RE = re.compile(r"([^{}]+)\{[^{}]*\}")
-_SELECTOR_LIST_COMMA_RE = re.compile(r",(?![^()]*\))")  # not inside :has(...) / :is(...)
 
 
 class _Setting(TypedDict):
@@ -37,6 +36,7 @@ _Contributes = TypedDict(
     {
         "markdown.markdownItPlugins": bool,
         "markdown.previewStyles": list[str],
+        "markdown.previewScripts": list[str],
         "configuration": _Configuration,
         "themes": list[_Theme],
     },
@@ -59,22 +59,16 @@ class _SettingRead(NamedTuple):
 
 
 def _manifest() -> _Manifest:
-    return cast("_Manifest", json.loads((_REPO_ROOT / "package.json").read_text()))
+    return cast("_Manifest", json.loads((_REPO_ROOT / "package.json").read_text(encoding="utf-8")))
 
 
 def _extension_source() -> str:
-    return (_REPO_ROOT / "src" / "extension.js").read_text()
+    return (_REPO_ROOT / "src" / "extension.js").read_text(encoding="utf-8")
 
 
 def _string_constant(source: str, name: str) -> str:
     match = re.search(rf"const {name} = '([^']*)';", source)
     assert match is not None, f"extension.js no longer declares `const {name} = '...';`"
-    return match.group(1)
-
-
-def _wrapper_class() -> str:
-    match = _WRAPPER_CLASS_RE.search(_extension_source())
-    assert match is not None, 'extension.js no longer wraps the preview in a literal class="..."'
     return match.group(1)
 
 
@@ -91,12 +85,7 @@ def _setting_read_by_extension() -> _SettingRead:
 
 
 def _selectors(css: str) -> list[str]:
-    without_comments = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
-    return [
-        selector.strip()
-        for rule in _RULE_RE.finditer(without_comments)
-        for selector in _SELECTOR_LIST_COMMA_RE.split(rule.group(1))
-    ]
+    return [rule.selector for rule in css_rules(css)]
 
 
 def _files_the_manifest_references() -> list[str]:
@@ -107,6 +96,7 @@ def _files_the_manifest_references() -> list[str]:
         manifest["browser"],
         manifest["icon"],
         *contributes["markdown.previewStyles"],
+        *contributes["markdown.previewScripts"],
         *(theme["path"] for theme in contributes["themes"]),
     ]
     # main and browser name the same file; a duplicate would also be a duplicate parametrize id.
@@ -119,7 +109,7 @@ def _hand_written_preview_stylesheets() -> list[str]:
 
 
 def _vscodeignore_reincludes() -> list[str]:
-    lines = (_REPO_ROOT / ".vscodeignore").read_text().splitlines()
+    lines = (_REPO_ROOT / ".vscodeignore").read_text(encoding="utf-8").splitlines()
     return [line.removeprefix("!") for line in map(str.strip, lines) if line.startswith("!")]
 
 
@@ -128,10 +118,30 @@ class TestPreviewWrapperClass:
 
     @pytest.mark.parametrize("stylesheet", _hand_written_preview_stylesheets())
     def test_every_selector_is_scoped_to_the_wrapper_class(self, stylesheet: str) -> None:
-        scope = re.compile(rf"\.{re.escape(_wrapper_class())}(?![\w-])")
-        selectors = _selectors((_REPO_ROOT / stylesheet).read_text())
+        wrapper_class = _string_constant(_extension_source(), "PREVIEW_CLASS")
+        scope = re.compile(rf"\.{re.escape(wrapper_class)}(?![\w-])")
+        selectors = _selectors((_REPO_ROOT / stylesheet).read_text(encoding="utf-8"))
         assert selectors, f"no rules parsed from {stylesheet}"
         assert [selector for selector in selectors if not scope.search(selector)] == []
+
+    def test_table_scroll_class_has_a_preview_rule(self) -> None:
+        source = _extension_source()
+        preview = _string_constant(source, "PREVIEW_CLASS")
+        scroller = _string_constant(source, "TABLE_SCROLL_CLASS")
+        css = (_REPO_ROOT / "styles" / "markdown-preview.css").read_text(encoding="utf-8")
+        assert f".{preview} .{scroller}" in _selectors(css)
+
+    def test_preview_script_matches_renderer_and_stylesheet(self) -> None:
+        renderer = _extension_source()
+        preview_script = (_REPO_ROOT / "src" / "markdown-preview.js").read_text(encoding="utf-8")
+        css = (_REPO_ROOT / "styles" / "markdown-preview.css").read_text(encoding="utf-8")
+        for name in ("PREVIEW_CLASS", "TABLE_SCROLL_CLASS"):
+            assert _string_constant(preview_script, name) == _string_constant(renderer, name)
+        for name in ("TABLE_SCROLL_CLASS", "TABLE_OVERFLOW_CLASS", "TABLE_HINT_CLASS"):
+            class_name = _string_constant(preview_script, name)
+            assert re.search(rf"\.{re.escape(class_name)}(?![\w-])", css), class_name
+        extra_width = _string_constant(preview_script, "EXTRA_WIDTH_VAR")
+        assert f"var({extra_width}," in css
 
 
 class TestPreviewSetting:
@@ -171,5 +181,5 @@ class TestReleaseNotes:
 
     def test_changelog_has_a_section_for_the_manifest_version(self) -> None:
         heading = f"## [{_manifest()['version']}]"
-        changelog_lines = (_REPO_ROOT / "CHANGELOG.md").read_text().splitlines()
+        changelog_lines = (_REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
         assert any(line.startswith(heading) for line in changelog_lines)

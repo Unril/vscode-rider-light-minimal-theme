@@ -22,10 +22,8 @@ class BaseSyntax(BaseLanguage):
     @override
     def textmate_rules(self, theme: Theme) -> list[TokenColorRule]:
         s = theme.syntax
-        error = theme.editor.output.error
+        error = theme.syntax_error
         return [
-            # Global settings (TextMate convention)
-            tcr("Global settings", [], s.foreground),
             # ── Comments ──
             tcr(
                 "Comments",
@@ -43,6 +41,7 @@ class BaseSyntax(BaseLanguage):
                 s.comment,
                 FontStyle.ITALIC,
             ),
+            tcr("Enum members", "variable.other.enummember", s.enum_member),
             tcr(
                 "Doc comment tags",
                 [

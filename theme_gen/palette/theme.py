@@ -3,9 +3,10 @@
 from dataclasses import dataclass
 from typing import Self
 
+from theme_gen.core.tcol import TCol
 from theme_gen.palette.editor import EditorPalette
 from theme_gen.palette.palette import Palette
-from theme_gen.palette.syntax import SyntaxPalette
+from theme_gen.palette.syntax import SyntaxPalette, editor_contrast_floor
 
 
 @dataclass(frozen=True)
@@ -16,6 +17,18 @@ class Theme:
     syntax: SyntaxPalette
     editor: EditorPalette
     is_dark: bool
+
+    @property
+    def syntax_error(self) -> TCol:
+        """Error foreground for code that also appears over editor highlights."""
+        return self.palette.error.with_min_contrast(
+            self.palette.background, editor_contrast_floor(is_dark=self.is_dark)
+        )
+
+    @property
+    def markdown_table_code(self) -> TCol:
+        """Use the comment hue with AA contrast on both preview table row backgrounds."""
+        return self.syntax.comment.with_min_contrast((self.palette.background, self.palette.panel_bg), 4.6)
 
     @classmethod
     def create(

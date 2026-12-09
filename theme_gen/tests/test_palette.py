@@ -1,13 +1,13 @@
 """Tests for TCol ramp steps and Palette."""
 
+import pytest
+
 from theme_gen.core.tcol import TCol
 from theme_gen.palette.palette import Palette
 
-_RAMP_STEP_COUNT = 9
 _ACHROMATIC_CHROMA_MAX = 0.01
 
 
-_CHROMA_TOLERANCE = 0.02
 _HUE_TOLERANCE = 2.0
 
 
@@ -21,47 +21,46 @@ _FG_DARK_MIN_LIGHTNESS = 0.7
 
 
 class TestTColRampSteps:
-    def test_produces_9_steps(self) -> None:
-        c = TCol.from_oklch(0.50, 0.14, 262.0)
-        steps = [c.s100, c.s200, c.s300, c.s400, c.s500, c.s600, c.s700, c.s800, c.s900]
-        assert len(steps) == _RAMP_STEP_COUNT
-
     def test_lightness_decreases(self) -> None:
-        c = TCol.from_oklch(0.50, 0.14, 262.0)
-        steps = [c.s100, c.s200, c.s300, c.s400, c.s500, c.s600, c.s700, c.s800, c.s900]
-        for i in range(len(steps) - 1):
-            assert steps[i].lightness > steps[i + 1].lightness
+        color = TCol.from_oklch(0.50, 0.14, 262.0)
+        lightness = [color.shade(step).lightness for step in range(100, 1000, 100)]
+        assert lightness == sorted(set(lightness), reverse=True)
 
-    def test_all_steps_are_tcol(self) -> None:
-        c = TCol.from_oklch(0.50, 0.10, 120.0)
-        for attr in [
-            "s100",
-            "s200",
-            "s300",
-            "s400",
-            "s500",
-            "s600",
-            "s700",
-            "s800",
-            "s900",
-        ]:
-            assert isinstance(getattr(c, attr), TCol)
+    def test_rejects_an_unknown_step(self) -> None:
+        color = TCol.from_oklch(0.50, 0.14, 262.0)
+        with pytest.raises(ValueError, match="unknown shade step 350"):
+            _ = color.shade(350)
 
     def test_achromatic_ramp(self) -> None:
         c = TCol.from_oklch(0.50, 0.0, 0.0)
-        assert c.s500.c < _ACHROMATIC_CHROMA_MAX
+        assert c.shade(500).c < _ACHROMATIC_CHROMA_MAX
 
     def test_preserves_hue_and_scales_chroma(self) -> None:
         c = TCol.from_oklch(0.50, 0.14, 262.0)
-        step = c.s300
+        step = c.shade(300)
         # Hue preserved
         assert abs(step.h - 262.0) < _HUE_TOLERANCE
-        # Chroma scaled down (s300 scale = 0.48)
+        # Chroma scaled down (step 300 scale = 0.48)
         assert step.c < c.c
         assert step.c > 0.0
 
 
 class TestPalette:
+    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
+    def test_list_foreground_contrasts_across_surfaces(self, *, is_dark: bool) -> None:
+        palette = Palette.for_dark() if is_dark else Palette.for_light()
+        color = TCol("#000000" if is_dark else "#FFFFFF")
+        actual = palette.list_foreground(color)
+        surfaces = (
+            palette.panel_bg,
+            palette.selection_bg.over(palette.panel_bg),
+            palette.list_focus_bg.over(palette.panel_bg),
+            palette.inactive_list_bg.over(palette.panel_bg),
+            palette.selection_bg.over(palette.surface_elevated),
+        )
+        floor = 4.6
+        assert all(actual.rendered_contrast(surface) >= floor for surface in surfaces)
+
     def test_for_light_produces_valid_fields(self) -> None:
         p = Palette.for_light()
         assert isinstance(p.accent, TCol)
@@ -102,11 +101,11 @@ class TestPalette:
 
     def test_hover_bg_is_distinct_from_panel(self) -> None:
         p = Palette.for_light()
-        assert p.hover_bg.lightness < p.panel_bg.lightness
+        assert p.hover_bg.over(p.panel_bg).lightness < p.panel_bg.lightness
 
     def test_selection_bg_is_darker_than_panel(self) -> None:
         p = Palette.for_light()
-        assert p.selection_bg.lightness < p.panel_bg.lightness
+        assert p.selection_bg.over(p.panel_bg).lightness < p.panel_bg.lightness
 
     def test_for_dark_produces_valid_fields(self) -> None:
         p = Palette.for_dark()
@@ -137,7 +136,7 @@ class TestPalette:
         p = Palette.for_dark()
         assert p.gutter_add.a < 1.0
         assert p.diff_insert.a < 1.0
-        assert p.error_bg.a < 1.0
+        assert p.error_bg.a == p.warn_bg.a == p.info_bg.a == 1.0
         assert p.scrollbar_thumb.a < 1.0
 
     def test_git_decorations_step_away_from_sidebar_surface(self) -> None:
@@ -163,5 +162,5 @@ class TestPalette:
         p = Palette.for_light()
         assert p.gutter_add.a < 1.0
         assert p.diff_insert.a < 1.0
-        assert p.error_bg.a < 1.0
+        assert p.error_bg.a == p.warn_bg.a == p.info_bg.a == 1.0
         assert p.scrollbar_thumb.a < 1.0

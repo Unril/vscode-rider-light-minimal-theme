@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Generic Markdown — Rider Light Minimal Preview</title>
+	<!-- Load the pinned VS Code preview styles independently so either can fail without blocking the page. -->
+	<style id="vscode-base-styles"></style>
+	<style id="vscode-highlight-styles"></style>
+	<script>
+		const vscodeStyles = 'https://raw.githubusercontent.com/microsoft/vscode/b26542a094/extensions/markdown-language-features/media/';
+		for (const [id, file] of [
+			['vscode-base-styles', 'markdown.css'],
+			['vscode-highlight-styles', 'highlight.css'],
+		]) {
+			fetch(vscodeStyles + file)
+				.then((response) => {
+					if (!response.ok) throw new Error(`${response.status} ${file}`);
+					return response.text();
+				})
+				.then((css) => {
+					document.getElementById(id).textContent = css;
+				})
+				.catch((error) => console.error(`Could not load VS Code ${file}`, error));
+		}
+	</script>
+	<!-- Local Rider Light Minimal preview stylesheets from this repo -->
+	<link rel="stylesheet" type="text/css" href="../../../../styles/markdown-variables.css">
+	<link rel="stylesheet" type="text/css" href="../../../../styles/markdown-preview.css">
+	<link rel="stylesheet" type="text/css" href="../../../../styles/markdown-highlight.css">
+	<script defer src="../../../../src/markdown-preview.js"></script>
+	<style>
+		:root {
+			--markdown-font-family: 'Segoe UI', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+			--markdown-font-size: 14px;
+			--markdown-line-height: 1.6;
+		}
+
+		/* Host webview variables normally injected by VS Code. */
+		body {
+			--vscode-editor-font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+			--vscode-editor-background: var(--rlm-code-bg);
+			--vscode-editor-foreground: var(--rlm-fg);
+			--vscode-textCodeBlock-background: var(--rlm-panel);
+			--vscode-widget-border: var(--rlm-border);
+			--vscode-textLink-foreground: var(--rlm-accent);
+			--vscode-textLink-activeForeground: var(--rlm-link-active);
+			margin: 0;
+			font-family: var(--markdown-font-family);
+			font-size: var(--markdown-font-size);
+			line-height: var(--markdown-line-height);
+			background-color: var(--vscode-editor-background);
+			color: var(--vscode-editor-foreground);
+		}
+
+		body.vscode-dark {
+			color-scheme: dark;
+		}
+
+		.preview-controls {
+			display: flex;
+			justify-content: flex-end;
+			max-width: 980px;
+			margin: 0 auto 16px;
+		}
+
+		.preview-controls label {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4em;
+		}
+
+		.preview-controls input {
+			margin: 0;
+			accent-color: var(--rlm-accent);
+		}
+
+		.rlm-preview pre,
+		.rlm-preview pre code {
+			font-family: var(--vscode-editor-font-family);
+		}
+	</style>
+</head>
+<body class="vscode-body vscode-light scrollBeyondLastLine wordWrap">
+	<div class="preview-controls">
+		<label><input id="preview-dark" type="checkbox" role="switch"> Dark theme</label>
+	</div>
+	<script>
+		const darkPreview = document.getElementById('preview-dark');
+		function updatePreviewTheme() {
+			document.body.classList.toggle('vscode-dark', darkPreview.checked);
+			document.body.classList.toggle('vscode-light', !darkPreview.checked);
+		}
+		darkPreview.addEventListener('change', updatePreviewTheme);
+		updatePreviewTheme();
+	</script>
+	<div class="markdown-body" dir="auto"><div class="rlm-preview"><span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<pre class="frontmatter hljs" title="Frontmatter" data-vscode-context='{&quot;webviewSection&quot;:&quot;frontMatter&quot;}'><code class="language-yaml"><span class="hljs-attr">title:</span> <span class="hljs-string">Generic</span> <span class="hljs-string">Markdown</span>
+<span class="hljs-attr">date:</span> <span class="hljs-number">2026-03-19</span>
+<span class="hljs-attr">tags:</span> [<span class="hljs-string">example</span>, <span class="hljs-string">tokens</span>]
+<span class="hljs-attr">draft:</span> <span class="hljs-literal">false</span></code></pre>
+<h1 data-line="7" class="code-line" dir="auto" id="heading-1">Heading 1</h1>
+<h2 data-line="9" class="code-line" dir="auto" id="heading-2">Heading 2</h2>
+<h3 data-line="11" class="code-line" dir="auto" id="heading-3">Heading 3</h3>
+<h4 data-line="13" class="code-line" dir="auto" id="heading-4">Heading 4</h4>
+<h5 data-line="15" class="code-line" dir="auto" id="heading-5">Heading 5</h5>
+<h6 data-line="17" class="code-line" dir="auto" id="heading-6">Heading 6</h6>
+<p data-line="19" class="code-line" dir="auto">Body text with <strong>bold</strong>, <em>italic</em>, <strong><em>bold italic</em></strong>, and <s>strikethrough</s>.</p>
+<p data-line="21" class="code-line" dir="auto">Inline <code>code span</code> and a <a href="https://example.com" title="title" data-href="https://example.com">link text</a>.</p>
+<p data-line="23" class="code-line" dir="auto">Other url <a href="mailto:fake@example.com" data-href="mailto:fake@example.com">fake@example.com</a></p>
+<blockquote data-line="25" class="code-line" dir="auto">
+<p data-line="25" class="code-line" dir="auto">Blockquote with <strong>bold</strong> inside.</p>
+<blockquote data-line="27" class="code-line" dir="auto">
+<p data-line="27" class="code-line" dir="auto">Level 2 nested.</p>
+<blockquote data-line="29" class="code-line" dir="auto">
+<p data-line="29" class="code-line" dir="auto">Level 3.</p>
+<blockquote data-line="31" class="code-line" dir="auto">
+<p data-line="31" class="code-line" dir="auto">Level 4.</p>
+<blockquote data-line="33" class="code-line" dir="auto">
+<p data-line="33" class="code-line" dir="auto">Level 5.</p>
+<blockquote data-line="35" class="code-line" dir="auto">
+<p data-line="35" class="code-line" dir="auto">Level 6 maximum depth.</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+<p data-line="37" class="code-line" dir="auto">Example <a href="https://en.wikipedia.org/wiki/Hobbit#Lifestyle" data-href="https://en.wikipedia.org/wiki/Hobbit#Lifestyle">hobbit-hole</a></p>
+<ul data-line="39" class="code-line" dir="auto">
+<li data-line="39" class="code-line" dir="auto">Level 1
+<ul data-line="40" class="code-line" dir="auto">
+<li data-line="40" class="code-line" dir="auto">Level 2
+<ul data-line="41" class="code-line" dir="auto">
+<li data-line="41" class="code-line" dir="auto">Level 3
+<ul data-line="42" class="code-line" dir="auto">
+<li data-line="42" class="code-line" dir="auto">Level 4
+<ul data-line="43" class="code-line" dir="auto">
+<li data-line="43" class="code-line" dir="auto">Level 5
+<ul data-line="44" class="code-line" dir="auto">
+<li data-line="44" class="code-line" dir="auto">Level 6</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li data-line="45" class="code-line" dir="auto">Bullet item 2</li>
+<li data-line="46" class="code-line" dir="auto">Bullet item 3</li>
+</ul>
+<ol data-line="48" class="code-line" dir="auto">
+<li data-line="48" class="code-line" dir="auto">Ordered item
+<ol data-line="49" class="code-line" dir="auto">
+<li data-line="49" class="code-line" dir="auto">Nested ordered
+<ol data-line="50" class="code-line" dir="auto">
+<li data-line="50" class="code-line" dir="auto">Deep ordered
+<ol data-line="51" class="code-line" dir="auto">
+<li data-line="51" class="code-line" dir="auto">Deeper ordered
+<ol data-line="52" class="code-line" dir="auto">
+<li data-line="52" class="code-line" dir="auto">Even deeper
+<ol data-line="53" class="code-line" dir="auto">
+<li data-line="53" class="code-line" dir="auto">Maximum depth</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li data-line="54" class="code-line" dir="auto">Second item
+<ul data-line="55" class="code-line" dir="auto">
+<li data-line="55" class="code-line" dir="auto">Mixed nested
+<ol data-line="56" class="code-line" dir="auto">
+<li data-line="56" class="code-line" dir="auto">Deep ordered
+<ul data-line="57" class="code-line" dir="auto">
+<li data-line="57" class="code-line" dir="auto">Mixed again</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ol>
+<ul data-line="59" class="code-line" dir="auto">
+<li data-line="59" class="code-line" dir="auto">[x] Done task</li>
+<li data-line="60" class="code-line" dir="auto">[ ] Pending task</li>
+</ul>
+<div class="rlm-table-scroll"><table data-line="62" class="code-line" dir="auto">
+<thead data-line="62" class="code-line" dir="auto">
+<tr data-line="62" class="code-line" dir="auto">
+<th>Name</th>
+<th style="text-align:center">Type</th>
+<th style="text-align:right">Default</th>
+</tr>
+</thead>
+<tbody data-line="64" class="code-line" dir="auto">
+<tr data-line="64" class="code-line" dir="auto">
+<td><code>host</code></td>
+<td style="text-align:center">string</td>
+<td style="text-align:right"><code>localhost</code></td>
+</tr>
+<tr data-line="65" class="code-line" dir="auto">
+<td>port</td>
+<td style="text-align:center">number</td>
+<td style="text-align:right">&quot;5432.123&quot;</td>
+</tr>
+</tbody>
+</table>
+</div>
+<pre><code data-line="67" class="code-line language-kotlin" dir="auto"><span class="hljs-keyword">val</span> x = <span class="hljs-number">1</span>
+</code></pre>
+<pre><code data-line="71" class="code-line language-java" dir="auto"><span class="hljs-meta">@Service</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">UserService</span> {
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">final</span> UserRepository repository;
+
+    <span class="hljs-keyword">public</span> Optional&lt;User&gt; <span class="hljs-title function_">findUser</span><span class="hljs-params">(Long id)</span> {
+        <span class="hljs-keyword">if</span> (id == <span class="hljs-literal">null</span>) {
+            <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">IllegalArgumentException</span>(<span class="hljs-string">&quot;ID must not be null&quot;</span>);
+        }
+        <span class="hljs-keyword">return</span> repository.findById(id);
+    }
+}
+</code></pre>
+<pre><code data-line="85" class="code-line language-python" dir="auto"><span class="hljs-keyword">from</span> dataclasses <span class="hljs-keyword">import</span> dataclass
+
+<span class="hljs-meta">@dataclass(<span class="hljs-params">frozen=<span class="hljs-literal">True</span></span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Config</span>:
+    host: <span class="hljs-built_in">str</span> = <span class="hljs-string">&quot;localhost&quot;</span>
+    port: <span class="hljs-built_in">int</span> = <span class="hljs-number">5432</span>
+    debug: <span class="hljs-built_in">bool</span> = <span class="hljs-literal">False</span>
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">connect</span>(<span class="hljs-params">config: Config</span>) -&gt; <span class="hljs-literal">None</span>:
+    <span class="hljs-built_in">print</span>(<span class="hljs-string">f&quot;Connecting to <span class="hljs-subst">{config.host}</span>:<span class="hljs-subst">{config.port}</span>&quot;</span>)
+</code></pre>
+<pre><code data-line="98" class="code-line language-typescript" dir="auto"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">User</span> {
+  <span class="hljs-keyword">readonly</span> <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">name</span>: <span class="hljs-built_in">string</span>;
+}
+
+<span class="hljs-keyword">const</span> greet = (<span class="hljs-attr">user</span>: <span class="hljs-title class_">User</span>): <span class="hljs-function"><span class="hljs-params">string</span> =&gt;</span> <span class="hljs-string">`Hello, <span class="hljs-subst">${user.name}</span>!`</span>;
+</code></pre>
+<pre><code data-line="107" class="code-line language-text" dir="auto">some text
+some other text
+</code></pre>
+<hr data-line="112" class="code-line" dir="auto">
+<p data-line="114" class="code-line" dir="auto">Image ref: <img src="https://placehold.co/15x15/AE8C41/AE8C41.png" alt="alt text" data-src="https://placehold.co/15x15/AE8C41/AE8C41.png"></p>
+<h2 data-line="118" class="code-line" dir="auto" id="prose-and-links">Prose and links</h2>
+<p data-line="120" class="code-line" dir="auto">Review the <a href="#wide-table" data-href="#wide-table">wide table</a> for the full set of fields, then check the <a href="#long-code-block" data-href="#long-code-block">long code block</a> for the exact command. The <strong>required fields</strong> are marked in each row, and <strong><em>optional overrides</em></strong> are covered in the <a href="#quoted-instructions" data-href="#quoted-instructions">quoted instructions</a>. Before signing off, compare the <a href="#tight-task-list" data-href="#tight-task-list">tight task list</a> and the <a href="#loose-task-list" data-href="#loose-task-list">loose task list</a>, then open the <a href="#long-code-block" data-href="#long-code-block"><code>--preview-width</code> example</a> to try a narrower layout. The <a href="#heading-1" data-href="#heading-1">heading examples</a> show the same <strong>strong emphasis</strong> next to <a href="#prose-and-links" data-href="#prose-and-links">ordinary links</a> and plain text.</p>
+<p data-line="122" class="code-line" dir="auto">The <strong>first pass</strong> uses the default font size. The <b>second pass</b> uses a larger font size, and the <strong><em>final pass</em></strong> uses a narrow preview pane. Compare each emphasized phrase with the surrounding regular text.</p>
+<h2 data-line="124" class="code-line" dir="auto" id="wide-table">Wide table</h2>
+<p data-line="126" class="code-line" dir="auto">This paragraph should fit the preview width even when the table needs horizontal scrolling.</p>
+<div class="rlm-table-scroll"><table data-line="128" class="code-line" dir="auto">
+<thead data-line="128" class="code-line" dir="auto">
+<tr data-line="128" class="code-line" dir="auto">
+<th>Environment</th>
+<th>Service</th>
+<th>Deployment region</th>
+<th>Tenant identifier</th>
+<th style="text-align:center">Version</th>
+<th>Health check URL</th>
+<th style="text-align:right">Worker count</th>
+<th style="text-align:right">Timeout (ms)</th>
+<th>Retry policy</th>
+<th>Log level</th>
+<th>Build artifact</th>
+<th>Last verified</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody data-line="130" class="code-line" dir="auto">
+<tr data-line="130" class="code-line" dir="auto">
+<td>Production</td>
+<td>User Service</td>
+<td>Europe Central</td>
+<td><code>tenant-prod-eu-central-01</code></td>
+<td style="text-align:center">2.4.0</td>
+<td><code>https://api.example.com/v2/health/readiness</code></td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">30000</td>
+<td>Exponential backoff</td>
+<td>Info</td>
+<td><code>user-service-production-europe-central-release-2026-12-08-build-01742-linux-x86_64.tar.gz</code></td>
+<td>2026-12-08</td>
+<td>Ready</td>
+</tr>
+<tr data-line="131" class="code-line" dir="auto">
+<td>Staging</td>
+<td>User Service</td>
+<td>Europe West</td>
+<td><code>tenant-stage-eu-west-02</code></td>
+<td style="text-align:center">2.5.0-rc.1</td>
+<td><code>https://staging.example.com/v2/health/readiness</code></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">15000</td>
+<td>Fixed interval</td>
+<td>Debug</td>
+<td><code>user-service-staging-europe-west-preview-2026-12-08-build-01749-linux-x86_64.tar.gz</code></td>
+<td>2026-12-08</td>
+<td>Testing</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-line="133" class="code-line" dir="auto">This paragraph should remain fully readable after scrolling the table to its last column.</p>
+<h2 data-line="135" class="code-line" dir="auto" id="long-code-block">Long code block</h2>
+<pre><code data-line="137" class="code-line language-bash" dir="auto"><span class="hljs-comment"># Check the preview at a narrow width.</span>
+preview-check --theme <span class="hljs-string">&quot;<span class="hljs-variable">${PREVIEW_THEME:-rider-light-minimal-dark}</span>&quot;</span> --preview-width 320 --include wide-table,quoted-lists,nested-tasks,link-heavy-prose --report <span class="hljs-string">&quot;output/markdown-preview-layout-check.json&quot;</span>
+</code></pre>
+<p data-line="142" class="code-line" dir="auto">This paragraph should fit the preview width while the command wraps or scrolls according to the preview settings.</p>
+<h2 data-line="144" class="code-line" dir="auto" id="quoted-instructions">Quoted instructions</h2>
+<blockquote data-line="146" class="code-line" dir="auto">
+<p data-line="146" class="code-line" dir="auto">Review the following items in a narrow pane.</p>
+<ul data-line="148" class="code-line" dir="auto">
+<li data-line="148" class="code-line" dir="auto">Keep the <strong>quoted list text</strong> consistent with the quoted paragraph.</li>
+<li data-line="149" class="code-line" dir="auto">Compare <a href="#prose-and-links" data-href="#prose-and-links">linked text</a> with <code>inline code</code>.</li>
+</ul>
+<blockquote data-line="151" class="code-line" dir="auto">
+<p data-line="151" class="code-line" dir="auto">Check the nested quote independently.</p>
+<ol data-line="153" class="code-line" dir="auto">
+<li data-line="153" class="code-line" dir="auto">Compare the ordered list with the surrounding quote text.</li>
+<li data-line="154" class="code-line" dir="auto">Follow the <a href="#wide-table" data-href="#wide-table">table link</a> using the keyboard.</li>
+</ol>
+</blockquote>
+</blockquote>
+<h2 data-line="156" class="code-line" dir="auto" id="task-lists">Task lists</h2>
+<h3 data-line="158" class="code-line" dir="auto" id="tight-task-list">Tight task list</h3>
+<ul data-line="160" class="code-line" dir="auto">
+<li data-line="160" class="code-line" dir="auto">[x] Reviewed the page layout
+<ul data-line="161" class="code-line" dir="auto">
+<li data-line="161" class="code-line" dir="auto">[ ] Still open: check <a href="#wide-table" data-href="#wide-table">the wide table</a></li>
+<li data-line="162" class="code-line" dir="auto">[x] Done: check <code>inline code</code></li>
+</ul>
+</li>
+<li data-line="163" class="code-line" dir="auto">[ ] Review the remaining cases
+<ul data-line="164" class="code-line" dir="auto">
+<li data-line="164" class="code-line" dir="auto">[x] Done: verify normal-width prose</li>
+</ul>
+</li>
+</ul>
+<h3 data-line="166" class="code-line" dir="auto" id="loose-task-list">Loose task list</h3>
+<ul data-line="168" class="code-line" dir="auto">
+<li data-line="168" class="code-line" dir="auto">
+<p data-line="168" class="code-line" dir="auto">[x] Reviewed the default preview size.</p>
+<p data-line="170" class="code-line" dir="auto">The parent has a second paragraph linking to the <a href="#prose-and-links" data-href="#prose-and-links">prose readability examples</a>.</p>
+<ul data-line="172" class="code-line" dir="auto">
+<li data-line="172" class="code-line" dir="auto">
+<p data-line="172" class="code-line" dir="auto">[ ] Still open: review the enlarged preview size.</p>
+<p data-line="174" class="code-line" dir="auto">The unchecked child also has a second paragraph.</p>
+</li>
+</ul>
+</li>
+<li data-line="176" class="code-line" dir="auto">
+<p data-line="176" class="code-line" dir="auto">[ ] Review keyboard focus.</p>
+</li>
+</ul>
+<h3 data-line="178" class="code-line" dir="auto" id="labeled-checkboxes">Labeled checkboxes</h3>
+<div  data-line="180" class="code-line" dir="auto" ></div>
+<ul class="contains-task-list">
+  <li class="task-list-item">
+    <label><input class="task-list-item-checkbox" type="checkbox" checked disabled> Done: review the default font size</label>
+    <ul class="contains-task-list">
+      <li class="task-list-item">
+        <label><input class="task-list-item-checkbox" type="checkbox" disabled> Still open: review the enlarged font size</label>
+      </li>
+    </ul>
+  </li>
+</ul>
+<h2 data-line="191" class="code-line" dir="auto" id="right-to-left-layout">Right-to-left layout</h2>
+<div  data-line="193" class="code-line" dir="auto" ></div>
+<div dir="rtl" lang="ar">
+  <blockquote>اقتباس مع <strong><a href="#wide-table">رابط الجدول</a></strong>
+    <blockquote>اقتباس متداخل</blockquote>
+  </blockquote>
+  <table>
+    <thead><tr><th>الاسم</th><th style="text-align: center">الوسط</th><th style="text-align: right">اليمين</th></tr></thead>
+    <tbody><tr><td>ألف</td><td>باء</td><td>جيم</td></tr></tbody>
+  </table>
+</div>
+</div><div class="code-line" data-line="203"></div></div>
+
+</body>
+</html>

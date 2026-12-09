@@ -20,6 +20,8 @@ dev = [
 ]
 test = [
   "pytest>=9.2.0",
+  "tinycss2>=1.5.1",
+  "types-tinycss2>=1.5.1.20261122",
 ]
 
 [build-system]

@@ -18,6 +18,7 @@ class DebugSection(UISection):
         return {
             # Debug toolbar
             "debugToolBar.background": p.panel_bg,
+            "debugToolBar.border": p.border,
             # Debug console
             "debugConsole.infoForeground": fg,
             "debugConsole.warningForeground": p.warning,
@@ -36,13 +37,13 @@ class DebugSection(UISection):
             "debugTokenExpression.error": p.error,
             # Debug view labels
             "debugView.exceptionLabelBackground": p.error.a15,
-            "debugView.exceptionLabelForeground": p.error,
+            "debugView.exceptionLabelForeground": p.debug_exception_fg,
             "debugView.stateLabelBackground": p.accent.a15,
-            "debugView.stateLabelForeground": p.accent,
+            "debugView.stateLabelForeground": p.debug_state_fg,
             "debugView.valueChangedHighlight": p.accent.a25,
             # Debug exception widget
             "debugExceptionWidget.background": p.error_bg,
-            "debugExceptionWidget.border": p.error_border,
+            "debugExceptionWidget.border": p.error,
             # Debug icons
             "debugIcon.breakpointForeground": p.error,
             "debugIcon.breakpointDisabledForeground": p.fg_disabled,

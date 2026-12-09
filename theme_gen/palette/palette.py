@@ -30,6 +30,9 @@ _DARK_BG_CHROMA = 0.018
 # when large contiguous surface areas filled the viewport.)
 _LIGHT_SURFACE_HUE = 85.0
 _LIGHT_SURFACE_CHROMA = 0.002
+_TEXT_CONTRAST_FLOOR = 4.6  # Allow for quantization to 8-bit sRGB.
+_STATUS_HOVER_CONTRAST_FLOOR = 6.0
+_STATUS_HOVER_CONTRAST_MULTIPLIER = 1.15
 
 
 @dataclass(frozen=True)
@@ -47,6 +50,7 @@ class Palette:
     # elevated > default > subtle > sunken; readers parse depth by contrast.
     surface_elevated: TCol  # hover cards, command palette, notifications
     foreground: TCol
+    transparent: TCol
     background: TCol  # "surface_default" -- editor, active tab, tab row, inputs
     panel_bg: TCol  # "surface_subtle" -- sidebar, title bar, inactive tab, section headers, peek view, minimap
     surface_sunken: TCol  # activity bar, status bar -- deepest container chrome
@@ -67,9 +71,14 @@ class Palette:
     hover_bg: TCol  # accent-tinted -- focus, drop targets, primary actions
     hover_bg_neutral: TCol  # neutral -- everyday list/tree row hover
     selection_bg: TCol
+    list_focus_bg: TCol
+    list_drop_bg: TCol
+    inactive_list_bg: TCol
+
+    debug_exception_fg: TCol
+    debug_state_fg: TCol
 
     # Derived: accent
-    link: TCol
     accent_hover: TCol
 
     # Validation backgrounds and borders
@@ -113,19 +122,98 @@ class Palette:
     # UI chrome (neutral derived)
     btn_secondary_bg: TCol
     text_separator: TCol
-    status_prominent_bg: TCol
+    status_prominent_hover_bg: TCol
     # Welcome-page tile under the pointer: must read as feedback relative to the resting tile (panel_bg) without looking
     # like a press -- darker (sunken) on light, lighter (elevated) on dark.
     welcome_tile_hover: TCol
 
     # Reusable overlays and tints
-    shadow: TCol  # fg @ 15% -- widget shadow, button border, preformat bg
-    drop_bg: TCol  # accent @ 15% -- drop targets, focus backgrounds, slash cmd bg
-    accent_wash: TCol  # accent @ 5% -- very faint accent tint (chat request bg)
-    hover_bg_opaque: TCol  # accent s100 -- opaque accent tint for terminal/sticky hover
+    shadow: TCol
+    drop_bg: TCol  # Drop targets, focus backgrounds, and slash command background.
+    accent_wash: TCol  # Faint accent tint for chat requests.
+    hover_bg_opaque: TCol  # Opaque accent tint for terminal and sticky scroll hover.
 
     # Variant flag
     is_dark: bool
+
+    def list_foreground(self, color: TCol) -> TCol:
+        """Adjust a label color for resting, selected, focused, and inactive rows."""
+        surfaces = (
+            self.panel_bg,
+            self.selection_bg.over(self.panel_bg),
+            self.list_focus_bg.over(self.panel_bg),
+            self.inactive_list_bg.over(self.panel_bg),
+            self.selection_bg.over(self.surface_elevated),
+        )
+        return color.with_min_contrast(surfaces, _TEXT_CONTRAST_FLOOR)
+
+    @property
+    def selected_tab_bg(self) -> TCol:
+        return self.selection_bg.over(self.panel_bg)
+
+    @property
+    def match_fg(self) -> TCol:
+        return self.list_foreground(self.accent)
+
+    @property
+    def primary_button_fills(self) -> tuple[TCol, TCol]:
+        """Return the resting and hover fills for primary buttons."""
+        if not self.is_dark:
+            return self.accent, self.accent_hover
+        resting = self.accent.mix(self.background, 0.22).with_min_contrast(self.fg_on_accent, _TEXT_CONTRAST_FLOOR)
+        hover = self.accent.mix(self.background, 0.15)
+        return resting, hover
+
+    @property
+    def secondary_button_border(self) -> TCol:
+        """Keep the secondary button outline visible on panels and popovers."""
+        surfaces = (self.panel_bg, self.surface_elevated, self.btn_secondary_bg, self.border_subtle)
+        return self.border.with_min_contrast(surfaces, 3.1)
+
+    @property
+    def status_hover_bg(self) -> TCol:
+        return self.hover_bg.over(self.surface_sunken)
+
+    @property
+    def status_active_bg(self) -> TCol:
+        return self.selection_bg.over(self.surface_sunken)
+
+    @property
+    def status_prominent_bg(self) -> TCol:
+        return self.drop_bg.over(self.surface_sunken)
+
+    @property
+    def popup_separator(self) -> TCol:
+        """Keep menu and picker dividers visible on the elevated popup surface."""
+        if self.is_dark:
+            return self.border_subtle.with_min_contrast(self.surface_elevated, 1.35)
+        return self.border_subtle
+
+    @property
+    def validation_error_fg(self) -> TCol:
+        return self.error.with_min_contrast(self.error_bg, _TEXT_CONTRAST_FLOOR)
+
+    @property
+    def validation_warning_fg(self) -> TCol:
+        return self.warning.with_min_contrast(self.warn_bg, _TEXT_CONTRAST_FLOOR)
+
+    @property
+    def validation_info_fg(self) -> TCol:
+        return self.accent.with_min_contrast(self.info_bg, _TEXT_CONTRAST_FLOOR)
+
+    @property
+    def status_error_hover_bg(self) -> TCol:
+        return self._status_hover_bg(self.error)
+
+    @property
+    def status_warning_hover_bg(self) -> TCol:
+        return self._status_hover_bg(self.warning)
+
+    def _status_hover_bg(self, resting: TCol) -> TCol:
+        contrast = resting.rendered_contrast(self.fg_on_accent)
+        return resting.with_min_contrast(
+            self.fg_on_accent, max(_STATUS_HOVER_CONTRAST_FLOOR, contrast * _STATUS_HOVER_CONTRAST_MULTIPLIER)
+        )
 
     @classmethod
     def for_light(cls, accent_hue: float = 262.0) -> Self:
@@ -134,13 +222,12 @@ class Palette:
         Surface hierarchy (4 levels, warm off-white base):
           L=1.000  elevated -- hover cards, command palette, notifications
           L=0.995  default  -- editor, active tab, inputs (warm off-white)
-          L=0.955  subtle   -- sidebar, title bar, inactive tabs, section headers, peek view
-          L=0.920  sunken   -- activity bar, status bar
-          L=0.910  border_subtle -- tab separators, input borders, section dividers
-          L=0.850  border        -- widget edges, panel outlines, focused inputs
+          L=0.965  subtle   -- sidebar, title bar, section headers, peek view
+          L=0.935  sunken   -- activity bar, status bar, inactive tabs
+          L=0.920  border_subtle -- tab separators, input borders, section dividers
+          L=0.870  border        -- widget edges, panel outlines, focused inputs
 
-        Chrome contrast inspired by VS Code Light+ (5% editor/sidebar delta)
-        tempered with this theme's warmer, softer aesthetic.
+        Editor and sidebar surfaces have a 0.030 lightness difference.
 
         Foreground hierarchy:
           L=0.20  foreground, icons (near-black)
@@ -167,14 +254,15 @@ class Palette:
         # Foregrounds -- darker than before for better contrast (Rider uses #000000)
         fg = TCol.from_oklch(_FG_LIGHTNESS_LIGHT, 0.0, 0.0)
 
-        accent = accent_base.s600.with_min_contrast(panel, 4.6)
-        secondary = secondary_base.s600.with_min_contrast(panel, 4.6)
+        accent = accent_base.shade(600).with_min_contrast(panel, 4.6)
+        secondary = secondary_base.shade(600).with_min_contrast(panel, 4.6)
         error_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_ERROR)
         warning_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_WARNING)
         success_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_SUCCESS)
-        error = error_base.s600.with_min_contrast(panel, 4.6)
-        warning = warning_base.s400.with_min_contrast(panel, 4.6)
-        success = success_base.s600.with_min_contrast(panel, 4.6)
+        error = error_base.shade(600).with_min_contrast(panel, 4.6)
+        warning = warning_base.shade(400).with_min_contrast(panel, 4.6)
+        success = success_base.shade(600).with_min_contrast(panel, 4.6)
+        selection = focus = accent.a15
 
         return cls(
             accent=accent,
@@ -184,6 +272,7 @@ class Palette:
             success=success,
             surface_elevated=elevated,
             foreground=fg,
+            transparent=fg.with_alpha(0.0),
             background=default_bg,
             panel_bg=panel,
             surface_sunken=sunken,
@@ -193,34 +282,37 @@ class Palette:
             # (not 4.5) absorbs quantization loss when Brent's OKLCH solution is
             # rounded to 8-bit sRGB -- without the buffer the output misses 4.5:1
             # by ~0.02 on sunken (found by quality review).
-            fg_muted=neutral.s600.with_min_contrast(sunken, 4.6),
-            fg_disabled=neutral.s400,
+            fg_muted=neutral.shade(600).with_min_contrast(sunken, 4.6),
+            fg_disabled=neutral.shade(400),
             fg_icon=fg,
             fg_on_accent=elevated,
             hover_bg=accent.with_alpha(0.08),
             hover_bg_neutral=neutral.with_alpha(0.05),
-            selection_bg=accent.with_alpha(0.15),
-            link=accent_base.s800,
-            # accent_hover darker than default s500 so fg_on_accent (white) meets
-            # WCAG AA when layered on the hover color (button, editorLink:active).
-            accent_hover=accent_base.s700,
-            error_bg=error.a05,
+            selection_bg=selection,
+            list_focus_bg=accent.with_alpha(0.10),
+            list_drop_bg=accent.a25,
+            inactive_list_bg=accent.with_alpha(0.12),
+            debug_exception_fg=error.with_min_contrast(error.a15.over(panel), _TEXT_CONTRAST_FLOOR),
+            debug_state_fg=accent.with_min_contrast(accent.a15.over(panel), _TEXT_CONTRAST_FLOOR),
+            # Darken the hover accent so white text meets WCAG AA.
+            accent_hover=accent_base.shade(700),
+            error_bg=error.with_alpha(0.08).over(elevated),
             error_border=error.a50,
-            warn_bg=warning.a05,
+            warn_bg=warning.with_alpha(0.08).over(elevated),
             warn_border=warning.a50,
             # Info border at a50 for semantic consistency with error/warn borders.
             # (An earlier revision used a25 to avoid collision with gutter_mod, but
             # the two almost never co-occur in the same UI region, and a25 is too
             # faint for an actual validation border.)
-            info_bg=accent.a05,
+            info_bg=accent.with_alpha(0.08).over(elevated),
             info_border=accent.a50,
             gutter_add=success.a50,
             gutter_mod=accent.a50,
             gutter_del=error.a50,
             diff_insert_line=success.a05,
             diff_remove_line=error.a05,
-            diff_insert=success.a15,
-            diff_remove=error.a15,
+            diff_insert=success.with_alpha(0.09),
+            diff_remove=error.with_alpha(0.09),
             git_added=success.darker,
             git_modified=accent.darker,
             git_deleted=error.darker,
@@ -230,17 +322,17 @@ class Palette:
             scrollbar_thumb=fg.with_alpha(0.12),  # light scrollbar is gentle; thumb visible, not heavy
             scrollbar_hover=fg.a25,
             scrollbar_active=fg.a50,
-            btn_secondary_bg=neutral.s100,
+            btn_secondary_bg=neutral.shade(100),
             # textSeparator paints <hr> lines in hover tooltips and markdown
             # preview dividers. Must match the theme's soft border system
             # (border_subtle) -- pure foreground reads as harsh on off-white.
             text_separator=border_sub,
-            status_prominent_bg=accent.muted.s600.a50,
+            status_prominent_hover_bg=accent.with_alpha(0.28).over(sunken),
             welcome_tile_hover=sunken,
             shadow=fg.a05,  # soft drop shadow -- widgets float rather than bordered
-            drop_bg=accent.a15,
+            drop_bg=focus,
             accent_wash=accent.a05,
-            hover_bg_opaque=accent.s100,
+            hover_bg_opaque=accent.shade(100),
             is_dark=False,
         )
 
@@ -248,13 +340,13 @@ class Palette:
     def for_dark(cls, accent_hue: float = 262.0) -> Self:
         """Dark variant: derive all fields from accent_hue.
 
-        Surface hierarchy (4 levels, blue-tinted H=262+180=82, C=0.015):
+        Surface hierarchy (4 levels, warm secondary hue at chroma 0.018):
           L=0.300  elevated -- hover cards, command palette, notifications
                               (sits above the line-highlight overlay = editor + fg.a10 ~= L=0.28,
                               rendered via EditorChrome.caret_row -- NOT a palette field)
           L=0.220  default  -- editor, active tab, tab row, inputs
-          L=0.180  subtle   -- sidebar, title bar, inactive tabs, section headers, peek view
-          L=0.150  sunken   -- activity bar, status bar
+          L=0.180  subtle   -- sidebar, title bar, section headers, peek view
+          L=0.150  sunken   -- activity bar, status bar, inactive tabs
           L=0.280  border_subtle -- tab separators, inner dividers
           L=0.350  border        -- widget edges, panel outlines
 
@@ -282,14 +374,16 @@ class Palette:
         # Foregrounds -- light for dark bg
         fg = TCol.from_oklch(_FG_LIGHTNESS_DARK, 0.0, 0.0)
 
-        accent = accent_base.s400
-        secondary = secondary_base.s400
+        accent = accent_base.shade(400)
+        secondary = secondary_base.shade(400)
         error_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_ERROR)
         warning_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_WARNING)
         success_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_SUCCESS)
-        error = error_base.s400.with_min_contrast(panel, 4.6)
-        warning = warning_base.s400.with_min_contrast(panel, 4.6)
-        success = success_base.s400.with_min_contrast(panel, 4.6)
+        error = error_base.shade(400).with_min_contrast(panel, 4.6)
+        warning = warning_base.shade(400).with_min_contrast(panel, 4.6)
+        success = success_base.shade(400).with_min_contrast(panel, 4.6)
+        selection = accent.with_alpha(0.22)
+        focus = accent.a25
 
         return cls(
             accent=accent,
@@ -299,6 +393,7 @@ class Palette:
             success=success,
             surface_elevated=elevated,
             foreground=fg,
+            transparent=fg.with_alpha(0.0),
             background=editor_bg,
             panel_bg=panel,
             surface_sunken=sunken,
@@ -306,20 +401,24 @@ class Palette:
             border_subtle=border_sub,
             # fg_muted targets sunken (deepest chrome) for WCAG AA. Floor 4.6
             # absorbs sRGB quantization loss; see light variant.
-            fg_muted=neutral.s400.with_min_contrast(sunken, 4.6),
-            fg_disabled=neutral.s600,
+            fg_muted=neutral.shade(400).with_min_contrast(sunken, 4.6),
+            fg_disabled=neutral.shade(600),
             fg_icon=fg,
             fg_on_accent=editor_bg,
             hover_bg=accent.with_alpha(0.12),
             hover_bg_neutral=fg.with_alpha(0.06),
-            selection_bg=accent.with_alpha(0.22),
-            link=accent_base.s500,
-            accent_hover=accent_base.s300,
-            error_bg=error.a15,
+            selection_bg=selection,
+            list_focus_bg=focus,
+            list_drop_bg=accent.with_alpha(0.35),
+            inactive_list_bg=accent.with_alpha(0.14),
+            debug_exception_fg=error.with_min_contrast(error.a15.over(panel), _TEXT_CONTRAST_FLOOR),
+            debug_state_fg=accent.with_min_contrast(accent.a15.over(panel), _TEXT_CONTRAST_FLOOR),
+            accent_hover=accent_base.shade(300),
+            error_bg=error.with_alpha(0.10).over(elevated),
             error_border=error.a50,
-            warn_bg=warning.a15,
+            warn_bg=warning.with_alpha(0.10).over(elevated),
             warn_border=warning.a50,
-            info_bg=accent.a15,
+            info_bg=accent.with_alpha(0.10).over(elevated),
             info_border=accent.a50,
             gutter_add=success.a50,
             gutter_mod=accent.a50,
@@ -340,15 +439,15 @@ class Palette:
             scrollbar_thumb=fg.a15,
             scrollbar_hover=fg.a25,
             scrollbar_active=fg.a50,
-            btn_secondary_bg=neutral.s800,
+            btn_secondary_bg=neutral.shade(800),
             # textSeparator -- matches border_subtle for consistency with the
             # theme's divider system (see light variant rationale).
             text_separator=border_sub,
-            status_prominent_bg=accent.muted.s400.a50,
+            status_prominent_hover_bg=accent.with_alpha(0.35).over(sunken),
             welcome_tile_hover=elevated,
             shadow=TCol.from_oklch(0.0, 0.0, 0.0).with_alpha(0.18),  # softer than before (was 0.35)
-            drop_bg=accent.a25,
+            drop_bg=focus,
             accent_wash=accent.a15,
-            hover_bg_opaque=accent.s800,
+            hover_bg_opaque=accent.shade(800),
             is_dark=True,
         )

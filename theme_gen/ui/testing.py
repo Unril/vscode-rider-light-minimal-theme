@@ -20,7 +20,7 @@ class TestingSection(UISection):
             "testing.iconFailed": p.error,
             "testing.iconErrored": p.error,
             "testing.iconSkipped": p.fg_muted,
-            "testing.iconQueued": p.fg_muted,
+            "testing.iconQueued": p.accent,
             "testing.iconUnset": p.fg_muted,
             # Retired (dimmed) variants
             "testing.iconPassed.retired": p.success.a50,
@@ -36,11 +36,15 @@ class TestingSection(UISection):
             "testing.peekHeaderBackground": p.error_bg,
             "testing.messagePeekBorder": p.accent,
             "testing.messagePeekHeaderBackground": p.info_bg,
+            "testing.message.error.badgeBackground": p.error_bg,
+            "testing.message.error.badgeBorder": p.error,
+            "testing.message.error.badgeForeground": p.validation_error_fg,
+            "testing.message.error.lineBackground": p.diff_remove_line,
             # Coverage
-            "testing.coveredBackground": p.success.a05,
+            "testing.coveredBackground": p.diff_insert_line,
             "testing.coveredBorder": p.success.a25,
             "testing.coveredGutterBackground": p.success.a25,
-            "testing.uncoveredBackground": p.error.a05,
+            "testing.uncoveredBackground": p.diff_remove_line,
             "testing.uncoveredBorder": p.error.a25,
             "testing.uncoveredGutterBackground": p.error.a25,
         }

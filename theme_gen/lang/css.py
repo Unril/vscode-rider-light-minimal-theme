@@ -38,7 +38,6 @@ class CssLang(BaseLanguage):
                     "support.type.property-name",
                     "support.type.vendored.property-name",
                     "source.css variable",
-                    "source.coffee.embedded",
                 ],
                 s.keyword,
             ),

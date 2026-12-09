@@ -14,7 +14,7 @@ from theme_gen.lang.protocol import BaseLanguage, TokenColorRule, tcr
 from theme_gen.palette.theme import Theme
 
 
-def _heading_rules(colors: list[TCol], fallback: TCol) -> Iterator[TokenColorRule]:
+def _heading_rules(colors: tuple[TCol, ...]) -> Iterator[TokenColorRule]:
     """Heading rules using the theme's hue-shifted series."""
     style = FontStyle.BOLD
     for level, color in enumerate(colors, start=1):
@@ -22,6 +22,7 @@ def _heading_rules(colors: list[TCol], fallback: TCol) -> Iterator[TokenColorRul
         yield tcr(f"Markdown H{level} text", f"{prefix} entity.name.section.markdown", color, style)
         yield tcr(f"Markdown H{level} markers", f"{prefix} punctuation.definition.heading.markdown", color, style)
     # Fallback for headings without level scope
+    fallback = colors[0]
     yield tcr("Markdown heading text", "entity.name.section.markdown", fallback, style)
     yield tcr("Markdown heading markers", "punctuation.definition.heading.markdown", fallback, style)
 
@@ -38,7 +39,7 @@ class MarkdownLang(BaseLanguage):
         p = theme.palette
 
         return [
-            *_heading_rules(theme.syntax.hue_shifted, theme.syntax.hue_shifted[0]),
+            *_heading_rules(s.editor_depth_colors),
             # ── Inline code ──
             tcr(
                 "Markdown inline code",

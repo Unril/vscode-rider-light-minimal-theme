@@ -1,10 +1,10 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-03-20T18:15:27.401Z
+exportedAt: 2026-12-09T15:17:06.443Z
 source:
   languageId: python
-  version: 30
+  version: 1
 grammar: source.python
 semanticLegend:
   tokenTypes:
@@ -33,7 +33,7 @@ semanticLegend:
     - builtin
     - classMember
     - parameter
-stats: { lineCount: 96, semanticTokenCount: 200, textmateTokenCount: 834, exportedSegmentCount: 572 }
+stats: { lineCount: 120, semanticTokenCount: 266, textmateTokenCount: 1089, exportedSegmentCount: 747 }
 lines:
   - lineNumber: 1
     sourceText: '"""Generic syntax showcase for Python token scopes."""'
@@ -1212,6 +1212,7 @@ lines:
         textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function-call.python ] }
       - text: name
         textmate: { scope: variable.parameter.function-call.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python ] }
+        semantic: { type: variable }
       - text: =
         textmate: { scope: keyword.operator.assignment.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python ] }
       - text: n
@@ -1292,6 +1293,7 @@ lines:
         textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function-call.python ] }
       - text: name
         textmate: { scope: variable.parameter.function-call.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python ] }
+        semantic: { type: variable }
       - text: =
         textmate: { scope: keyword.operator.assignment.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python ] }
       - text: n
@@ -1590,5 +1592,467 @@ lines:
         textmate: { scope: punctuation.definition.list.end.python, rest: [ source.python, meta.fstring.python ] }
       - text: '}'
         textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: '"'
+        textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, punctuation.definition.string.end.python, string.interpolated.python ] }
+  - lineNumber: 98
+    sourceText: '# In-memory user repository with filtering and counts'
+    segments:
+      - text: '#'
+        textmate: { scope: punctuation.definition.comment.python, rest: [ source.python, comment.line.number-sign.python ] }
+      - text: ' In-memory user repository with filtering and counts'
+        textmate: { scope: comment.line.number-sign.python, rest: [ source.python ] }
+  - lineNumber: 99
+    sourceText: type PyPredicate[U] = Callable[[U], bool]
+    segments:
+      - text: type
+        textmate: { scope: support.type.python, rest: [ source.python ] }
+        semantic: { type: keyword }
+      - text: PyPredicate
+        textmate: { scope: meta.indexed-name.python, rest: [ source.python, meta.item-access.python ] }
+        semantic: { type: type }
+      - text: '['
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.item-access.python ] }
+      - text: U
+        textmate: { scope: meta.item-access.arguments.python, rest: [ source.python, meta.item-access.python ] }
+        semantic: { type: typeParameter }
+      - text: ']'
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.item-access.python ] }
+      - text: =
+        textmate: { scope: keyword.operator.assignment.python, rest: [ source.python ] }
+      - text: Callable
+        textmate: { scope: meta.indexed-name.python, rest: [ source.python, meta.item-access.python ] }
+        semantic: { type: class }
+      - text: '['
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.item-access.python ] }
+      - text: '['
+        textmate: { scope: punctuation.definition.list.begin.python, rest: [ source.python, meta.item-access.python, meta.item-access.arguments.python ] }
+      - text: U
+        textmate: { scope: meta.item-access.arguments.python, rest: [ source.python, meta.item-access.python ] }
+        semantic: { type: typeParameter }
+      - text: ']'
+        textmate: { scope: punctuation.definition.list.end.python, rest: [ source.python, meta.item-access.python, meta.item-access.arguments.python ] }
+      - text: ','
+        textmate: { scope: punctuation.separator.element.python, rest: [ source.python, meta.item-access.python, meta.item-access.arguments.python ] }
+      - text: bool
+        textmate: { scope: support.type.python, rest: [ source.python, meta.item-access.python, meta.item-access.arguments.python ] }
+        semantic: { type: class, modifiers: [ defaultLibrary, builtin ] }
+      - text: ']'
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.item-access.python ] }
+  - lineNumber: 102
+    sourceText: 'class InMemoryUserRepository(PyUserRepository):'
+    segments:
+      - text: class
+        textmate: { scope: storage.type.class.python, rest: [ source.python, meta.class.python ] }
+      - text: InMemoryUserRepository
+        textmate: { scope: entity.name.type.class.python, rest: [ source.python, meta.class.python ] }
+        semantic: { type: class, modifiers: [ declaration ] }
+      - text: (
+        textmate: { scope: punctuation.definition.inheritance.begin.python, rest: [ source.python, meta.class.python, meta.class.inheritance.python ] }
+      - text: PyUserRepository
+        textmate: { scope: entity.other.inherited-class.python, rest: [ source.python, meta.class.python, meta.class.inheritance.python ] }
+        semantic: { type: class }
+      - text: )
+        textmate: { scope: punctuation.definition.inheritance.end.python, rest: [ source.python, meta.class.python, meta.class.inheritance.python ] }
+      - text: ':'
+        textmate: { scope: punctuation.section.class.begin.python, rest: [ source.python, meta.class.python ] }
+  - lineNumber: 103
+    sourceText: '    """In-memory user repository with filtering and counts."""'
+    segments:
+      - text: '"""'
+        textmate: { scope: punctuation.definition.string.begin.python, rest: [ source.python, string.quoted.docstring.multi.python ] }
+      - text: In-memory user repository with filtering and counts.
+        textmate: { scope: string.quoted.docstring.multi.python, rest: [ source.python ] }
+      - text: '"""'
+        textmate: { scope: punctuation.definition.string.end.python, rest: [ source.python, string.quoted.docstring.multi.python ] }
+  - lineNumber: 105
+    sourceText: '    def find_by_role(self, role: PyRole) -> list[PyUser]:'
+    segments:
+      - text: def
+        textmate: { scope: storage.type.function.python, rest: [ source.python, meta.function.python ] }
+      - text: find_by_role
+        textmate: { scope: entity.name.function.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: method, modifiers: [ declaration, classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.parameters.begin.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: self
+        textmate: { scope: variable.parameter.function.language.special.self.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, variable.parameter.function.language.python ] }
+        semantic: { type: selfParameter, modifiers: [ declaration, parameter ] }
+      - text: ','
+        textmate: { scope: punctuation.separator.parameters.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: role
+        textmate: { scope: variable.parameter.function.language.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+        semantic: { type: parameter, modifiers: [ declaration, parameter ] }
+      - text: ':'
+        textmate: { scope: punctuation.separator.annotation.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: PyRole
+        textmate: { scope: meta.function.parameters.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: enum }
+      - text: )
+        textmate: { scope: punctuation.definition.parameters.end.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: ->
+        textmate: { scope: punctuation.separator.annotation.result.python, rest: [ source.python, meta.function.python ] }
+      - text: list
+        textmate: { scope: meta.indexed-name.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+        semantic: { type: class, modifiers: [ defaultLibrary, builtin ] }
+      - text: '['
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+      - text: PyUser
+        textmate: { scope: meta.item-access.arguments.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+        semantic: { type: class }
+      - text: ']'
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+      - text: ':'
+        textmate: { scope: punctuation.section.function.begin.python, rest: [ source.python, meta.function.python ] }
+  - lineNumber: 106
+    sourceText: '        return [u for u in self._store.values() if role in u.roles]'
+    segments:
+      - text: return
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: '['
+        textmate: { scope: punctuation.definition.list.begin.python, rest: [ source.python ] }
+      - text: u
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: for
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: u
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: in
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: self
+        textmate: { scope: variable.language.special.self.python, rest: [ source.python ] }
+        semantic: { type: selfParameter, modifiers: [ parameter ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.member.access.python ] }
+      - text: _store
+        textmate: { scope: meta.attribute.python, rest: [ source.python, meta.member.access.python ] }
+        semantic: { type: property, modifiers: [ classMember ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.member.access.python ] }
+      - text: values
+        textmate: { scope: meta.function-call.generic.python, rest: [ source.python, meta.member.access.python, meta.function-call.python ] }
+        semantic: { type: method, modifiers: [ defaultLibrary, builtin, classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.member.access.python, meta.function-call.python ] }
+      - text: )
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.member.access.python, meta.function-call.python ] }
+      - text: if
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: role
+        textmate: { scope: source.python }
+        semantic: { type: parameter, modifiers: [ parameter ] }
+      - text: in
+        textmate: { scope: keyword.operator.logical.python, rest: [ source.python ] }
+      - text: u
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.member.access.python ] }
+      - text: roles
+        textmate: { scope: meta.attribute.python, rest: [ source.python, meta.member.access.python ] }
+        semantic: { type: property, modifiers: [ static, classMember ] }
+      - text: ']'
+        textmate: { scope: punctuation.definition.list.end.python, rest: [ source.python ] }
+  - lineNumber: 108
+    sourceText: '    def find_all_filtered(self, predicate: PyPredicate[PyUser] = lambda _: True) -> list[PyUser]:'
+    segments:
+      - text: def
+        textmate: { scope: storage.type.function.python, rest: [ source.python, meta.function.python ] }
+      - text: find_all_filtered
+        textmate: { scope: entity.name.function.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: method, modifiers: [ declaration, classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.parameters.begin.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: self
+        textmate: { scope: variable.parameter.function.language.special.self.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, variable.parameter.function.language.python ] }
+        semantic: { type: selfParameter, modifiers: [ declaration, parameter ] }
+      - text: ','
+        textmate: { scope: punctuation.separator.parameters.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: predicate
+        textmate: { scope: variable.parameter.function.language.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+        semantic: { type: function, modifiers: [ declaration, parameter ] }
+      - text: ':'
+        textmate: { scope: punctuation.separator.annotation.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: PyPredicate
+        textmate: { scope: meta.indexed-name.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.item-access.python ] }
+        semantic: { type: type }
+      - text: '['
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.item-access.python ] }
+      - text: PyUser
+        textmate: { scope: meta.item-access.arguments.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.item-access.python ] }
+        semantic: { type: class }
+      - text: ']'
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.item-access.python ] }
+      - text: =
+        textmate: { scope: keyword.operator.assignment.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: lambda
+        textmate: { scope: storage.type.function.lambda.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.lambda-function.python ] }
+      - text: _
+        textmate: { scope: variable.parameter.function.language.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.lambda-function.python, meta.function.lambda.parameters.python ] }
+        semantic: { type: parameter, modifiers: [ declaration, parameter ] }
+      - text: ':'
+        textmate: { scope: punctuation.section.function.lambda.begin.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, meta.lambda-function.python ] }
+      - text: 'True'
+        textmate: { scope: constant.language.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: )
+        textmate: { scope: punctuation.definition.parameters.end.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: ->
+        textmate: { scope: punctuation.separator.annotation.result.python, rest: [ source.python, meta.function.python ] }
+      - text: list
+        textmate: { scope: meta.indexed-name.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+        semantic: { type: class, modifiers: [ defaultLibrary, builtin ] }
+      - text: '['
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+      - text: PyUser
+        textmate: { scope: meta.item-access.arguments.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+        semantic: { type: class }
+      - text: ']'
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function.python, meta.item-access.python ] }
+      - text: ':'
+        textmate: { scope: punctuation.section.function.begin.python, rest: [ source.python, meta.function.python ] }
+  - lineNumber: 109
+    sourceText: '        return [u for u in self._store.values() if predicate(u)]'
+    segments:
+      - text: return
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: '['
+        textmate: { scope: punctuation.definition.list.begin.python, rest: [ source.python ] }
+      - text: u
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: for
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: u
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: in
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: self
+        textmate: { scope: variable.language.special.self.python, rest: [ source.python ] }
+        semantic: { type: selfParameter, modifiers: [ parameter ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.member.access.python ] }
+      - text: _store
+        textmate: { scope: meta.attribute.python, rest: [ source.python, meta.member.access.python ] }
+        semantic: { type: property, modifiers: [ classMember ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.member.access.python ] }
+      - text: values
+        textmate: { scope: meta.function-call.generic.python, rest: [ source.python, meta.member.access.python, meta.function-call.python ] }
+        semantic: { type: method, modifiers: [ defaultLibrary, builtin, classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.member.access.python, meta.function-call.python ] }
+      - text: )
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.member.access.python, meta.function-call.python ] }
+      - text: if
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: predicate
+        textmate: { scope: meta.function-call.generic.python, rest: [ source.python, meta.function-call.python ] }
+        semantic: { type: function, modifiers: [ parameter ] }
+      - text: (
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function-call.python ] }
+      - text: u
+        textmate: { scope: meta.function-call.arguments.python, rest: [ source.python, meta.function-call.python ] }
+        semantic: { type: variable }
+      - text: )
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function-call.python ] }
+      - text: ']'
+        textmate: { scope: punctuation.definition.list.end.python, rest: [ source.python ] }
+  - lineNumber: 111
+    sourceText: '    @property'
+    segments:
+      - text: '@'
+        textmate: { scope: punctuation.definition.decorator.python, rest: [ source.python, meta.function.decorator.python, entity.name.function.decorator.python ] }
+        semantic: { type: decorator }
+      - text: property
+        textmate: { scope: support.type.python, rest: [ source.python, meta.function.decorator.python ] }
+        semantic: { type: decorator }
+  - lineNumber: 112
+    sourceText: '    def count(self) -> int:'
+    segments:
+      - text: def
+        textmate: { scope: storage.type.function.python, rest: [ source.python, meta.function.python ] }
+      - text: count
+        textmate: { scope: entity.name.function.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: property, modifiers: [ declaration, readonly, classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.parameters.begin.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: self
+        textmate: { scope: variable.parameter.function.language.special.self.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, variable.parameter.function.language.python ] }
+        semantic: { type: selfParameter, modifiers: [ declaration, parameter ] }
+      - text: )
+        textmate: { scope: punctuation.definition.parameters.end.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: ->
+        textmate: { scope: punctuation.separator.annotation.result.python, rest: [ source.python, meta.function.python ] }
+      - text: int
+        textmate: { scope: support.type.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: class, modifiers: [ defaultLibrary, builtin ] }
+      - text: ':'
+        textmate: { scope: punctuation.section.function.begin.python, rest: [ source.python, meta.function.python ] }
+  - lineNumber: 113
+    sourceText: '        return len(self._store)'
+    segments:
+      - text: return
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: len
+        textmate: { scope: support.function.builtin.python, rest: [ source.python, meta.function-call.python ] }
+        semantic: { type: function, modifiers: [ defaultLibrary, builtin ] }
+      - text: (
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function-call.python ] }
+      - text: self
+        textmate: { scope: variable.language.special.self.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python ] }
+        semantic: { type: selfParameter, modifiers: [ parameter ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python ] }
+      - text: _store
+        textmate: { scope: meta.attribute.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python ] }
+        semantic: { type: property, modifiers: [ classMember ] }
+      - text: )
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function-call.python ] }
+  - lineNumber: 115
+    sourceText: '    def summary(self) -> str:'
+    segments:
+      - text: def
+        textmate: { scope: storage.type.function.python, rest: [ source.python, meta.function.python ] }
+      - text: summary
+        textmate: { scope: entity.name.function.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: method, modifiers: [ declaration, classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.parameters.begin.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: self
+        textmate: { scope: variable.parameter.function.language.special.self.python, rest: [ source.python, meta.function.python, meta.function.parameters.python, variable.parameter.function.language.python ] }
+        semantic: { type: selfParameter, modifiers: [ declaration, parameter ] }
+      - text: )
+        textmate: { scope: punctuation.definition.parameters.end.python, rest: [ source.python, meta.function.python, meta.function.parameters.python ] }
+      - text: ->
+        textmate: { scope: punctuation.separator.annotation.result.python, rest: [ source.python, meta.function.python ] }
+      - text: str
+        textmate: { scope: support.type.python, rest: [ source.python, meta.function.python ] }
+        semantic: { type: class, modifiers: [ defaultLibrary, builtin ] }
+      - text: ':'
+        textmate: { scope: punctuation.section.function.begin.python, rest: [ source.python, meta.function.python ] }
+  - lineNumber: 116
+    sourceText: '        total = self.count'
+    segments:
+      - text: total
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: =
+        textmate: { scope: keyword.operator.assignment.python, rest: [ source.python ] }
+      - text: self
+        textmate: { scope: variable.language.special.self.python, rest: [ source.python ] }
+        semantic: { type: selfParameter, modifiers: [ parameter ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.member.access.python ] }
+      - text: count
+        textmate: { scope: meta.attribute.python, rest: [ source.python, meta.member.access.python ] }
+        semantic: { type: property, modifiers: [ readonly, classMember ] }
+  - lineNumber: 117
+    sourceText: '        admin_count = len(self.find_by_role(PyRole.ADMIN))'
+    segments:
+      - text: admin_count
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: =
+        textmate: { scope: keyword.operator.assignment.python, rest: [ source.python ] }
+      - text: len
+        textmate: { scope: support.function.builtin.python, rest: [ source.python, meta.function-call.python ] }
+        semantic: { type: function, modifiers: [ defaultLibrary, builtin ] }
+      - text: (
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function-call.python ] }
+      - text: self
+        textmate: { scope: variable.language.special.self.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python ] }
+        semantic: { type: selfParameter, modifiers: [ parameter ] }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python ] }
+      - text: find_by_role
+        textmate: { scope: meta.function-call.generic.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python, meta.function-call.python ] }
+        semantic: { type: method, modifiers: [ classMember ] }
+      - text: (
+        textmate: { scope: punctuation.definition.arguments.begin.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python, meta.function-call.python ] }
+      - text: PyRole
+        textmate: { scope: meta.function-call.arguments.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python, meta.function-call.python ] }
+        semantic: { type: enum }
+      - text: .
+        textmate: { scope: punctuation.separator.period.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python ] }
+      - text: ADMIN
+        textmate: { scope: constant.other.caps.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python ] }
+        semantic: { type: enumMember }
+      - text: )
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function-call.python, meta.function-call.arguments.python, meta.member.access.python, meta.function-call.python ] }
+      - text: )
+        textmate: { scope: punctuation.definition.arguments.end.python, rest: [ source.python, meta.function-call.python ] }
+  - lineNumber: 118
+    sourceText: '        ratio = admin_count * 100 // total if total > 0 else 0'
+    segments:
+      - text: ratio
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: =
+        textmate: { scope: keyword.operator.assignment.python, rest: [ source.python ] }
+      - text: admin_count
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: '*'
+        textmate: { scope: keyword.operator.arithmetic.python, rest: [ source.python ] }
+      - text: '100'
+        textmate: { scope: constant.numeric.dec.python, rest: [ source.python ] }
+      - text: //
+        textmate: { scope: keyword.operator.arithmetic.python, rest: [ source.python ] }
+      - text: total
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: if
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: total
+        textmate: { scope: source.python }
+        semantic: { type: variable }
+      - text: '>'
+        textmate: { scope: keyword.operator.comparison.python, rest: [ source.python ] }
+      - text: '0'
+        textmate: { scope: constant.numeric.dec.python, rest: [ source.python ] }
+      - text: else
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: '0'
+        textmate: { scope: constant.numeric.dec.python, rest: [ source.python ] }
+  - lineNumber: 119
+    sourceText: '        return f"Repository: {total} users, {admin_count} admins ({ratio}%)"'
+    segments:
+      - text: return
+        textmate: { scope: keyword.control.flow.python, rest: [ source.python ] }
+      - text: f
+        textmate: { scope: storage.type.string.python, rest: [ source.python, meta.fstring.python, string.interpolated.python, string.quoted.single.python ] }
+      - text: '"'
+        textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, punctuation.definition.string.begin.python, string.interpolated.python ] }
+      - text: 'Repository: '
+        textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, string.interpolated.python ] }
+      - text: '{'
+        textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: total
+        textmate: { scope: meta.fstring.python, rest: [ source.python ] }
+        semantic: { type: variable }
+      - text: '}'
+        textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: ' users, '
+        textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, string.interpolated.python ] }
+      - text: '{'
+        textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: admin_count
+        textmate: { scope: meta.fstring.python, rest: [ source.python ] }
+        semantic: { type: variable }
+      - text: '}'
+        textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: ' admins ('
+        textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, string.interpolated.python ] }
+      - text: '{'
+        textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: ratio
+        textmate: { scope: meta.fstring.python, rest: [ source.python ] }
+        semantic: { type: variable }
+      - text: '}'
+        textmate: { scope: constant.character.format.placeholder.other.python, rest: [ source.python, meta.fstring.python ] }
+      - text: '%)'
+        textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, string.interpolated.python ] }
       - text: '"'
         textmate: { scope: string.quoted.single.python, rest: [ source.python, meta.fstring.python, punctuation.definition.string.end.python, string.interpolated.python ] }

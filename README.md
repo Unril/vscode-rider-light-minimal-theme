@@ -56,14 +56,14 @@ Nested lists with colored markers, styled blockquotes, and depth-adapted colorin
 
 | Role | Light | Dark |
 | --- | --- | --- |
-| Functions | ![#007561](https://placehold.co/15x15/007561/007561.png) `#007561` | ![#3FA68E](https://placehold.co/15x15/3FA68E/3FA68E.png) `#3FA68E` |
+| Functions | ![#007460](https://placehold.co/15x15/007460/007460.png) `#007460` | ![#49B097](https://placehold.co/15x15/49B097/49B097.png) `#49B097` |
 | Types / Classes | ![#7922A7](https://placehold.co/15x15/7922A7/7922A7.png) `#7922A7` | ![#D190FF](https://placehold.co/15x15/D190FF/D190FF.png) `#D190FF` |
-| Keywords | ![#305EDD](https://placehold.co/15x15/305EDD/305EDD.png) `#305EDD` | ![#6492FF](https://placehold.co/15x15/6492FF/6492FF.png) `#6492FF` |
-| Fields / Properties | ![#007F9A](https://placehold.co/15x15/007F9A/007F9A.png) `#007F9A` | ![#339CB9](https://placehold.co/15x15/339CB9/339CB9.png) `#339CB9` |
-| Strings | ![#9F6652](https://placehold.co/15x15/9F6652/9F6652.png) `#9F6652` | ![#B88573](https://placehold.co/15x15/B88573/B88573.png) `#B88573` |
-| Numbers | ![#BF4A7F](https://placehold.co/15x15/BF4A7F/BF4A7F.png) `#BF4A7F` | ![#D6709A](https://placehold.co/15x15/D6709A/D6709A.png) `#D6709A` |
-| Comments | ![#5A7F2B](https://placehold.co/15x15/5A7F2B/5A7F2B.png) `#5A7F2B` | ![#7A9B56](https://placehold.co/15x15/7A9B56/7A9B56.png) `#7A9B56` |
-| Metadata / Annotations | ![#946E00](https://placehold.co/15x15/946E00/946E00.png) `#946E00` | ![#AE8C41](https://placehold.co/15x15/AE8C41/AE8C41.png) `#AE8C41` |
+| Keywords | ![#2F5CDB](https://placehold.co/15x15/2F5CDB/2F5CDB.png) `#2F5CDB` | ![#719CFF](https://placehold.co/15x15/719CFF/719CFF.png) `#719CFF` |
+| Fields / Properties | ![#007089](https://placehold.co/15x15/007089/007089.png) `#007089` | ![#45ABC8](https://placehold.co/15x15/45ABC8/45ABC8.png) `#45ABC8` |
+| Strings | ![#905845](https://placehold.co/15x15/905845/905845.png) `#905845` | ![#C69381](https://placehold.co/15x15/C69381/C69381.png) `#C69381` |
+| Numbers | ![#AF3B71](https://placehold.co/15x15/AF3B71/AF3B71.png) `#AF3B71` | ![#E67EA8](https://placehold.co/15x15/E67EA8/E67EA8.png) `#E67EA8` |
+| Comments | ![#4C711B](https://placehold.co/15x15/4C711B/4C711B.png) `#4C711B` | ![#88A964](https://placehold.co/15x15/88A964/88A964.png) `#88A964` |
+| Metadata / Annotations | ![#836100](https://placehold.co/15x15/836100/836100.png) `#836100` | ![#BD9A50](https://placehold.co/15x15/BD9A50/BD9A50.png) `#BD9A50` |
 
 ## Screenshots
 
