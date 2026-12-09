@@ -6,8 +6,8 @@ on:
   pull_request:
 
 concurrency:
-  group: ci-${{ github.ref }}
-  # A newer push to a pull request makes its running check obsolete; runs on master always finish.
+  # Supersede older checks on a PR. Give each master push its own group so it always runs.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:

@@ -16,7 +16,7 @@ on:
 
 concurrency:
   group: publish
-  cancel-in-progress: false
+  queue: max
 
 # Each job asks for what it needs.
 permissions: {}
@@ -75,8 +75,6 @@ jobs:
         run: just package
       - name: Check the working tree is unchanged
         run: git diff --exit-code
-      # The release notes are the CHANGELOG.md section for this version. A missing section fails here, before anything
-      # is published.
       - name: Extract the release notes
         env:
           VERSION: ${{ needs.check.outputs.version }}
@@ -84,10 +82,27 @@ jobs:
           awk -v header="## [${VERSION}]" \
             'index($0, header) == 1 { found = 1; next } /^## \[/ { found = 0 } found' \
             CHANGELOG.md > release-notes.md
-          if [ ! -s release-notes.md ]; then
-            echo "::error::CHANGELOG.md has no section headed '## [${VERSION}]'"
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::Add release notes under '## [${VERSION}]' in CHANGELOG.md"
             exit 1
           fi
+      # Check both registries before either publish job starts. Re-running failed publish jobs reuses this build.
+      - name: Check that the version is available on both registries
+        env:
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          publisher=$(jq -er .publisher package.json)
+          name=$(jq -er .name package.json)
+          for url in \
+            "https://open-vsx.org/api/${publisher}/${name}/${VERSION}" \
+            "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/${publisher}/vsextensions/${name}/${VERSION}/vspackage"; do
+            status=$(curl --silent --show-error --location --max-time 30 --retry 2 --output /dev/null --write-out '%{http_code}' "$url")
+            case "$status" in
+              404) ;;
+              200) echo "::error::Version ${VERSION} already exists at ${url}. Resume the original release or bump the version."; exit 1 ;;
+              *) echo "::error::Registry check returned HTTP ${status} for ${url}"; exit 1 ;;
+            esac
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
@@ -116,9 +131,7 @@ jobs:
           name: release
       # --ignore-scripts: this job can mint publish tokens, so no dependency may run an install script in it.
       - run: npm --prefix test ci --ignore-scripts --no-audit --no-fund
-      # --skip-duplicate lets a re-run pass a version Open VSX already has. That build stays, so a re-run is only
-      # consistent if it rebuilds the same .vsix (see CONTRIBUTING.md, Publishing).
-      - run: test/node_modules/.bin/ovsx publish --trusted-publishing --skip-duplicate *.vsix
+      - run: test/node_modules/.bin/ovsx publish --trusted-publishing *.vsix
 
   publish-marketplace:
     needs: build
@@ -146,9 +159,7 @@ jobs:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           allow-no-subscriptions: true
-      # --azure-credential takes the token from the Azure CLI session azure/login opened. --skip-duplicate works as in
-      # publish-open-vsx: the Marketplace keeps a version it already has.
-      - run: test/node_modules/.bin/vsce publish --azure-credential --skip-duplicate --packagePath *.vsix
+      - run: test/node_modules/.bin/vsce publish --azure-credential --packagePath *.vsix
 
   release:
     needs: [check, publish-open-vsx, publish-marketplace]

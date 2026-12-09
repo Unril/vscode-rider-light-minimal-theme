@@ -41,7 +41,7 @@ module-name = "theme_gen"
 
 [tool.basedpyright]
 pythonVersion = "3.14"
-include = ["theme_gen"]
+include = ["theme_gen", "scripts"]
 venvPath = "."
 venv = ".venv"
 

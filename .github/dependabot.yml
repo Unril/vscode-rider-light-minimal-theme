@@ -1,7 +1,7 @@
 version: 2
 
-# Each ecosystem gets one weekly pull request for minor and patch updates; major updates arrive one by one.
-# The cooldown holds back releases younger than a week, so a freshly compromised release is not proposed.
+# Weekly version updates group minor and patch releases per ecosystem after a seven-day cooldown.
+# Major version updates get separate PRs. Security updates can arrive immediately.
 updates:
   - package-ecosystem: github-actions
     directory: /

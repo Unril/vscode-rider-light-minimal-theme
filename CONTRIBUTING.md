@@ -31,7 +31,7 @@ Never edit those outputs by hand. Change the Python source and regenerate.
 
 1. Open this folder in VS Code
 2. Press `F5` to launch the Extension Development Host
-3. `Cmd+K Cmd+T` and select "Rider Light Minimal" or "Rider Light Minimal Dark"
+3. Run **Preferences: Color Theme** and select **Rider Light Minimal** or **Rider Light Minimal Dark**
 
 `just js-test` installs the locked Node dev dependencies and tests the Markdown renderer and webview table behavior. The contract tests for the shipped scripts, manifest, package allowlist, and preview CSS run under `just py-verify`.
 
@@ -72,15 +72,18 @@ To release:
 2. Add a `CHANGELOG.md` entry under a new `## [x.y.z] - YYYY-MM-DD` heading (a contract test fails without it)
 3. Run `just test`, then commit and push to `master`
 
-If a release run fails for a reason outside the repository (registry setup, a network error), use "Re-run failed jobs" on that run: it reuses the `.vsix` it already built. If the fix is a commit and does not touch `package.json`, start Publish by hand from the Actions tab on `master`. Re-running the failed run would reuse its old commit, and the fixing push does not trigger the workflow. Both publish jobs skip a version their registry already has, so a registry that accepted the version keeps that build: if the fix changes anything that ships in the `.vsix`, or `master` has moved past the release commit, bump the version instead. Published GitHub releases are immutable, so a bad release is fixed with a new version, not by replacing its `.vsix` or moving its tag.
+If a publish job fails, fix the registry or network issue and choose **Re-run failed jobs** on the original run. GitHub reuses the uploaded VSIX and skips jobs that already succeeded.
+
+A fresh build checks that the version is available on both registries before uploading to either. If both registries still lack the version and the fix required a commit, start Publish from `master` after merging the fix. If either registry already accepted the version and the original run cannot finish (for example, its artifact expired), bump the version and add a changelog entry for a new release.
 
 Set up each registry once, before its first release. Until a registry is set up, its publish job fails, and no tag or GitHub release is created.
 
 #### Open VSX
 
-1. Upload the first version by hand, because Open VSX registers a trusted publisher only for an extension that already has an active version. Run `just package`, then `OVSX_PAT={token} test/node_modules/.bin/ovsx publish vscode-rider-light-minimal-theme-{version}.vsix` with a token from [open-vsx.org/user-settings/tokens](https://open-vsx.org/user-settings/tokens), and delete the token afterwards
+1. Upload the first version by hand, because Open VSX registers a trusted publisher only for an extension that already has an active version. Run `just package`, set `OVSX_PAT` in your shell, and run `test/node_modules/.bin/ovsx publish vscode-rider-light-minimal-theme-{version}.vsix`. Revoke the temporary token after the upload. [Open VSX tokens](https://open-vsx.org/user-settings/tokens)
 2. Register the trusted publisher at [open-vsx.org/user-settings/trusted-publishers](https://open-vsx.org/user-settings/trusted-publishers): provider GitHub Actions, owner `Unril`, repository `vscode-rider-light-minimal-theme`, workflow `publish.yml`, environment `open-vsx`
 3. Create the `open-vsx` environment under the repository's Settings > Environments and limit its deployment branches to `master`; that rule is the only thing stopping a branch from publishing
+4. Use a new version for the first automated release to both registries. The manually uploaded version already exists on Open VSX.
 
 #### VS Code Marketplace
 

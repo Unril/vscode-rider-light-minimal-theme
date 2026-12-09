@@ -179,7 +179,10 @@ class TestManifestWiring:
 class TestReleaseNotes:
     """The publish workflow (.github/workflows/publish.yml) cuts the release notes from the CHANGELOG.md section headed `## [<version>]`, so a version bump without that section would fail the release after merging."""
 
-    def test_changelog_has_a_section_for_the_manifest_version(self) -> None:
-        heading = f"## [{_manifest()['version']}]"
-        changelog_lines = (_REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()
-        assert any(line.startswith(heading) for line in changelog_lines)
+    def test_changelog_has_notes_for_the_manifest_version(self) -> None:
+        version = _manifest()["version"]
+        changelog = (_REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+        sections = re.split(r"^## (?=\[)", changelog, flags=re.MULTILINE)[1:]
+        matching = [section for section in sections if section.startswith(f"[{version}]")]
+        assert len(matching) == 1, f"Expected exactly one '## [{version}]' section in CHANGELOG.md"
+        assert matching[0].partition("\n")[2].strip(), f"Add release notes under '## [{version}]' in CHANGELOG.md"
