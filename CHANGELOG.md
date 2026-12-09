@@ -4,6 +4,16 @@ All notable changes to the "vscode-rider-light-minimal-theme" extension will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.5.0] - 2026-12-09
+
+### Changed
+
+- Wide Markdown tables can use the space beside the text column. When a table still overflows, focus it and use the arrow keys to reach the remaining columns.
+- Markdown headings scale from the preview font size. Bold prose is lighter, nested lists use less indentation, and code blocks, tables, and heading rules have subtler borders.
+- The dark theme balances syntax contrast on selections, search matches, and diffs. Bracket colors stay legible on highlighted text, and menus and quick picks have clearer dividers.
+- Status bar items have more readable hover states, including during debugging. Deprecated symbols retain their syntax colors alongside the strikethrough.
+- Refreshed the screenshot gallery in both variants, including C# syntax, wide tables, and full Markdown preview examples.
+
 ## [0.4.2] - 2026-10-06
 
 ### Changed

@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/Unril/vscode-rider-light-minimal-theme/actions/workflows/ci.yml/badge.svg?branch=master)][ci] [![VS Code Marketplace](https://img.shields.io/badge/VS_Code_Marketplace-install-007ACC)][marketplace] [![Open VSX](https://img.shields.io/open-vsx/v/NikolaiFedorov/vscode-rider-light-minimal-theme)][open-vsx] [![License: MIT](https://img.shields.io/github/license/Unril/vscode-rider-light-minimal-theme)][license]
 
-<img src="https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/social_preview.jpg" alt="Rider Light Minimal: light and dark VS Code themes with consistent syntax colors across languages, inspired by JetBrains Rider" width="960">
+<img src="https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/social_preview.jpg" alt="Rider Light Minimal showing the same Python dataclass in the light and dark themes" width="960">
 
 Light and dark color themes for VS Code, inspired by JetBrains Rider.
 
 A class is always purple, a function is always green, a keyword is always blue -- regardless of whether you're in Kotlin, Java, TypeScript, or Python. Includes a themed markdown preview with colored headings, syntax-highlighted code blocks, and styled tables.
 
-Dedicated highlighting scopes for [Kotlin LSP][kotlin-lsp], [basedpyright][basedpyright], and [highlight.js](https://highlightjs.org) in the markdown preview.
+The theme supports semantic highlighting from Kotlin LSP, Roslyn for C#, and basedpyright for Python. Markdown code blocks use the same palette through [highlight.js](https://highlightjs.org).
 
 <a href="https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/ui.png"><img src="https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/ui.png" alt="Light theme UI" width="960"></a>
 
@@ -28,7 +28,7 @@ Python with semantic highlighting from [basedpyright][basedpyright]:
 
 ## Markdown Preview
 
-The markdown preview uses the same syntax palette for code blocks, colored headings that follow the hue-shifted series, and styled tables, blockquotes, and lists. Toggle with `rider-light-minimal.markdownPreview.enabled`.
+Markdown headings scale with the preview font size. Nested lists and blockquotes use color to distinguish levels. Wide tables can extend into the margins. If a table still needs more room, use Tab to focus it and the arrow keys to scroll it horizontally.
 
 Colored headings, syntax-highlighted code blocks, and endpoint table:
 
@@ -42,13 +42,17 @@ Nested lists with colored markers, styled blockquotes, and depth-adapted colorin
 
 <a href="https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/preview/dark-bottom.png"><img src="https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/preview/dark-bottom.png" alt="Markdown preview (dark, bottom)" width="960"></a>
 
+| More Markdown examples | Light | Dark |
+| --- | --- | --- |
+| Wide table with a local scrollbar | [Light table](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/preview/light-wide-table.png) | [Dark table](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/preview/dark-wide-table.png) |
+| Full HTML preview with headings, code, tables, and task lists | [Light preview](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/preview/light-generic.png) | [Dark preview](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/preview/dark-generic.png) |
+
 ## Features
 
 - Light and dark variants with the same syntax hues
-- Consistent colors across Kotlin, Java, TypeScript, JavaScript, Python, Markdown, YAML, JSON, HTML, and CSS
-- Dedicated scopes for [Kotlin LSP][kotlin-lsp] and [basedpyright][basedpyright]
+- Consistent colors across Kotlin, C#, Java, TypeScript, JavaScript, Python, Markdown, YAML, JSON, HTML, and CSS
 - 17 syntax roles from an OKLCH harmony wheel, all passing WCAG AA (4.5:1)
-- 500+ UI colors covering editor, terminal, debug, testing, VCS, and more
+- 600+ UI colors covering editor, terminal, debug, testing, VCS, and more
 - Themed markdown preview with colored headings, code blocks, tables, blockquotes, and lists
 - Python-based generator for easy customization
 
@@ -70,6 +74,7 @@ Nested lists with colored markers, styled blockquotes, and depth-adapted colorin
 ### Light
 
 - [Kotlin](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code/kt.png)
+- [C#](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code/cs.png)
 - [Java](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code/java.png)
 - [TypeScript](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code/ts.png)
 - [JavaScript](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code/js.png)
@@ -83,6 +88,7 @@ Nested lists with colored markers, styled blockquotes, and depth-adapted colorin
 ### Dark
 
 - [Kotlin](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code_dark/kt.png)
+- [C#](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code_dark/cs.png)
 - [Java](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code_dark/java.png)
 - [TypeScript](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code_dark/ts.png)
 - [JavaScript](https://raw.githubusercontent.com/Unril/vscode-rider-light-minimal-theme/master/img/code_dark/js.png)

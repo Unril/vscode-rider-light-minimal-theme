@@ -37,6 +37,12 @@ Never edit those outputs by hand. Change the Python source and regenerate.
 
 The `@ts-check` directive in `src/extension.js` applies to editor diagnostics. The JavaScript CI gate runs Prettier and the Node behavior tests.
 
+### Refresh gallery images
+
+Capture the top and bottom of [preview.md](examples/src/main/markdown/preview.md) in the VS Code Markdown preview. Use the theme switch in [generic.html](examples/src/main/markdown/generic.html) for the full-page captures and wide-table crops. Keep the text at its native resolution and use the same excerpt in both variants.
+
+Store the finished pairs under `img/preview/` or, for code samples, under `img/code/` and `img/code_dark/`. Optimize PNGs with pngquant from the original capture. The README links to the gallery on GitHub, and the extension package includes `img/icon.png`.
+
 ## Build the extension
 
 Packaging the extension as a `.vsix` uses [`vsce`](https://github.com/microsoft/vscode-vsce) (the VS Code Extension Manager), which `just package` installs from `test/package-lock.json`. From the repo root:
