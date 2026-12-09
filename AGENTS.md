@@ -80,7 +80,7 @@ just test  # Every check -- the gate after any change
 just py-verify  # Python gate only: lint, type-check, tests
 just js-test  # Extension behavior tests only
 just fmt  # Format TOML, Python, and JS
-just update  # Upgrade uv.lock and test/package-lock.json; review the diffs, then run just test
+just update  # Refresh the Python build backend, Python lockfile, and npm tools and lockfile, then run just package
 uv run -m theme_gen.token_query FILE SNIPPET  # Query a .tokens.yaml export (or FILE --scope PATTERN)
 ```
 

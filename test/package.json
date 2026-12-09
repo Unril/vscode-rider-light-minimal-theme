@@ -1,10 +1,15 @@
 {
   "private": true,
   "description": "Dev dependencies for the extension's JS tooling (just js-test, js-fmt, package; the publish workflow runs ovsx from here). The extension itself ships with none, so they live here instead of the root manifest.",
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch@^10.2.6": "^11.0.12"
+    }
+  },
   "devDependencies": {
-    "@vscode/vsce": "^4.0.0",
-    "markdown-it": "^15.0.2",
-    "ovsx": "^1.2.0",
-    "prettier": "^3.9.9"
+    "@vscode/vsce": "^4.1.1",
+    "markdown-it": "^15.0.3",
+    "ovsx": "^1.4.0",
+    "prettier": "^3.10.2"
   }
 }

@@ -57,11 +57,11 @@ _format-docstrings:
 [group('python')]
 py-verify: py-lint py-typecheck py-test
 
-# Upgrade the locked Python dependencies and sync; does NOT verify -- review the uv.lock diff, then run py-verify
+# Refresh the build backend and Python lockfile, then sync the environment
 [group('python')]
 py-update:
-    uv lock --upgrade
-    uv sync --locked
+    uv run --no-project --upgrade-package uv-build scripts/update_build_backend.py
+    uv sync --all-groups --all-packages --all-extras --upgrade --refresh
 
 # Install test/'s JS dev dependencies (markdown-it, prettier, vsce, ovsx) from its lockfile, without install scripts
 [private]
@@ -83,9 +83,10 @@ js-lint: _js-deps
 js-fmt: _js-deps
     ./test/node_modules/.bin/prettier{{ npm_bin_suffix }} --write 'src/**/*.js' 'test/*.js'
 
-# Upgrade test/package-lock.json within the package.json ranges; does NOT verify -- review the diff, then run test
+# Upgrade direct npm tools to latest and refresh their transitive dependencies
 [group('extension')]
 js-update:
+    {{ npm }} --prefix test install --save-dev --ignore-scripts --no-audit --no-fund {{ `node -p "Object.keys(require('./test/package.json').devDependencies).map(name => name + '@latest').join(' ')"` }}
     {{ npm }} --prefix test update --ignore-scripts --no-audit --no-fund
 
 # Release build: run every test, regenerate themes/ and styles/, then package the .vsix
@@ -114,5 +115,5 @@ fmt: config-fmt py-fmt js-fmt
 # Run every check: the Python gate (lint, type-check, tests), the JS format check, then the extension behavior tests
 test: py-verify js-lint js-test
 
-# Upgrade every locked dependency, Python then JS; does NOT verify -- review the lockfile diffs, then run test
+# Update Python and npm tooling and lockfiles, then review the diff and run just package
 update: py-update js-update

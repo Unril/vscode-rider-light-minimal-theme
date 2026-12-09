@@ -45,6 +45,10 @@ Store the finished pairs under `img/preview/` or, for code samples, under `img/c
 
 ## Build the extension
 
+Run `just update` to refresh the generator and packaging dependencies. It updates the isolated `uv_build` requirement, resolves `uv.lock` within the declared Python requirements, and refreshes the npm dev tools to their latest releases, including majors. Review the manifest and lockfile diffs, then run `just package`. The Gradle example toolchain and the VS Code MCP bridge have separate compatibility pins.
+
+VSCE 4.1.1 uses a scoped `minimatch` override for GHSA-g3hv-75wg-m249 and GHSA-c859-jr93-m5j4. When updating VSCE, check its resolved `minimatch` version and compare the packaged file list with the extension allowlist.
+
 Packaging the extension as a `.vsix` uses [`vsce`](https://github.com/microsoft/vscode-vsce) (the VS Code Extension Manager), which `just package` installs from `test/package-lock.json`. From the repo root:
 
 ```bash
