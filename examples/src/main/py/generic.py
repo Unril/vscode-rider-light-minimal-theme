@@ -95,12 +95,12 @@ async def py_showcase(obj: object, repo: PyUserRepository) -> str:
     return f"{kind} {hex_val} {fp} {ch} {raw} {names if users else []}"
 
 
-# In-memory user repository with pagination support
+# In-memory user repository with filtering and counts
 type PyPredicate[U] = Callable[[U], bool]
 
 
 class InMemoryUserRepository(PyUserRepository):
-    """In-memory user repository with pagination support."""
+    """In-memory user repository with filtering and counts."""
 
     def find_by_role(self, role: PyRole) -> list[PyUser]:
         return [u for u in self._store.values() if role in u.roles]

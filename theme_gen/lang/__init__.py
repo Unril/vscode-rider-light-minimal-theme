@@ -17,7 +17,6 @@ from theme_gen.lang.protocol import (
 )
 from theme_gen.lang.python import PythonLang
 from theme_gen.lang.registry import LanguageRegistry
-from theme_gen.lang.script import ScriptLang
 from theme_gen.lang.semantic import GlobalSemanticTokens
 from theme_gen.lang.ts import TypeScriptLang
 from theme_gen.lang.yaml import YamlLang
@@ -36,7 +35,6 @@ __all__ = [
     "LanguageRegistry",
     "MarkdownLang",
     "PythonLang",
-    "ScriptLang",
     "SemanticTokenStyle",
     "SemanticTokenValue",
     "TokenColorRule",

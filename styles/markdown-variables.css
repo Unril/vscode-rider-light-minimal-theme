@@ -1,5 +1,5 @@
 /*
- * Rider light minimal -- Generated CSS custom properties for markdown preview.
+ * Rider Light Minimal -- Generated CSS custom properties for markdown preview.
  * Do not edit by hand. Regenerate with: just gen (or uv run -m theme_gen)
  */
 
@@ -9,35 +9,36 @@
 body.vscode-light,
 body.vscode-high-contrast-light {
     --rlm-fg: #161616;
-    --rlm-accent: #3E6CC3;
+    --rlm-accent: #3E6BC3;
     --rlm-border: #D4D4D4;
     --rlm-panel: #F4F3F2;
-    --rlm-muted: #686868;
+    --rlm-muted: #676767;
     --rlm-code-bg: #FEFDFC;
     --rlm-link-active: #365BA2;
-    --rlm-keyword: #305EDD;
+    --rlm-keyword: #2F5CDB;
     --rlm-type: #7922A7;
-    --rlm-function: #007561;
-    --rlm-string: #9F6652;
-    --rlm-number: #BF4A7F;
-    --rlm-comment: #5A7F2B;
-    --rlm-field: #007F9A;
-    --rlm-metadata: #946E00;
-    --rlm-escape: #8A4DB1;
-    --rlm-error: #B9494F;
-    --rlm-success: #008039;
-    --rlm-h1: #00718A;
-    --rlm-h2: #0F6BA5;
-    --rlm-h3: #4861AA;
-    --rlm-h4: #6856A4;
-    --rlm-h5: #804E93;
-    --rlm-h6: #91477B;
-    --rlm-h1-quote: #B5D7E3;
-    --rlm-h2-quote: #BBD4E9;
-    --rlm-h3-quote: #C5D0EC;
-    --rlm-h4-quote: #D0CCE9;
-    --rlm-h5-quote: #DBC9E3;
-    --rlm-h6-quote: #E3C7D9;
+    --rlm-function: #007460;
+    --rlm-string: #905845;
+    --rlm-number: #AF3B71;
+    --rlm-comment: #4C711B;
+    --rlm-table-code: #4C711B;
+    --rlm-field: #007089;
+    --rlm-metadata: #836100;
+    --rlm-escape: #884BB0;
+    --rlm-error: #B8494E;
+    --rlm-success: #007F39;
+    --rlm-h1: #007089;
+    --rlm-h2: #0D6AA4;
+    --rlm-h3: #4760A9;
+    --rlm-h4: #6756A3;
+    --rlm-h5: #7F4D93;
+    --rlm-h6: #90467A;
+    --rlm-h1-quote: #B4D6E2;
+    --rlm-h2-quote: #BAD3E8;
+    --rlm-h3-quote: #C4CFEB;
+    --rlm-h4-quote: #CFCBE8;
+    --rlm-h5-quote: #DAC8E2;
+    --rlm-h6-quote: #E3C6D8;
 }
 
 /* Dark variant */
@@ -51,27 +52,28 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) {
     --rlm-muted: #A4A4A4;
     --rlm-code-bg: #1F1A11;
     --rlm-link-active: #A2BEF1;
-    --rlm-keyword: #6492FF;
+    --rlm-keyword: #719CFF;
     --rlm-type: #D190FF;
-    --rlm-function: #3FA68E;
-    --rlm-string: #B88573;
-    --rlm-number: #D6709A;
-    --rlm-comment: #7A9B56;
-    --rlm-field: #339CB9;
-    --rlm-metadata: #AE8C41;
-    --rlm-escape: #B481D9;
+    --rlm-function: #49B097;
+    --rlm-string: #C69381;
+    --rlm-number: #E67EA8;
+    --rlm-comment: #88A964;
+    --rlm-table-code: #88A964;
+    --rlm-field: #45ABC8;
+    --rlm-metadata: #BD9A50;
+    --rlm-escape: #BD8AE2;
     --rlm-error: #E48686;
     --rlm-success: #6CB97D;
-    --rlm-h1: #3AA2BF;
-    --rlm-h2: #599ACE;
-    --rlm-h3: #7991D3;
-    --rlm-h4: #9588CD;
-    --rlm-h5: #AC80BE;
-    --rlm-h6: #BD7AA7;
-    --rlm-h1-quote: #17363F;
-    --rlm-h2-quote: #1F3444;
-    --rlm-h3-quote: #293146;
-    --rlm-h4-quote: #322E44;
-    --rlm-h5-quote: #392B3F;
-    --rlm-h6-quote: #3F2938;
+    --rlm-h1: #45ABC8;
+    --rlm-h2: #62A3D7;
+    --rlm-h3: #819ADC;
+    --rlm-h4: #9D90D6;
+    --rlm-h5: #B588C7;
+    --rlm-h6: #C783B0;
+    --rlm-h1-quote: #1F3D47;
+    --rlm-h2-quote: #263B4C;
+    --rlm-h3-quote: #30384E;
+    --rlm-h4-quote: #39354C;
+    --rlm-h5-quote: #413247;
+    --rlm-h6-quote: #47303F;
 }

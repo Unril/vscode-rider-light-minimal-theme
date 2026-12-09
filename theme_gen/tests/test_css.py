@@ -6,16 +6,15 @@ from pathlib import Path
 
 import pytest
 
-from theme_gen.css.markdown_variables import _extract_vars, build_css
-from theme_gen.palette.theme import Theme
+from theme_gen.core.tcol import TCol
+from theme_gen.css.markdown_variables import build_css
+from theme_gen.tests.css_rules import css_rules
 
-_CSS_VAR_RE = re.compile(r"^\s+--rlm-[\w-]+:\s+#[0-9A-Fa-f]{6,8};$")
-_EXPECTED_VAR_COUNT = 30
+_HEX_RE = re.compile(r"#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?")
+_EXPECTED_VAR_COUNT = 31
 _VARIANT_COUNT = 2  # light and dark; high contrast reuses them
+_AA_CONTRAST = 4.5
 _STYLES_DIR = Path(__file__).resolve().parents[2] / "styles"
-_RULE_RE = re.compile(r"([^{}]+)\{([^{}]*)\}")
-_SELECTOR_LIST_COMMA_RE = re.compile(r",(?![^()]*\))")  # not inside :has(...) / :is(...)
-_DECLARATION_RE = re.compile(r"(--rlm-[\w-]+):\s*([^;]+);")
 _REFERENCE_RE = re.compile(r"var\((--rlm-[\w-]+)")
 # The body classes VS Code's webview sets per theme kind (src/vs/workbench/contrib/webview/browser/pre/index.html).
 # High contrast light also gets vscode-high-contrast, for backwards compatibility.
@@ -31,17 +30,24 @@ _CLASS_RE = re.compile(r"\.([\w-]+)")
 
 
 def _hand_written_css() -> str:
-    return "".join((_STYLES_DIR / name).read_text() for name in ("markdown-preview.css", "markdown-highlight.css"))
+    return "".join(
+        (_STYLES_DIR / name).read_text(encoding="utf-8") for name in ("markdown-preview.css", "markdown-highlight.css")
+    )
 
 
-def _declarations_by_selector(css: str) -> dict[str, dict[str, str]]:
-    """Map every selector in the CSS to the variable declarations its rule carries (none for rules that only read them)."""
+def _declarations_by_selector(css: str, context: tuple[str, ...] = ()) -> dict[str, dict[str, str]]:
     result: dict[str, dict[str, str]] = {}
-    for rule in _RULE_RE.finditer(re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)):
-        declarations = {m.group(1): m.group(2) for m in _DECLARATION_RE.finditer(rule.group(2))}
-        for selector in _SELECTOR_LIST_COMMA_RE.split(rule.group(1)):
-            result[selector.strip()] = declarations
+    for rule in css_rules(css):
+        if rule.context == context:
+            result.setdefault(rule.selector, {}).update(rule.declarations)
     return result
+
+
+def test_repeated_selectors_keep_properties_and_media_context() -> None:
+    selector = ":is(.x, :not(.a,.b), .c)"
+    css = f"{selector}, .y {{ color: red; }} .y {{ margin: 0; }} .y {{ color: green; }} @media print {{ .y {{ color: black; }} }}"
+    assert _declarations_by_selector(css) == {selector: {"color": "red"}, ".y": {"color": "green", "margin": "0"}}
+    assert _declarations_by_selector(css, ("@media print",)) == {".y": {"color": "black"}}
 
 
 def _body_selector_matches(selector: str, body_classes: frozenset[str]) -> bool:
@@ -53,46 +59,17 @@ def _body_selector_matches(selector: str, body_classes: frozenset[str]) -> bool:
     return required <= body_classes and not excluded & body_classes
 
 
-class TestExtractVars:
-    def test_returns_list_of_css_lines(self) -> None:
-        theme = Theme.create(is_dark=False)
-        lines = _extract_vars(theme)
-        assert isinstance(lines, list)
-        assert len(lines) == _EXPECTED_VAR_COUNT
-
-    def test_all_lines_are_valid_css_vars(self) -> None:
-        theme = Theme.create(is_dark=False)
-        for line in _extract_vars(theme):
-            assert _CSS_VAR_RE.match(line), f"Invalid CSS var line: {line!r}"
-
-    def test_dark_produces_different_values(self) -> None:
-        light = _extract_vars(Theme.create(is_dark=False))
-        dark = _extract_vars(Theme.create(is_dark=True))
-        assert light != dark
-
-    def test_contains_expected_var_names(self) -> None:
-        lines = _extract_vars(Theme.create(is_dark=False))
-        joined = "\n".join(lines)
-        for name in [
-            "fg",
-            "accent",
-            "keyword",
-            "type",
-            "function",
-            "string",
-            "comment",
-            "error",
-            "h1",
-            "h2",
-            "h3",
-            "h1-quote",
-            "metadata",
-            "escape",
-        ]:
-            assert f"--rlm-{name}:" in joined, f"Missing --rlm-{name}"
-
-
 class TestBuildCss:
+    @pytest.mark.parametrize("kind", ["light", "dark"])
+    def test_variant_has_expected_variables(self, kind: str) -> None:
+        variables = _declarations_by_selector(build_css())[f"body.vscode-{kind}"]
+        assert len(variables) == _EXPECTED_VAR_COUNT
+        assert all(_HEX_RE.fullmatch(value) for value in variables.values())
+
+    def test_both_variants_define_same_variable_names(self) -> None:
+        definitions = _declarations_by_selector(build_css())
+        assert definitions["body.vscode-light"].keys() == definitions["body.vscode-dark"].keys()
+
     def test_contains_both_variants(self) -> None:
         css = build_css()
         assert "body.vscode-light" in css
@@ -103,15 +80,24 @@ class TestBuildCss:
         assert "Do not edit by hand" in css
 
     def test_light_and_dark_have_different_values(self) -> None:
-        css = build_css()
-        # Split at the dark section and check values differ
-        parts = css.split("body.vscode-dark")
-        assert len(parts) == 2  # noqa: PLR2004
-        assert parts[0] != parts[1]
+        definitions = _declarations_by_selector(build_css())
+        assert definitions["body.vscode-light"] != definitions["body.vscode-dark"]
+
+    @pytest.mark.parametrize("kind", ["light", "dark"])
+    def test_inline_table_code_contrasts_with_both_row_backgrounds(self, kind: str) -> None:
+        variables = _declarations_by_selector(build_css())[f"body.vscode-{kind}"]
+        code = TCol(variables["--rlm-table-code"])
+        for background in ("--rlm-code-bg", "--rlm-panel"):
+            assert code.contrast(TCol(variables[background])) >= _AA_CONTRAST
 
 
 class TestShippedStylesheet:
     """markdown-variables.css ships in the .vsix, so it carries only what the hand-written styles use, once."""
+
+    def test_highlighted_literals_use_the_keyword_color(self) -> None:
+        styles = _declarations_by_selector(_hand_written_css())
+        assert styles[".rlm-preview .hljs-literal"]["color"] == "var(--rlm-keyword)"
+        assert styles[".rlm-preview .hljs-number"]["color"] == "var(--rlm-number)"
 
     def test_every_generated_variable_is_used_by_a_stylesheet(self) -> None:
         defined = set(_declarations_by_selector(build_css())["body.vscode-light"])

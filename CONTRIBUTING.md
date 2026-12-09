@@ -8,7 +8,9 @@ Install the released extension from the [VS Code Marketplace](https://marketplac
 
 ## Generator
 
-Both theme JSON files and the markdown-preview CSS variables are generated from the Python package in `theme_gen/`. The project (`pyproject.toml`, `uv.lock`) lives at the repo root and needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). From the repo root:
+Both theme JSON files and the markdown-preview CSS variables are generated from the Python package in `theme_gen/`. The project (`pyproject.toml`, `uv.lock`) lives at the repo root and needs [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/). On Windows, the recipes use PowerShell 7.5 or later (`pwsh.exe` on PATH).
+
+From the repo root:
 
 ```bash
 uv sync  # once: creates .venv from uv.lock, with theme_gen installed editable
@@ -31,7 +33,15 @@ Never edit those outputs by hand. Change the Python source and regenerate.
 2. Press `F5` to launch the Extension Development Host
 3. `Cmd+K Cmd+T` and select "Rider Light Minimal" or "Rider Light Minimal Dark"
 
-`just js-test` runs the behavior tests for `src/extension.js` (needs Node; it installs `test/`'s dev dependencies from the lockfile first). The contract tests that keep `src/extension.js`, `package.json`, `.vscodeignore` and the preview CSS in agreement run under `just py-verify`.
+`just js-test` installs the locked Node dev dependencies and tests the Markdown renderer and webview table behavior. The contract tests for the shipped scripts, manifest, package allowlist, and preview CSS run under `just py-verify`.
+
+The `@ts-check` directive in `src/extension.js` applies to editor diagnostics. The JavaScript CI gate runs Prettier and the Node behavior tests.
+
+### Refresh gallery images
+
+Capture the top and bottom of [preview.md](examples/src/main/markdown/preview.md) in the VS Code Markdown preview. Use the theme switch in [generic.html](examples/src/main/markdown/generic.html) for the full-page captures and wide-table crops. Keep the text at its native resolution and use the same excerpt in both variants.
+
+Store the finished pairs under `img/preview/` or, for code samples, under `img/code/` and `img/code_dark/`. Optimize PNGs with pngquant from the original capture. The README links to the gallery on GitHub, and the extension package includes `img/icon.png`.
 
 ## Build the extension
 
@@ -42,14 +52,9 @@ Packaging the extension as a `.vsix` uses [`vsce`](https://github.com/microsoft/
 just package
 ```
 
-Install the resulting `.vsix` locally for a smoke test. Name it exactly: old builds stay in the repo root (`*.vsix` is gitignored), so a `*.vsix` glob can pick the previous version.
+To smoke-test your checkout in local VS Code, run `just install`. It runs `just package` and installs the VSIX for the version in `package.json`, including when the same version is already installed. The `code` CLI must be on your PATH.
 
-```bash
-code --uninstall-extension nikolaifedorov.vscode-rider-light-minimal-theme
-code --install-extension "vscode-rider-light-minimal-theme-$(jq -r .version package.json).vsix"
-```
-
-Reload the editor window (`Cmd+Shift+P` -> `Developer: Reload Window`) and select the theme via `Cmd+K Cmd+T`.
+Run **Developer: Reload Window**, then **Preferences: Color Theme** to select a variant. Run `just remove` to uninstall the extension locally.
 
 ### Publishing
 

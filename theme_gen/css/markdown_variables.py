@@ -9,7 +9,7 @@ from theme_gen.palette.theme import Theme
 
 _HEADER = """\
 /*
- * Rider light minimal -- Generated CSS custom properties for markdown preview.
+ * Rider Light Minimal -- Generated CSS custom properties for markdown preview.
  * Do not edit by hand. Regenerate with: just gen (or uv run -m theme_gen)
  */
 """
@@ -27,9 +27,7 @@ def _extract_vars(theme: Theme) -> list[str]:
         ("border", p.border),
         ("panel", p.panel_bg),
         ("muted", p.fg_muted),
-        # Code block background -- uses editor bg (not panel_bg) so syntax
-        # colors pass WCAG AA. On panel_bg, string/comment/field/number/metadata
-        # land at ~4.2:1; on editor bg they pass at ~4.6:1.
+        # Fenced code uses the editor surface the syntax palette was designed for.
         ("code-bg", p.background),
         # Link active state (darker accent for press/hover feedback)
         ("link-active", p.accent_hover),
@@ -40,6 +38,7 @@ def _extract_vars(theme: Theme) -> list[str]:
         ("string", s.string),
         ("number", s.number),
         ("comment", s.comment),
+        ("table-code", theme.markdown_table_code),
         ("field", s.field),
         ("metadata", s.metadata),
         ("escape", s.escape),
@@ -53,10 +52,12 @@ def _extract_vars(theme: Theme) -> list[str]:
     return [f"    --rlm-{name}: {col.hex};" for name, col in pairs]
 
 
-def build_css() -> str:
+def build_css(*, light: Theme | None = None, dark: Theme | None = None) -> str:
     """Build the full CSS string with light and dark variables."""
-    light = Theme.create(is_dark=False)
-    dark = Theme.create(is_dark=True)
+    if light is None:
+        light = Theme.create(is_dark=False)
+    if dark is None:
+        dark = Theme.create(is_dark=True)
 
     light_vars = "\n".join(_extract_vars(light))
     dark_vars = "\n".join(_extract_vars(dark))

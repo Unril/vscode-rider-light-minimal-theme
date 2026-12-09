@@ -7,7 +7,7 @@ Sub-palettes group related fields:
   SymbolColors   -- symbol icon colors mapped from syntax roles
   OutputColors   -- terminal/output panel log-level tokens
   EditorChrome   -- caret, line numbers, brackets, guides, inlay hints
-  SelectionColors -- selection, word highlights, find matches (transparent)
+  SelectionColors -- selections, highlights, and diff backgrounds
   WidgetColors   -- status bar, peek view, settings, chat, notebook
   AnsiColors     -- terminal ANSI colors (palette/ansi.py)
 """
@@ -20,10 +20,10 @@ from theme_gen.palette.ansi import AnsiColors
 from theme_gen.palette.palette import Palette
 from theme_gen.palette.syntax import SyntaxPalette
 
-# Dark themes need higher alpha for overlays to be visible on dark backgrounds.
-# Light alpha -> dark alpha mapping (roughly 1.5x).
+# Match editor overlay visibility to the variant's background.
 _ALPHA_LIGHT = (0.05, 0.15, 0.25)
-_ALPHA_DARK = (0.10, 0.22, 0.35)
+_ALPHA_DARK = (0.10, 0.18, 0.35)
+_CHAT_LINE_CONTRAST_FLOOR = 4.6  # Allow for quantization to 8-bit sRGB.
 
 
 def _tint(color: TCol, *, is_dark: bool) -> TCol:
@@ -81,15 +81,15 @@ class EditorChrome:
     inlay_bg: TCol
     inlay_fg: TCol
     codelens: TCol
-    info_fg: TCol
     stack_frame: TCol
     stack_focused: TCol
     debug_bg: TCol
+    debug_command_bg: TCol
 
 
 @dataclass(frozen=True)
 class SelectionColors:
-    """Selection and highlight colors (transparent -- must not hide decorations)."""
+    """Editor selections, highlights, and diff backgrounds."""
 
     primary: TCol  # editor selection
     inactive: TCol  # inactive editor selection
@@ -104,14 +104,22 @@ class SelectionColors:
     hover_bg: TCol
     find_match: TCol  # current find match
     find_hl: TCol  # other find matches
+    diff_insert: TCol
+    diff_remove: TCol
+    diff_insert_line: TCol
+    diff_remove_line: TCol
     find_ruler: TCol  # find match in overview ruler
+    ruler_read: TCol
+    ruler_write: TCol
+    ruler_text: TCol
+    ruler_selection: TCol
+    ruler_range: TCol
 
 
 @dataclass(frozen=True)
 class WidgetColors:
-    """UI chrome: status bar, peek view, settings, chat, notebook."""
+    """UI chrome for peek view, settings, chat, and notebook."""
 
-    status_error_bg: TCol
     peek_match_hl: TCol
     settings_modified: TCol
     chat_edited_fg: TCol
@@ -147,11 +155,12 @@ class EditorPalette:
 
         is_dark = palette.is_dark
 
-        # Subtle tinted backgrounds: shift toward bg, then apply modifier.
-        bracket_base = _tint(secondary, is_dark=is_dark)
-        stack_frame_base = _tint(warning, is_dark=is_dark).muted
-        stack_focused_base = _tint(success, is_dark=is_dark).muted
-        find_match_base = _tint(accent, is_dark=is_dark).soft
+        # Use restrained washes under syntax and visible borders for precise highlights.
+        background = palette.background
+        bracket_match = secondary.with_alpha(0.15 if is_dark else 0.08).over(background)
+        stack_frame = warning.with_alpha(0.15 if is_dark else 0.08).over(background)
+        stack_focused = success.with_alpha(0.14 if is_dark else 0.10).over(background)
+        find_match = accent.with_alpha(0.15 if is_dark else 0.12).over(background)
         notebook_base = _tint(accent, is_dark=is_dark).muted.a80
 
         # Symbol icons appear in sidebar (outline, breadcrumbs, symbol picker)
@@ -161,16 +170,19 @@ class EditorPalette:
         def _sym(c: TCol) -> TCol:
             return c.with_min_contrast(panel_bg, 4.6)
 
+        symbol_type = _sym(syntax.type)
+        symbol_field = _sym(syntax.field)
+
         return cls(
             symbols=SymbolColors(
-                cls=_sym(syntax.type),
+                cls=symbol_type,
                 function=_sym(syntax.function),
-                interface=_sym(syntax.type),
-                variable=_sym(syntax.field),
-                constant=_sym(syntax.field),
-                enum=_sym(syntax.type),
+                interface=symbol_type,
+                variable=symbol_field,
+                constant=symbol_field,
+                enum=symbol_type,
                 enum_member=_sym(syntax.enum_member),
-                property=_sym(syntax.field),
+                property=symbol_field,
                 keyword=_sym(syntax.keyword),
                 namespace=_sym(syntax.namespace),
                 string=_sym(syntax.string),
@@ -205,51 +217,47 @@ class EditorPalette:
                 inlay_bg=palette.foreground.with_alpha(0.08) if not is_dark else palette.foreground.with_alpha(0.10),
                 inlay_fg=palette.fg_muted,
                 codelens=palette.fg_muted,
-                info_fg=palette.fg_muted,
-                bracket_match=bracket_base.muted,
+                bracket_match=bracket_match,
                 bracket_match_border=secondary.soft,  # crisper than tinted form -- bracket-match is a key reading cue
-                stack_frame=stack_frame_base,
-                stack_focused=stack_focused_base,
+                stack_frame=stack_frame,
+                stack_focused=stack_focused,
                 debug_bg=success.muted,
+                debug_command_bg=success.with_alpha(0.18 if is_dark else 0.08),
             ),
             selection=SelectionColors(
                 primary=_overlay(accent, 1, is_dark=is_dark),
-                # Inactive selection -- dropped to 8% alpha so it reads clearly
-                # lighter than primary (15%). Quality review found the previous
-                # 12% inactive vs 15% primary blended to contrast 1.04:1 --
-                # visually identical. 8% gives a clearer lightness gap while
-                # keeping the "your selection survives focus loss" signal.
-                inactive=accent.with_alpha(0.14 if is_dark else 0.08),
-                # highlight is "other occurrences of the current selection" -- must read
-                # between hover_bg (level 0 -- can cover many rows) and primary (level 1 --
-                # the focused selection). Uses a dedicated mid-alpha so it sits visibly
-                # between the two without colliding with either.
-                highlight=accent.with_alpha(0.16 if is_dark else 0.10),
-                # Read vs write occurrences: VS Code exposes these as two distinct
-                # decorations (editor.wordHighlightBackground for reads,
-                # editor.wordHighlightStrongBackground for writes). Setting them
-                # to the same value erases a refactoring-relevant signal -- you
-                # want the write sites of a symbol to stand out from reads since
-                # mutations are more consequential. Both stay in the accent family
-                # for now; moving reads to neutral gray to solve blue-family
-                # stacking with selection is tracked as an open refactor.
-                word_read=accent.with_alpha(0.25 if is_dark else 0.18),
-                word_write=accent.with_alpha(0.38 if is_dark else 0.28),
-                word_text=_overlay(secondary, 1, is_dark=is_dark),
-                hover_bg=_overlay(accent, 0, is_dark=is_dark),
-                find_match=find_match_base,
-                find_hl=_overlay(warning, 2, is_dark=is_dark),
+                # Keep the inactive selection and its other occurrences below
+                # the current find match and focused selection.
+                inactive=accent.with_alpha(0.10 if is_dark else 0.08),
+                highlight=accent.with_alpha(0.12 if is_dark else 0.10),
+                # Neutral reads and warm writes are visually distinct from blue selection.
+                word_read=palette.foreground.with_alpha(0.10 if is_dark else 0.06),
+                word_write=secondary.with_alpha(0.14 if is_dark else 0.10),
+                word_text=secondary.with_alpha(0.08 if is_dark else 0.06),
+                hover_bg=accent.with_alpha(0.08) if is_dark else _overlay(accent, 0, is_dark=False),
+                find_match=find_match,
+                find_hl=warning.with_alpha(0.12 if is_dark else 0.09),
+                # The editor stacks word and line tints. Inline chat and testing keep the palette defaults.
+                diff_insert=palette.diff_insert.with_alpha(0.14) if is_dark else palette.diff_insert,
+                diff_remove=palette.diff_remove.with_alpha(0.14) if is_dark else palette.diff_remove,
+                diff_insert_line=palette.diff_insert_line.with_alpha(0.06) if is_dark else palette.diff_insert_line,
+                diff_remove_line=palette.diff_remove_line.with_alpha(0.06) if is_dark else palette.diff_remove_line,
                 find_ruler=warning.a50,
+                ruler_read=palette.fg_muted.with_alpha(0.72),
+                ruler_write=secondary.a80,
+                ruler_text=secondary.with_alpha(0.76),
+                ruler_selection=accent.a80,
+                ruler_range=accent.with_alpha(0.78),
             ),
             widgets=WidgetColors(
-                status_error_bg=error.vivid,
                 peek_match_hl=warning.a25,
                 settings_modified=secondary.vivid,
-                chat_edited_fg=secondary.s700 if not is_dark else secondary.s300,
+                chat_edited_fg=secondary.shade(700) if not is_dark else secondary.shade(300),
                 notebook_cell_bg=notebook_base,
                 slash_cmd_fg=accent.darker.vivid if not is_dark else palette.accent_hover,
-                chat_lines_add=success.a80,
-                chat_lines_remove=error.a80,
+                # VS Code requires translucent chat diff counts. Measure contrast over the sidebar.
+                chat_lines_add=success.a80.with_min_contrast(palette.panel_bg, _CHAT_LINE_CONTRAST_FLOOR),
+                chat_lines_remove=error.a80.with_min_contrast(palette.panel_bg, _CHAT_LINE_CONTRAST_FLOOR),
             ),
             ansi=AnsiColors.for_dark(palette.background) if is_dark else AnsiColors.for_light(palette.background),
         )

@@ -38,31 +38,32 @@ class TerminalSection(UISection):
             # Cursor
             "terminalCursor.foreground": p.accent,
             "terminalCursor.background": p.background,
-            # Selection -- match editor selection. selectionForeground MUST be set
-            # explicitly: when null, VS Code applies its "minimum contrast ratio"
-            # feature which overrides our carefully tuned ANSI palette with
-            # auto-adjusted colors. Pinning to p.foreground keeps the palette stable.
+            # VS Code retains ANSI foregrounds and adjusts contrast for selected cells.
             "terminal.selectionBackground": sel.primary,
-            "terminal.selectionForeground": p.foreground,
             "terminal.inactiveSelectionBackground": sel.inactive,
             # Find -- must be transparent (VS Code spec). findMatchBorder outlines
             # the current match so it stands out from other find hits.
-            "terminal.findMatchBackground": sel.find_hl,
+            "terminal.findMatchBackground": p.accent.a25,
             "terminal.findMatchBorder": p.accent,
-            "terminal.findMatchHighlightBackground": sel.find_hl,
+            "terminal.findMatchHighlightBackground": p.warning.a15,
             # Hover and sticky scroll
             # Terminal hover uses alpha so it composites over CLI tools that set
             # their own background colors (htop, lazygit, test runners). Solid
             # colors would obliterate the underlying content. Sticky scroll stays
             # opaque because it's a chrome surface, not content.
-            "terminal.hoverHighlightBackground": p.accent.with_alpha(0.12),
+            "terminal.hoverHighlightBackground": p.hover_bg,
             "terminalStickyScroll.background": p.background,
-            "terminalStickyScroll.border": p.border,
+            "terminalStickyScroll.border": p.border_subtle,
             "terminalStickyScrollHover.background": p.hover_bg_opaque,
+            "terminal.dropBackground": p.drop_bg,
+            "terminalOverviewRuler.cursorForeground": p.accent,
+            "terminalOverviewRuler.findMatchForeground": p.warning.a80,
+            "terminalOverviewRuler.border": p.border_subtle,
             # Command decorations
             "terminalCommandDecoration.defaultBackground": p.fg_muted,
             "terminalCommandDecoration.successBackground": p.success,
             "terminalCommandDecoration.errorBackground": p.error,
             # Terminal background (panel content area)
             "terminal.background": p.background,
+            "terminal.border": p.border_subtle,
         }

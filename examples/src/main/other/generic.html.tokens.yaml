@@ -1,33 +1,13 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-03-20T18:21:03.685Z
+exportedAt: 2026-12-09T15:17:09.347Z
 source:
   languageId: html
   version: 1
 grammar: text.html.derivative
-semanticLegend:
-  tokenTypes:
-    - class
-    - enum
-    - interface
-    - namespace
-    - typeParameter
-    - type
-    - parameter
-    - variable
-    - enumMember
-    - property
-    - function
-    - method
-  tokenModifiers:
-    - declaration
-    - static
-    - async
-    - readonly
-    - defaultLibrary
-    - local
-stats: { lineCount: 15, semanticTokenCount: 0, textmateTokenCount: 104, exportedSegmentCount: 89 }
+semanticLegend: null
+stats: { lineCount: 15, semanticTokenCount: 0, textmateTokenCount: 117, exportedSegmentCount: 101 }
 lines:
   - lineNumber: 1
     sourceText: <!DOCTYPE html>
@@ -205,24 +185,48 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.derivative, meta.tag.structure.div.end.html ] }
   - lineNumber: 12
-    sourceText: '    <script src="app.js"></script>'
+    sourceText: '    <script>document.getElementById("main").dataset.ready = "true";</script>'
     segments:
       - text: <
         textmate: { scope: punctuation.definition.tag.begin.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html ] }
       - text: script
         textmate: { scope: entity.name.tag.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html ] }
-      - text: src
-        textmate: { scope: entity.other.attribute-name.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html, meta.attribute.src.html ] }
-      - text: =
-        textmate: { scope: punctuation.separator.key-value.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html, meta.attribute.src.html ] }
-      - text: '"'
-        textmate: { scope: punctuation.definition.string.begin.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html, meta.attribute.src.html, string.quoted.double.html ] }
-      - text: app.js
-        textmate: { scope: string.quoted.double.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html, meta.attribute.src.html ] }
-      - text: '"'
-        textmate: { scope: punctuation.definition.string.end.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html, meta.attribute.src.html, string.quoted.double.html ] }
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.start.html ] }
+      - text: document
+        textmate: { scope: variable.other.object.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, meta.function-call.js ] }
+      - text: .
+        textmate: { scope: punctuation.accessor.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, meta.function-call.js ] }
+      - text: getElementById
+        textmate: { scope: entity.name.function.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, meta.function-call.js ] }
+      - text: (
+        textmate: { scope: meta.brace.round.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.begin.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, string.quoted.double.js ] }
+      - text: main
+        textmate: { scope: string.quoted.double.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.end.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, string.quoted.double.js ] }
+      - text: )
+        textmate: { scope: meta.brace.round.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: .
+        textmate: { scope: punctuation.accessor.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: dataset
+        textmate: { scope: variable.other.object.property.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: .
+        textmate: { scope: punctuation.accessor.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: ready
+        textmate: { scope: variable.other.property.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: =
+        textmate: { scope: keyword.operator.assignment.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.begin.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, string.quoted.double.js ] }
+      - text: 'true'
+        textmate: { scope: string.quoted.double.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.end.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js, string.quoted.double.js ] }
+      - text: ;
+        textmate: { scope: punctuation.terminator.statement.js, rest: [ text.html.derivative, meta.embedded.block.html, source.js ] }
       - text: <
         textmate: { scope: source.js-ignored-vscode, rest: [ text.html.derivative, meta.embedded.block.html, meta.tag.metadata.script.end.html, punctuation.definition.tag.begin.html ] }
       - text: /

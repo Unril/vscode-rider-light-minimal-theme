@@ -4,7 +4,7 @@ Owns two cross-cutting concerns:
   - _output_tokens(): 4 terminal/output panel rules
   - _style_reset(): font-style reset (must be last)
 
-Aggregation order invariant (TextMate last-match-wins for font-style):
+Aggregation order for equally specific TextMate rules:
   1. BaseSyntax rules
   2. Per-language overrides (registration order)
   3. Output tokens
@@ -15,6 +15,9 @@ from theme_gen.core.font_style import FontStyle
 from theme_gen.core.tcol import TCol
 from theme_gen.lang.protocol import (
     Language,
+    SemanticTokenColors,
+    SemanticTokenSettings,
+    SemanticTokenStyle,
     SemanticTokenValue,
     TokenColorRule,
     tcr,
@@ -26,11 +29,12 @@ from theme_gen.palette.theme import Theme
 class LanguageRegistry:
     """Collects Language instances and builds aggregated token structures."""
 
-    def __init__(self, semantic: GlobalSemanticTokens) -> None:
+    def __init__(self) -> None:
         self._languages: list[Language] = []
-        self._semantic: GlobalSemanticTokens = semantic
 
     def register(self, lang: Language) -> None:
+        if any(registered.id == lang.id for registered in self._languages):
+            raise ValueError(f"Duplicate language id: {lang.id}")
         self._languages.append(lang)
 
     def build_token_colors(self, theme: Theme) -> list[TokenColorRule]:
@@ -42,29 +46,35 @@ class LanguageRegistry:
         rules.extend(_style_reset())
         return rules
 
-    def build_semantic_tokens(self, theme: Theme) -> dict[str, str | dict[str, str]]:
+    def build_semantic_tokens(self, theme: Theme) -> SemanticTokenColors:
         """Merge global + per-language semantic tokens, serialized to hex/dict.
 
         Per-language overrides get ':language' suffix appended automatically.
         """
-        result: dict[str, str | dict[str, str]] = {}
-
-        # Global entries (bare selectors)
-        for selector, value in self._semantic.build().items():
-            result[selector] = _serialize_value(value)
-
-        # Per-language entries (auto-suffixed with :language)
+        result = _serialize_rules(GlobalSemanticTokens(theme.syntax).build())
         for lang in self._languages:
-            overrides = lang.semantic_token_overrides(theme)
-            for selector, value in overrides.items():
-                scoped = f"{selector}:{lang.id}"
-                result[scoped] = _serialize_value(value)
+            result.update(_serialize_rules(lang.semantic_token_overrides(theme), suffix=f":{lang.id}"))
 
         return result
 
 
-def _serialize_value(value: SemanticTokenValue) -> str | dict[str, str]:
+def _serialize_rules(rules: dict[str, SemanticTokenValue], *, suffix: str = "") -> SemanticTokenColors:
+    result = {f"{selector}{suffix}": _serialize_value(value) for selector, value in rules.items()}
+    for selector, value in rules.items():
+        # A specific fontStyle resets every flag. Give deprecated tokens a more specific strike flag.
+        if (
+            isinstance(value, SemanticTokenStyle)
+            and value.font_style is not None
+            and "deprecated" not in selector.split(".")
+        ):
+            _ = result.setdefault(f"{selector}.deprecated{suffix}", {"strikethrough": True})
+    return result
+
+
+def _serialize_value(value: SemanticTokenValue) -> str | SemanticTokenSettings:
     if isinstance(value, TCol):
+        if value.a != 1.0:
+            raise ValueError("Semantic token foreground must be opaque")
         return value.hex
     return value.to_dict()
 
@@ -96,7 +106,8 @@ def _style_reset() -> list[TokenColorRule]:
                 "storage",
                 "storage.type",
                 "storage.modifier",
-                "string",
+                # Limit the string reset to code grammars so Markdown link titles inherit emphasis.
+                "source string",
                 "constant",
                 "constant.numeric",
                 "support",

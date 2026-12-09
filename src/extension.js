@@ -5,6 +5,8 @@ const configSection = 'rider-light-minimal';
 const enabledKey = 'markdownPreview.enabled';
 const fullKey = `${configSection}.${enabledKey}`;
 const WRAPPED = Symbol.for('rider-light-minimal.markdownPreviewWrapped');
+const PREVIEW_CLASS = 'rlm-preview';
+const TABLE_SCROLL_CLASS = 'rlm-table-scroll';
 
 function isEnabled() {
     const settings = vscode.workspace.getConfiguration(configSection, null);
@@ -36,16 +38,40 @@ exports.activate = function (/** @type {vscode.ExtensionContext} */ ctx) {
 };
 
 function plugin(/** @type {import('markdown-it')} */ md) {
-    if (/** @type {any} */ (md.renderer)[WRAPPED]) {
+    const renderer = md.renderer;
+    if (/** @type {any} */ (renderer)[WRAPPED]) {
         return md;
     }
-    const render = md.renderer.render;
-    md.renderer.render = (...args) => {
-        if (!isEnabled()) {
-            return render.apply(md.renderer, args);
+
+    // Keep nested renders inside the same preview and use the same setting for their table rules.
+    let renderingPreview = false;
+    const render = renderer.render;
+    renderer.render = function (...args) {
+        if (renderingPreview || !isEnabled()) {
+            return render.apply(this, args);
         }
-        return `<div class="rlm-preview">${render.apply(md.renderer, args)}</div>`;
+        renderingPreview = true;
+        try {
+            return `<div class="${PREVIEW_CLASS}">${render.apply(this, args)}</div>`;
+        } finally {
+            renderingPreview = false;
+        }
     };
-    /** @type {any} */ (md.renderer)[WRAPPED] = true;
+
+    const tableRules = [
+        ['table_open', `<div class="${TABLE_SCROLL_CLASS}">`, ''],
+        ['table_close', '', '</div>\n'],
+    ];
+    for (const [name, before, after] of tableRules) {
+        const rule = renderer.rules[name];
+        renderer.rules[name] = function (tokens, index, options, env, self) {
+            const html = rule
+                ? rule.call(this, tokens, index, options, env, self)
+                : self.renderToken(tokens, index, options);
+            return renderingPreview ? before + html + after : html;
+        };
+    }
+
+    /** @type {any} */ (renderer)[WRAPPED] = true;
     return md;
 }

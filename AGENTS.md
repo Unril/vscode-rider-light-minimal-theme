@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repo: what the product is, how the code is organized, and the conventions that must be preserved. Versions, dependencies, and tool settings live in `package.json`, `pyproject.toml`, and the `justfile`; read them there.
+Repository guidance for coding agents. Read `package.json`, `pyproject.toml`, and the `justfile` for current versions, dependencies, and tool settings.
 
 ## Product
 
@@ -33,7 +33,7 @@ Published to the VS Code Marketplace and Open VSX as `NikolaiFedorov.vscode-ride
 
 ### Extension
 
-- `src/extension.js` wraps the rendered markdown preview in `<div class="rlm-preview">` while `rider-light-minimal.markdownPreview.enabled` is true. The hand-written `styles/markdown-preview.css` and `styles/markdown-highlight.css` apply only under that class.
+- `src/extension.js` adds the `.rlm-preview` wrapper and a `.rlm-table-scroll` container for each Markdown-rendered table while `rider-light-minimal.markdownPreview.enabled` is true. `src/markdown-preview.js` wraps raw HTML tables in the webview and adds a scroll cue and focus stop to overflowing tables. Changes must preserve the table element and its source-line metadata, a single preview wrapper during recursive rendering, and the original output when the setting is off.
 - Activation: empty `activationEvents` plus `extensionDependencies: ["vscode.markdown-language-features"]`. Together they are the 0.3.2 fix for a `.vsix` install missing the plugin, so keep both and do not add `onLanguage:markdown`, the setting that fix removed. The extension needs no activation event of its own because VS Code's markdown extension activates every extension that contributes `markdown.markdownItPlugins` and calls its `extendMarkdownIt`. `test_extension_contract.py` pins both halves.
 - `.vscodeignore` is an allowlist (`**`, then `!` patterns): a new file the extension needs ships only once a `!` pattern re-includes it.
 
@@ -41,18 +41,18 @@ Published to the VS Code Marketplace and Open VSX as `NikolaiFedorov.vscode-ride
 
 `theme_gen/` is the source of truth for every theme color. It is a flat-layout package installed editable into the root `.venv/`, so `theme_gen.*` imports resolve the same way for basedpyright, pytest, and the CLI. `uv sync` builds the full environment because `dev` and `test` are default groups.
 
-- `pipeline.py` -- `build_theme_document()`, the one generation path, shared by `__main__.py` (`uv run -m theme_gen`) and the tests
+- `pipeline.py` -- `serialize_theme()` builds the VS Code document. `build_theme_document()` creates a variant for callers that only need JSON. The CLI shares its two `Theme` objects between the JSON and CSS emitters.
 - `core/tcol.py` -- `TCol`, the OKLCH color type
 - `palette/` -- per-variant colors: `Palette`, `SyntaxPalette`, `EditorPalette`, composed by `Theme`
-- `lang/` -- one module per language, merged by `registry.py`; `semantic.py` holds cross-language semantic rules
+- `lang/` contains the language rules and the shared semantic rules in `semantic.py`. `registry.py` merges them using the same theme variant and rejects duplicate language IDs.
 - `ui/` -- one `UISection` per UI area, merged by `composer.py`, which rejects duplicate keys
 - `css/markdown_variables.py` -- emits `styles/markdown-variables.css`
 - `token_query.py` -- CLI that queries the `*.tokens.yaml` exports in `examples/`
 
 ### Tests
 
-- `theme_gen/tests/` (pytest): generator behavior, a snapshot test against `fixtures/`, and contract tests that keep `src/extension.js`, `package.json`, `.vscodeignore`, and the preview CSS in agreement
-- `test/extension.test.js` (`node --test`): runs `src/extension.js` against a fake `vscode` module and a real markdown-it. `test/` has its own `package.json` (markdown-it, prettier, and the vsce and ovsx release tools) so the root manifest stays free of dev dependencies, and sits outside `src/` because `src/**` ships in the `.vsix`
+- `theme_gen/tests/` (pytest): generator behavior, snapshots in `fixtures/`, and contracts for the shipped scripts, manifest, package allowlist, and preview CSS.
+- `test/extension.test.js` runs `src/extension.js` with a fake `vscode` module and real markdown-it. `test/markdown-preview.test.js` runs the webview script with a DOM fixture. Both run under `just js-test`. Node dev dependencies live under `test/`, outside the packaged `src/` directory.
 
 ### CI and release
 
@@ -64,8 +64,9 @@ Published to the VS Code Marketplace and Open VSX as `NikolaiFedorov.vscode-ride
 ### Other folders
 
 - `examples/` -- sample sources for screenshots and visual checks, with `*.tokens.yaml` exports beside them
+- [`examples/src/main/markdown/`](examples/src/main/markdown/) contains `generic.md` for edge cases, `preview.md` for an ordinary document, and `generic.html` for quick browser checks.
 - `img/` -- screenshots and the extension icon
-- `references/` -- local copies of upstream VS Code docs (theme colors, scope naming); gitignored, so it may be absent
+- `references/` -- local reference for VS Code theme colors, syntax scopes, and Markdown extension points
 - `scripts_old/` -- legacy scripts that predate `theme_gen/`; gitignored and not part of the build. Do not edit, run, or add to them
 - `work/` -- gitignored scratch space; throwaway scripts go in `work/scripts/`
 
@@ -85,11 +86,11 @@ uv run -m theme_gen.token_query FILE SNIPPET  # Query a .tokens.yaml export (or 
 
 Type checking fails only on diagnostics missing from `.basedpyright/baseline.json`. When a run pays off recorded debt, it shrinks the baseline; commit that diff.
 
-### Test the extension locally
+### Check the Markdown preview locally
 
-1. Open the workspace root in VS Code.
-2. Press `F5` to launch the Extension Development Host.
-3. `Cmd+K Cmd+T` and pick `Rider Light Minimal` or `Rider Light Minimal Dark`.
+1. For a quick CSS check, open [`examples/src/main/markdown/generic.html`](examples/src/main/markdown/generic.html) in a browser and reload it after editing CSS. It loads the repository stylesheets directly and fetches the pinned VS Code base styles over the network. The HTML is a static export of [`generic.md`](examples/src/main/markdown/generic.md). Refresh the export when the sample or rendered markup changes.
+2. To check the live renderer or extension integration, open the workspace root in VS Code and press `F5` to launch the Extension Development Host. Run **Preferences: Color Theme** and pick **Rider Light Minimal** or **Rider Light Minimal Dark**.
+3. Open the built-in Markdown preview for `generic.md` to check wide tables, long code blocks, and nested task lists. Use [`preview.md`](examples/src/main/markdown/preview.md) to check an ordinary document. Use the live preview to verify keyboard scrolling, editor-to-preview scroll sync, and the preview setting toggle.
 
 ### Package
 
@@ -106,6 +107,6 @@ just package  # test + gen + vsce package -> vscode-rider-light-minimal-theme-{v
 - All color values flow through `TCol` (OKLCH). Never hardcode hex strings in generator code; derive from `Palette` or `SyntaxPalette`.
 - Each language module in `theme_gen/lang/` implements `BaseLanguage` (TextMate rules) and optionally overrides `semantic_token_overrides`.
 - Each UI section in `theme_gen/ui/` implements the `UISection` protocol: `build(theme) -> dict[str, TCol]`.
-- All light/dark branching lives in `theme_gen/palette/` (`is_dark` plus the `with_min_contrast` / `mix` / `_tint` / `_overlay` helpers). UI sections and the CSS emitter read ready-made fields (`palette.git_added`, `editor.ansi`, `syntax.hue_shifted_quote`) and never test the variant -- a new dark-only tweak is a new palette field, not an `if` in a section.
+- Derive variant-specific colors in `theme_gen/palette/`. UI sections and the CSS emitter consume ready-made fields such as `palette.git_added`, `editor.ansi`, and `syntax.hue_shifted_quote`.
 - Hand-written preview CSS scopes every selector under `.rlm-preview`, so turning the setting off removes the styling. Theme-kind classes go on `body` (`body.vscode-dark .rlm-preview ...`). VS Code also gives high contrast light the `vscode-high-contrast` class, so dark rules use `body.vscode-high-contrast:not(.vscode-high-contrast-light)`. `test_extension_contract.py` enforces the `.rlm-preview` scoping; `test_css.py` enforces the `body` and high contrast rules.
 - Tests include a snapshot test (`test_snapshot.py`) against `theme_gen/tests/fixtures/`. After an intentional output change: `just gen`, review the `themes/` diff, then copy `themes/Rider Light Minimal-color-theme.json` to `theme_gen/tests/fixtures/rider-light-minimal.snapshot.json` and `themes/Rider Light Minimal Dark-color-theme.json` to `theme_gen/tests/fixtures/rider-light-minimal-dark.snapshot.json`.

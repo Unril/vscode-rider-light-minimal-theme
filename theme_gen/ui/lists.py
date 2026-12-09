@@ -5,8 +5,8 @@ Surface routing:
   sidebar / tree body     ->  panel_bg        (subtle, distinct from editor)
   list hover              ->  hover_bg_neutral (quiet gray -- routine hover)
   list active selection   ->  selection_bg    (accent-tinted -- focused state)
-  list inactive selection ->  hover_bg_neutral (distinct from active so focus-loss is visible)
-  list focus (keyboard)   ->  drop_bg         (accent-tinted at higher alpha than hover)
+  list inactive selection ->  inactive_list_bg (weaker tint to show focus loss)
+  list focus (keyboard)   ->  list_focus_bg   (own tint and focus outline)
 """
 
 from typing import override
@@ -26,31 +26,27 @@ class ListSection(UISection):
             # Lists — hover is neutral, selection is accent-tinted for clear distinction
             "list.activeSelectionBackground": p.selection_bg,
             "list.activeSelectionForeground": fg,
-            "list.focusBackground": p.drop_bg,
+            "list.focusBackground": p.list_focus_bg,
             "list.focusForeground": fg,
             "list.hoverBackground": p.hover_bg_neutral,
             "list.hoverForeground": fg,
-            # Inactive selection (tree unfocused) -- 8% accent. Quality review
-            # flagged that 12% vs 15% active blended to a 1.04:1 contrast ratio
-            # -- visually identical. Widening to 8%-vs-15% gives a perceivable
-            # lightness gap while keeping the "your file is open" signal visible.
-            "list.inactiveSelectionBackground": p.accent.with_alpha(0.08),
+            "list.inactiveSelectionBackground": p.inactive_list_bg,
             "list.inactiveSelectionForeground": fg,
             "list.inactiveSelectionIconForeground": fg,
-            "list.highlightForeground": p.accent,
+            "list.highlightForeground": p.match_fg,
             "list.activeSelectionIconForeground": fg,
-            "list.errorForeground": p.error,
-            "list.warningForeground": p.warning,
+            "list.errorForeground": p.list_foreground(p.error),
+            "list.warningForeground": p.list_foreground(p.warning),
             "list.focusOutline": p.accent,
             "list.focusAndSelectionOutline": p.accent,
-            "list.focusHighlightForeground": p.accent,
+            "list.focusHighlightForeground": p.match_fg,
             "list.filterMatchBackground": p.secondary.a15,
-            "list.dropBackground": p.hover_bg,
-            # Inactive focus -- dimmer than active focus so the user sees that
-            # keyboard focus has moved to the editor. Active uses drop_bg (accent
-            # at 15%); inactive drops to 8% so the "your file is still highlighted"
-            # signal persists without competing with the editor's focus.
-            "list.inactiveFocusBackground": p.accent.with_alpha(0.08),
+            "list.dropBackground": p.list_drop_bg,
+            "list.inactiveFocusBackground": p.hover_bg_neutral,
+            "listFilterWidget.background": p.surface_elevated,
+            "listFilterWidget.outline": p.accent,
+            "listFilterWidget.noMatchesOutline": p.error,
+            "listFilterWidget.shadow": p.shadow,
             # Tree indent guides -- a12 gives ~10% perceived darkness on panel_bg.
             # Stronger than editor-indent-guide scale because sidebar text is smaller
             # and navigation benefits from clear hierarchy, but not so strong that
@@ -77,7 +73,7 @@ class ListSection(UISection):
             "activityBarTop.activeBackground": p.selection_bg,
             # Side Bar -- SUBTLE panel (one level above sunken, below editor)
             # Outer edge uses `border` (not border_subtle) because the adjacent surface
-            # (editor at L=0.995) is only 2% lighter than panel_bg (L=0.975). That's enough
+            # (editor at L=0.995) is 3% lighter than panel_bg (L=0.965). That's enough
             # for surface-depth perception but too subtle for pane boundaries -- a stronger
             # line divides "sidebar region" from "editor region" clearly.
             # This routing also governs the auxiliary bar (secondary sidebar) since VS Code
@@ -86,14 +82,14 @@ class ListSection(UISection):
             "sideBar.foreground": fg,
             "sideBar.border": p.border,
             "sideBarTitle.foreground": fg,
-            "sideBarTitle.background": p.surface_sunken,
+            "sideBarTitle.background": p.panel_bg,
             "sideBarSectionHeader.foreground": fg,
             "sideBarSectionHeader.background": p.panel_bg,
             # Header-to-body divider is intentionally invisible: header and body
             # share the same surface (panel_bg), so the only cue between them
             # should be typography, not a line. A visible divider fragmented what
             # is semantically one region (the sidebar panel).
-            "sideBarSectionHeader.border": p.panel_bg,
+            "sideBarSectionHeader.border": p.transparent,
             "sideBar.dropBackground": p.hover_bg,
             # Sticky scroll in sidebar
             "sideBarStickyScroll.background": p.panel_bg,

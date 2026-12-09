@@ -20,10 +20,10 @@ class VcsSection(UISection):
             # changes both backgrounds paint the same pixels. Equal alpha
             # produced a dark blob (~28% effective). Now: faint line wash + full
             # text highlight, so word diffs pop above the row.
-            "diffEditor.insertedTextBackground": p.diff_insert,
-            "diffEditor.removedTextBackground": p.diff_remove,
-            "diffEditor.insertedLineBackground": p.diff_insert_line,
-            "diffEditor.removedLineBackground": p.diff_remove_line,
+            "diffEditor.insertedTextBackground": e.selection.diff_insert,
+            "diffEditor.removedTextBackground": e.selection.diff_remove,
+            "diffEditor.insertedLineBackground": e.selection.diff_insert_line,
+            "diffEditor.removedLineBackground": e.selection.diff_remove_line,
             "diffEditorOverview.insertedForeground": p.gutter_add,
             "diffEditorOverview.removedForeground": p.gutter_del,
             "diffEditor.unchangedRegionBackground": p.panel_bg,
@@ -39,8 +39,8 @@ class VcsSection(UISection):
             # low-alpha colors become invisible at that scale. Use warning.a80
             # so search hits are clearly visible in the minimap gutter.
             "minimap.findMatchHighlight": p.warning.a80,
-            "minimap.selectionHighlight": e.selection.primary,
-            "minimap.selectionOccurrenceHighlight": e.selection.highlight,
+            "minimap.selectionHighlight": e.selection.ruler_selection,
+            "minimap.selectionOccurrenceHighlight": e.selection.ruler_range,
             "minimap.errorHighlight": p.minimap_error,
             "minimap.warningHighlight": p.minimap_warning,
             "minimap.infoHighlight": p.accent.a50,
@@ -56,14 +56,15 @@ class VcsSection(UISection):
             "gitDecoration.addedResourceForeground": git_added,
             "gitDecoration.modifiedResourceForeground": git_modified,
             "gitDecoration.deletedResourceForeground": git_deleted,
-            "gitDecoration.untrackedResourceForeground": git_added,
+            "gitDecoration.untrackedResourceForeground": p.list_foreground(p.success),
             "gitDecoration.ignoredResourceForeground": p.fg_disabled,
-            "gitDecoration.conflictingResourceForeground": git_deleted,
-            "gitDecoration.renamedResourceForeground": git_added,
+            "gitDecoration.conflictingResourceForeground": p.list_foreground(p.warning),
+            "gitDecoration.renamedResourceForeground": p.list_foreground(theme.syntax.field),
+            "gitDecoration.submoduleResourceForeground": p.list_foreground(theme.syntax.type),
             "gitDecoration.stageModifiedResourceForeground": git_modified.mix(p.foreground),
             "gitDecoration.stageDeletedResourceForeground": git_deleted.mix(p.foreground),
             # Git blame -- warm muted for historical annotations
-            "git.blame.editorDecorationForeground": p.secondary.a50,
+            "git.blame.editorDecorationForeground": p.fg_muted,
             # Merge conflicts
             "merge.currentHeaderBackground": p.success.a25,
             "merge.currentContentBackground": p.success.a15,

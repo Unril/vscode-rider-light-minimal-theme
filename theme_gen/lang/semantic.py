@@ -1,4 +1,4 @@
-"""GlobalSemanticTokens -- ~59 global semanticTokenColors entries.
+"""GlobalSemanticTokens -- global semanticTokenColors entries.
 
 Covers all 23 standard VS Code token types, key modifier combinations,
 and widely-emitted custom types from rust-analyzer, pylance, and other LSPs.
@@ -18,6 +18,7 @@ class GlobalSemanticTokens:
     def build(self) -> dict[str, SemanticTokenValue]:
         s = self._s
         return {
+            "*.deprecated": SemanticTokenStyle(strikethrough=True),
             # ── Functions and methods (standard) ──
             "function": s.function,
             "function.declaration": SemanticTokenStyle(foreground=s.function_decl, font_style=FontStyle.BOLD),
@@ -49,7 +50,6 @@ class GlobalSemanticTokens:
             "variable.readonly": s.field_const,
             "variable.readonly.local": s.param,
             "variable.constant": s.field_const,
-            "variable.defaultLibrary.readonly": s.field_const,
             "variable.defaultLibrary": s.field_const,
             "variable.readonly.defaultLibrary": s.field_const,
             "parameter": s.param,

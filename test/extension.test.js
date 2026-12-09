@@ -6,6 +6,7 @@ const { beforeEach, describe, test } = require('node:test');
 const MarkdownIt = require('markdown-it');
 
 const SETTING = 'rider-light-minimal.markdownPreview.enabled';
+const TABLE = '| Name | Value |\n| --- | ---: |\n| Port | 5432 |\n';
 
 const fake = {
     settings: new Map(),
@@ -17,7 +18,8 @@ const fake = {
 
 const vscodeFake = {
     workspace: {
-        getConfiguration(section) {
+        getConfiguration(section, scope) {
+            assert.equal(scope, null);
             return {
                 get(key, fallback) {
                     const fullKey = `${section}.${key}`;
@@ -157,6 +159,62 @@ describe('extendMarkdownIt', () => {
         const html = md.renderer.render(md.parse('text', env), { ...md.options, breaks: true }, env);
 
         assert.equal(html, '<div class="rlm-preview"><p>text|true|from-env</p>\n</div>');
+    });
+
+    test('wraps tables by default and adds one scroll container after repeated registration', () => {
+        const { api } = activate();
+        const md = new MarkdownIt();
+        api.extendMarkdownIt(md);
+        api.extendMarkdownIt(md);
+
+        assert.equal(
+            md.render(TABLE),
+            `<div class="rlm-preview"><div class="rlm-table-scroll">${stockRender(TABLE)}</div>\n</div>`,
+        );
+    });
+
+    test('preserves existing table rules and source-line metadata when toggling preview styling', () => {
+        const { api } = activate();
+        const md = new MarkdownIt();
+        md.renderer.rules.table_open = (tokens, index, options, env, self) => {
+            tokens[index].attrSet('class', 'code-line');
+            tokens[index].attrSet('data-line', env.line);
+            return self.renderToken(tokens, index, options);
+        };
+        md.renderer.rules.table_close = () => '</table><!-- end table -->\n';
+        const env = { line: '17' };
+        const original = md.render(TABLE, env);
+        api.extendMarkdownIt(md);
+
+        assert.match(original, /<table class="code-line" data-line="17">/);
+        assert.equal(
+            md.render(TABLE, env),
+            `<div class="rlm-preview"><div class="rlm-table-scroll">${original}</div>\n</div>`,
+        );
+        fake.settings.set(SETTING, false);
+        assert.equal(md.render(TABLE, env), original);
+    });
+
+    test('wraps a recursive render once and still wraps its tables', () => {
+        const { api } = activate();
+        const md = api.extendMarkdownIt(new MarkdownIt());
+        md.renderer.rules.paragraph_close = () => `</p>\n${md.render(TABLE)}`;
+
+        assert.equal(
+            md.render('Intro'),
+            `<div class="rlm-preview"><p>Intro</p>\n<div class="rlm-table-scroll">${stockRender(TABLE)}</div>\n</div>`,
+        );
+    });
+
+    test('restores the preview state when a renderer rule throws', () => {
+        const { api } = activate();
+        const md = api.extendMarkdownIt(new MarkdownIt());
+        md.renderer.rules.paragraph_close = () => {
+            throw new Error('render failed');
+        };
+
+        assert.throws(() => md.render('Intro'), /render failed/);
+        assert.equal(md.render('# Heading'), '<div class="rlm-preview"><h1>Heading</h1>\n</div>');
     });
 });
 

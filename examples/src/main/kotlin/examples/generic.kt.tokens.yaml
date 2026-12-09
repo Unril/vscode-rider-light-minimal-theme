@@ -1,10 +1,10 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-03-20T22:19:24.761Z
+exportedAt: 2026-12-09T15:19:32.156Z
 source:
   languageId: kotlin
-  version: 176
+  version: 2
 grammar: source.kotlin
 semanticLegend:
   tokenTypes:
@@ -31,6 +31,7 @@ semanticLegend:
     - regexp
     - operator
     - decorator
+    - label
   tokenModifiers:
     - declaration
     - definition
@@ -42,7 +43,8 @@ semanticLegend:
     - modification
     - documentation
     - defaultLibrary
-stats: { lineCount: 116, semanticTokenCount: 245, textmateTokenCount: 757, exportedSegmentCount: 717 }
+    - namedArgument
+stats: { lineCount: 145, semanticTokenCount: 283, textmateTokenCount: 949, exportedSegmentCount: 889 }
 lines:
   - lineNumber: 1
     sourceText: '@file:JvmName("KtGeneric")'
@@ -53,10 +55,7 @@ lines:
         textmate: { scope: source.kotlin }
       - text: ':'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: JvmName
-        textmate: { scope: source.kotlin }
-        semantic: { type: method }
-      - text: (
+      - text: JvmName(
         textmate: { scope: source.kotlin }
       - text: '"'
         textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
@@ -75,10 +74,7 @@ lines:
         textmate: { scope: source.kotlin }
       - text: ':'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: Suppress
-        textmate: { scope: source.kotlin }
-        semantic: { type: method }
-      - text: (
+      - text: Suppress(
         textmate: { scope: source.kotlin }
       - text: '"'
         textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
@@ -101,19 +97,16 @@ lines:
     segments:
       - text: import
         textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
-      - text: java
+      - text: ' java'
         textmate: { scope: source.kotlin }
-        semantic: { type: namespace }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: io
         textmate: { scope: source.kotlin }
-        semantic: { type: namespace }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: Closeable
         textmate: { scope: source.kotlin }
-        semantic: { type: interface, modifiers: [ abstract ] }
   - lineNumber: 7
     sourceText: import kotlin.math.PI
     segments:
@@ -126,12 +119,10 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: math
         textmate: { scope: source.kotlin }
-        semantic: { type: namespace }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: PI
         textmate: { scope: source.kotlin }
-        semantic: { type: property, modifiers: [ readonly, static, defaultLibrary ] }
   - lineNumber: 8
     sourceText: import kotlin.math.sqrt
     segments:
@@ -144,7 +135,6 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: math
         textmate: { scope: source.kotlin }
-        semantic: { type: namespace }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: sqrt
@@ -217,50 +207,26 @@ lines:
     segments:
       - text: '@'
         textmate: { scope: punctuation.definition.annotation.kotlin, rest: [ source.kotlin, meta.annotation.kotlin ] }
-      - text: Target
+      - text: Target(AnnotationTarget
         textmate: { scope: source.kotlin }
-        semantic: { type: method }
-      - text: (
-        textmate: { scope: source.kotlin }
-      - text: AnnotationTarget
-        textmate: { scope: source.kotlin }
-        semantic: { type: enum, modifiers: [ defaultLibrary ] }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: CLASS
+      - text: CLASS, AnnotationTarget
         textmate: { scope: source.kotlin }
-        semantic: { type: enumMember, modifiers: [ readonly, defaultLibrary ] }
-      - text: ', '
-        textmate: { scope: source.kotlin }
-      - text: AnnotationTarget
-        textmate: { scope: source.kotlin }
-        semantic: { type: enum, modifiers: [ defaultLibrary ] }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: FUNCTION
-        textmate: { scope: source.kotlin }
-        semantic: { type: enumMember, modifiers: [ readonly, defaultLibrary ] }
-      - text: )
+      - text: FUNCTION)
         textmate: { scope: source.kotlin }
   - lineNumber: 16
     sourceText: '@Retention(AnnotationRetention.RUNTIME)'
     segments:
       - text: '@'
         textmate: { scope: punctuation.definition.annotation.kotlin, rest: [ source.kotlin, meta.annotation.kotlin ] }
-      - text: Retention
+      - text: Retention(AnnotationRetention
         textmate: { scope: source.kotlin }
-        semantic: { type: method }
-      - text: (
-        textmate: { scope: source.kotlin }
-      - text: AnnotationRetention
-        textmate: { scope: source.kotlin }
-        semantic: { type: enum, modifiers: [ defaultLibrary ] }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: RUNTIME
-        textmate: { scope: source.kotlin }
-        semantic: { type: enumMember, modifiers: [ readonly, defaultLibrary ] }
-      - text: )
+      - text: RUNTIME)
         textmate: { scope: source.kotlin }
   - lineNumber: 17
     sourceText: 'annotation class KtTracked(val label: String = "")'
@@ -473,7 +439,6 @@ lines:
         textmate: { scope: punctuation.definition.annotation.kotlin, rest: [ source.kotlin, meta.annotation.kotlin ] }
       - text: JvmInline
         textmate: { scope: source.kotlin }
-        semantic: { type: method }
   - lineNumber: 34
     sourceText: 'value class KtUserId(val value: Long) {'
     segments:
@@ -508,10 +473,7 @@ lines:
   - lineNumber: 36
     sourceText: '    require(value > 0) { "UserId must be positive: $value" }'
     segments:
-      - text: require
-        textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
-      - text: (
+      - text: '    require('
         textmate: { scope: source.kotlin }
       - text: value
         textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
@@ -609,12 +571,12 @@ lines:
         textmate: { scope: punctuation.definition.annotation.kotlin, rest: [ source.kotlin, meta.annotation.kotlin ] }
       - text: KtTracked
         textmate: { scope: source.kotlin }
-        semantic: { type: method }
+        semantic: { type: decorator }
       - text: (
         textmate: { scope: source.kotlin }
       - text: label
         textmate: { scope: source.kotlin }
-        semantic: { type: parameter, modifiers: [ readonly ] }
+        semantic: { type: parameter, modifiers: [ namedArgument ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: '"'
@@ -680,13 +642,10 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: emptySet
-        textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
-      - text: ())
+      - text: ' emptySet())'
         textmate: { scope: source.kotlin }
   - lineNumber: 47
-    sourceText: 'open class KtUserRepository(val number: Long, other: Long) : KtRepository<KtUserId, KtUser>, Closeable {'
+    sourceText: 'open class KtUserRepository(val number: Long, other: Long) :'
     segments:
       - text: open
         textmate: { scope: storage.modifier.kotlin, rest: [ source.kotlin ] }
@@ -721,6 +680,9 @@ lines:
         textmate: { scope: source.kotlin }
       - text: ':'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+  - lineNumber: 48
+    sourceText: '    KtRepository<KtUserId, KtUser>, Closeable {'
+    segments:
       - text: KtRepository
         textmate: { scope: source.kotlin }
         semantic: { type: interface, modifiers: [ abstract ] }
@@ -736,14 +698,9 @@ lines:
         semantic: { type: struct }
       - text: '>'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: ', '
+      - text: ', Closeable {'
         textmate: { scope: source.kotlin }
-      - text: Closeable
-        textmate: { scope: source.kotlin }
-        semantic: { type: interface, modifiers: [ abstract ] }
-      - text: ' {'
-        textmate: { scope: source.kotlin }
-  - lineNumber: 48
+  - lineNumber: 49
     sourceText: '  private val store = mutableMapOf<Long, KtUser>()'
     segments:
       - text: private
@@ -755,9 +712,8 @@ lines:
         semantic: { type: property, modifiers: [ declaration, readonly ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: mutableMapOf
+      - text: ' mutableMapOf'
         textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
       - text: <
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: Long
@@ -772,7 +728,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ()
         textmate: { scope: source.kotlin }
-  - lineNumber: 49
+  - lineNumber: 50
     sourceText: '  var lastAccess: Long = 0L + number + other'
     segments:
       - text: var
@@ -801,14 +757,14 @@ lines:
       - text: other
         textmate: { scope: source.kotlin }
         semantic: { type: parameter, modifiers: [ readonly ] }
-  - lineNumber: 50
+  - lineNumber: 51
     sourceText: '    private set'
     segments:
       - text: private
         textmate: { scope: storage.modifier.kotlin, rest: [ source.kotlin ] }
       - text: set
         textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 52
+  - lineNumber: 53
     sourceText: '  lateinit var label: String'
     segments:
       - text: lateinit
@@ -823,7 +779,7 @@ lines:
       - text: String
         textmate: { scope: support.type.kotlin, rest: [ source.kotlin ] }
         semantic: { type: class, modifiers: [ defaultLibrary ] }
-  - lineNumber: 53
+  - lineNumber: 54
     sourceText: '  val size: Int by lazy { store.size }'
     segments:
       - text: val
@@ -838,22 +794,16 @@ lines:
         semantic: { type: class, modifiers: [ defaultLibrary ] }
       - text: by
         textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
-      - text: lazy
-        textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
-      - text: ' { '
+      - text: ' lazy { '
         textmate: { scope: source.kotlin }
       - text: store
         textmate: { scope: source.kotlin }
         semantic: { type: property, modifiers: [ readonly ] }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: size
+      - text: size }
         textmate: { scope: source.kotlin }
-        semantic: { type: property, modifiers: [ readonly, abstract, defaultLibrary ] }
-      - text: ' }'
-        textmate: { scope: source.kotlin }
-  - lineNumber: 55
+  - lineNumber: 56
     sourceText: '  override fun findById(id: KtUserId): KtUser? = store[id.value + number]'
     segments:
       - text: override
@@ -905,7 +855,7 @@ lines:
         semantic: { type: property, modifiers: [ readonly ] }
       - text: ']'
         textmate: { scope: source.kotlin }
-  - lineNumber: 57
+  - lineNumber: 58
     sourceText: '  override fun close() {}'
     segments:
       - text: override
@@ -917,7 +867,7 @@ lines:
         semantic: { type: method, modifiers: [ declaration ] }
       - text: () {}
         textmate: { scope: source.kotlin }
-  - lineNumber: 59
+  - lineNumber: 60
     sourceText: '  inner class Snapshot {'
     segments:
       - text: '  inner '
@@ -929,7 +879,7 @@ lines:
         semantic: { type: class, modifiers: [ declaration ] }
       - text: ' {'
         textmate: { scope: source.kotlin }
-  - lineNumber: 60
+  - lineNumber: 61
     sourceText: '    val count'
     segments:
       - text: val
@@ -937,7 +887,7 @@ lines:
       - text: count
         textmate: { scope: source.kotlin }
         semantic: { type: property, modifiers: [ declaration, readonly ] }
-  - lineNumber: 61
+  - lineNumber: 62
     sourceText: '      get() = store.size'
     segments:
       - text: get
@@ -953,13 +903,12 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: size
         textmate: { scope: source.kotlin }
-        semantic: { type: property, modifiers: [ readonly, abstract, defaultLibrary ] }
-  - lineNumber: 62
+  - lineNumber: 63
     sourceText: '  }'
     segments:
       - text: '  }'
         textmate: { scope: source.kotlin }
-  - lineNumber: 64
+  - lineNumber: 65
     sourceText: '  companion object {'
     segments:
       - text: companion
@@ -968,7 +917,7 @@ lines:
         textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
       - text: ' {'
         textmate: { scope: source.kotlin }
-  - lineNumber: 65
+  - lineNumber: 66
     sourceText: '    const val TABLE_NAME = "users"'
     segments:
       - text: const
@@ -986,7 +935,7 @@ lines:
         textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-  - lineNumber: 67
+  - lineNumber: 68
     sourceText: '    fun create(): KtUserRepository = KtUserRepository(1, 123)'
     segments:
       - text: fun
@@ -1005,7 +954,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: KtUserRepository
         textmate: { scope: source.kotlin }
-        semantic: { type: method }
+        semantic: { type: class }
       - text: (
         textmate: { scope: source.kotlin }
       - text: '1'
@@ -1016,17 +965,17 @@ lines:
         textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
       - text: )
         textmate: { scope: source.kotlin }
-  - lineNumber: 68
+  - lineNumber: 69
     sourceText: '  }'
     segments:
       - text: '  }'
         textmate: { scope: source.kotlin }
-  - lineNumber: 69
+  - lineNumber: 70
     sourceText: '}'
     segments:
       - text: '}'
         textmate: { scope: source.kotlin }
-  - lineNumber: 71
+  - lineNumber: 72
     sourceText: 'class KtCachedRepository(delegate: KtUserRepository) : KtRepository<KtUserId, KtUser> by delegate'
     segments:
       - text: class
@@ -1068,7 +1017,7 @@ lines:
       - text: delegate
         textmate: { scope: source.kotlin }
         semantic: { type: parameter, modifiers: [ readonly ] }
-  - lineNumber: 73
+  - lineNumber: 74
     sourceText: 'fun KtUser.displayName(): String = "id=${id.value}"'
     segments:
       - text: fun
@@ -1108,7 +1057,7 @@ lines:
         textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-  - lineNumber: 75
+  - lineNumber: 76
     sourceText: 'val KtUser.isAdmin: Boolean'
     segments:
       - text: val
@@ -1126,7 +1075,7 @@ lines:
       - text: Boolean
         textmate: { scope: support.type.kotlin, rest: [ source.kotlin ] }
         semantic: { type: class, modifiers: [ defaultLibrary ] }
-  - lineNumber: 76
+  - lineNumber: 77
     sourceText: '  get() = KtRole.ADMIN in roles'
     segments:
       - text: get
@@ -1149,7 +1098,7 @@ lines:
       - text: roles
         textmate: { scope: source.kotlin }
         semantic: { type: property, modifiers: [ readonly ] }
-  - lineNumber: 78
+  - lineNumber: 79
     sourceText: 'operator fun KtUser.plus(role: KtRole): KtUser = copy(roles = roles + role)'
     segments:
       - text: operator
@@ -1190,7 +1139,7 @@ lines:
         textmate: { scope: source.kotlin }
       - text: roles
         textmate: { scope: source.kotlin }
-        semantic: { type: parameter, modifiers: [ readonly ] }
+        semantic: { type: parameter, modifiers: [ namedArgument ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: roles
@@ -1198,13 +1147,13 @@ lines:
         semantic: { type: property, modifiers: [ readonly ] }
       - text: +
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-        semantic: { type: operator, modifiers: [ static, defaultLibrary ] }
+        semantic: { type: operator, modifiers: [ static ] }
       - text: role
         textmate: { scope: source.kotlin }
         semantic: { type: parameter, modifiers: [ readonly ] }
       - text: )
         textmate: { scope: source.kotlin }
-  - lineNumber: 80
+  - lineNumber: 81
     sourceText: 'infix fun KtUser.hasRole(role: KtRole): Boolean = role in roles'
     segments:
       - text: infix
@@ -1247,7 +1196,7 @@ lines:
       - text: roles
         textmate: { scope: source.kotlin }
         semantic: { type: property, modifiers: [ readonly ] }
-  - lineNumber: 82
+  - lineNumber: 83
     sourceText: 'inline fun <reified T> ktTypeName(): String = T::class.simpleName ?: "Unknown"'
     segments:
       - text: inline
@@ -1284,9 +1233,8 @@ lines:
         textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: simpleName
+      - text: 'simpleName '
         textmate: { scope: source.kotlin }
-        semantic: { type: property, modifiers: [ readonly, abstract, defaultLibrary ] }
       - text: '?'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ':'
@@ -1297,7 +1245,7 @@ lines:
         textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-  - lineNumber: 84
+  - lineNumber: 85
     sourceText: 'tailrec fun ktFactorial(n: Int, acc: Long = 1L): Long ='
     segments:
       - text: tailrec
@@ -1338,7 +1286,7 @@ lines:
         semantic: { type: class, modifiers: [ defaultLibrary ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 85
+  - lineNumber: 86
     sourceText: '    if (n <= 1) acc else ktFactorial(n - 1, acc * n)'
     segments:
       - text: if
@@ -1386,7 +1334,7 @@ lines:
         semantic: { type: parameter, modifiers: [ readonly ] }
       - text: )
         textmate: { scope: source.kotlin }
-  - lineNumber: 87
+  - lineNumber: 88
     sourceText: 'suspend fun ktFetch(id: KtUserId, repo: KtRepository<KtUserId, KtUser>): KtResult<KtUser> ='
     segments:
       - text: suspend
@@ -1444,7 +1392,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 88
+  - lineNumber: 89
     sourceText: '    repo.findById(id)?.let { KtResult.Success(it) } ?: KtResult.Loading'
     segments:
       - text: repo
@@ -1466,10 +1414,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: .
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: let
-        textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
-      - text: ' { '
+      - text: 'let { '
         textmate: { scope: source.kotlin }
       - text: KtResult
         textmate: { scope: source.kotlin }
@@ -1478,13 +1423,8 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: Success
         textmate: { scope: source.kotlin }
-        semantic: { type: method }
-      - text: (
-        textmate: { scope: source.kotlin }
-      - text: it
-        textmate: { scope: source.kotlin }
-        semantic: { type: parameter, modifiers: [ readonly ] }
-      - text: ') } '
+        semantic: { type: struct }
+      - text: '(it) } '
         textmate: { scope: source.kotlin }
       - text: '?'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
@@ -1498,12 +1438,12 @@ lines:
       - text: Loading
         textmate: { scope: source.kotlin }
         semantic: { type: type }
-  - lineNumber: 90
+  - lineNumber: 91
     sourceText: '// showcase: literals, control flow, variable mutation, string templates'
     segments:
       - text: '// showcase: literals, control flow, variable mutation, string templates'
         textmate: { scope: comment.line.double-slash.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 91
+  - lineNumber: 92
     sourceText: 'fun ktShowcase(result: KtResult<KtUser>, any: Any?) {'
     segments:
       - text: fun
@@ -1542,7 +1482,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ) {
         textmate: { scope: source.kotlin }
-  - lineNumber: 92
+  - lineNumber: 93
     sourceText: '  val msg ='
     segments:
       - text: val
@@ -1552,7 +1492,7 @@ lines:
         semantic: { type: variable, modifiers: [ declaration, readonly ] }
       - text: =
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 93
+  - lineNumber: 94
     sourceText: '      when (result) {'
     segments:
       - text: when
@@ -1564,7 +1504,7 @@ lines:
         semantic: { type: parameter, modifiers: [ readonly ] }
       - text: ) {
         textmate: { scope: source.kotlin }
-  - lineNumber: 94
+  - lineNumber: 95
     sourceText: '        is KtResult.Success -> {'
     segments:
       - text: is
@@ -1581,7 +1521,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ' {'
         textmate: { scope: source.kotlin }
-  - lineNumber: 95
+  - lineNumber: 96
     sourceText: '          val (id, name) = result.value'
     segments:
       - text: val
@@ -1608,7 +1548,7 @@ lines:
       - text: value
         textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
         semantic: { type: property, modifiers: [ readonly ] }
-  - lineNumber: 96
+  - lineNumber: 97
     sourceText: '          "ok: ${id.value} $name"'
     segments:
       - text: '"'
@@ -1634,12 +1574,12 @@ lines:
         semantic: { type: variable, modifiers: [ readonly ] }
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-  - lineNumber: 97
+  - lineNumber: 98
     sourceText: '        }'
     segments:
       - text: '        }'
         textmate: { scope: source.kotlin }
-  - lineNumber: 98
+  - lineNumber: 99
     sourceText: '        KtResult.Loading -> "loading"'
     segments:
       - text: KtResult
@@ -1658,12 +1598,12 @@ lines:
         textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-  - lineNumber: 99
+  - lineNumber: 100
     sourceText: '      }'
     segments:
       - text: '      }'
         textmate: { scope: source.kotlin }
-  - lineNumber: 100
+  - lineNumber: 101
     sourceText: '  val safe = (any as? KtUser)?.roles ?: emptySet<KtRole>()'
     segments:
       - text: val
@@ -1698,9 +1638,8 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ':'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: emptySet
+      - text: ' emptySet'
         textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
       - text: <
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: KtRole
@@ -1710,7 +1649,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ()
         textmate: { scope: source.kotlin }
-  - lineNumber: 101
+  - lineNumber: 102
     sourceText: '  val hex = 0xFF'
     segments:
       - text: val
@@ -1722,7 +1661,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: '0xFF'
         textmate: { scope: constant.numeric.hex.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 102
+  - lineNumber: 103
     sourceText: '  val float = 3.14f + 1.234 + 1e4f + 1e5 + 1f + 112340L + 1234123'
     segments:
       - text: val
@@ -1768,7 +1707,7 @@ lines:
         semantic: { type: operator, modifiers: [ defaultLibrary ] }
       - text: '1234123'
         textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 103
+  - lineNumber: 104
     sourceText: "  val ch = 'K'"
     segments:
       - text: val
@@ -1780,7 +1719,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: " 'K'"
         textmate: { scope: source.kotlin }
-  - lineNumber: 104
+  - lineNumber: 105
     sourceText: '  val raw = """multi\nline"""'
     segments:
       - text: val
@@ -1800,7 +1739,7 @@ lines:
         textmate: { scope: string.quoted.triple.kotlin, rest: [ source.kotlin ] }
       - text: '"""'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.triple.kotlin ] }
-  - lineNumber: 105
+  - lineNumber: 106
     sourceText: '  val tmpl = "sqrt=${sqrt(2.0)} pi=${PI}"'
     segments:
       - text: val
@@ -1816,10 +1755,7 @@ lines:
         textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
       - text: ${
         textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-      - text: sqrt
-        textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
-      - text: (
+      - text: sqrt(
         textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
       - text: '2.0'
         textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin, variable.other.interpolated.expression.kotlin ] }
@@ -1833,12 +1769,11 @@ lines:
         textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
       - text: PI
         textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-        semantic: { type: property, modifiers: [ readonly, static, defaultLibrary ] }
       - text: '}'
         textmate: { scope: variable.other.interpolated.expression.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
-  - lineNumber: 106
+  - lineNumber: 107
     sourceText: '  var last: Throwable? = null'
     segments:
       - text: var
@@ -1857,7 +1792,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: 'null'
         textmate: { scope: constant.language.kotlin, rest: [ source.kotlin ] }
-  - lineNumber: 107
+  - lineNumber: 108
     sourceText: '  for (i in 0 until MAX_RETRIES) {'
     segments:
       - text: for
@@ -1871,22 +1806,21 @@ lines:
         textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
       - text: '0'
         textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
-      - text: until
+      - text: ' until '
         textmate: { scope: source.kotlin }
-        semantic: { type: function, modifiers: [ static, defaultLibrary ] }
       - text: MAX_RETRIES
         textmate: { scope: source.kotlin }
         semantic: { type: property, modifiers: [ readonly, static ] }
       - text: ) {
         textmate: { scope: source.kotlin }
-  - lineNumber: 108
+  - lineNumber: 109
     sourceText: '    try {'
     segments:
       - text: try
         textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
       - text: ' {'
         textmate: { scope: source.kotlin }
-  - lineNumber: 109
+  - lineNumber: 110
     sourceText: '      ktFactorial(i)'
     segments:
       - text: ktFactorial
@@ -1899,7 +1833,7 @@ lines:
         semantic: { type: variable, modifiers: [ readonly ] }
       - text: )
         textmate: { scope: source.kotlin }
-  - lineNumber: 110
+  - lineNumber: 111
     sourceText: '    } catch (e: Exception) {'
     segments:
       - text: '    } '
@@ -1913,12 +1847,9 @@ lines:
         semantic: { type: variable, modifiers: [ declaration, readonly ] }
       - text: ':'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: Exception
+      - text: ' Exception) {'
         textmate: { scope: source.kotlin }
-        semantic: { type: class }
-      - text: ) {
-        textmate: { scope: source.kotlin }
-  - lineNumber: 111
+  - lineNumber: 112
     sourceText: '      last = e'
     segments:
       - text: last
@@ -1929,17 +1860,17 @@ lines:
       - text: e
         textmate: { scope: source.kotlin }
         semantic: { type: variable, modifiers: [ readonly ] }
-  - lineNumber: 112
+  - lineNumber: 113
     sourceText: '    }'
     segments:
       - text: '    }'
         textmate: { scope: source.kotlin }
-  - lineNumber: 113
+  - lineNumber: 114
     sourceText: '  }'
     segments:
       - text: '  }'
         textmate: { scope: source.kotlin }
-  - lineNumber: 114
+  - lineNumber: 115
     sourceText: '  throw last ?: IllegalStateException("failed after ${MAX_RETRIES + 1} retries")'
     segments:
       - text: throw
@@ -1951,10 +1882,7 @@ lines:
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
       - text: ':'
         textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
-      - text: IllegalStateException
-        textmate: { scope: source.kotlin }
-        semantic: { type: method }
-      - text: (
+      - text: ' IllegalStateException('
         textmate: { scope: source.kotlin }
       - text: '"'
         textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
@@ -1978,7 +1906,529 @@ lines:
         textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
       - text: )
         textmate: { scope: source.kotlin }
-  - lineNumber: 115
+  - lineNumber: 116
+    sourceText: '}'
+    segments:
+      - text: '}'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 118
+    sourceText: // In-memory user repository with filtering and counts
+    segments:
+      - text: // In-memory user repository with filtering and counts
+        textmate: { scope: comment.line.double-slash.kotlin, rest: [ source.kotlin ] }
+  - lineNumber: 119
+    sourceText: 'class InMemoryUserRepository : KtRepository<KtUserId, KtUser> {'
+    segments:
+      - text: class
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: InMemoryUserRepository
+        textmate: { scope: source.kotlin }
+        semantic: { type: class, modifiers: [ declaration ] }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtRepository
+        textmate: { scope: source.kotlin }
+        semantic: { type: interface, modifiers: [ abstract ] }
+      - text: <
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUserId
+        textmate: { scope: source.kotlin }
+        semantic: { type: class }
+      - text: ', '
+        textmate: { scope: source.kotlin }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: ' {'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 120
+    sourceText: '  private val store = mutableMapOf<KtUserId, KtUser>()'
+    segments:
+      - text: private
+        textmate: { scope: storage.modifier.kotlin, rest: [ source.kotlin ] }
+      - text: val
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ declaration, readonly ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: ' mutableMapOf'
+        textmate: { scope: source.kotlin }
+      - text: <
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUserId
+        textmate: { scope: source.kotlin }
+        semantic: { type: class }
+      - text: ', '
+        textmate: { scope: source.kotlin }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: ()
+        textmate: { scope: source.kotlin }
+  - lineNumber: 122
+    sourceText: '  override fun findById(id: KtUserId): KtUser? = store[id]'
+    segments:
+      - text: override
+        textmate: { scope: storage.modifier.kotlin, rest: [ source.kotlin ] }
+      - text: fun
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: findById
+        textmate: { scope: source.kotlin }
+        semantic: { type: method, modifiers: [ declaration ] }
+      - text: (
+        textmate: { scope: source.kotlin }
+      - text: id
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ declaration, readonly ] }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUserId
+        textmate: { scope: source.kotlin }
+        semantic: { type: class }
+      - text: )
+        textmate: { scope: source.kotlin }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: '?'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: '['
+        textmate: { scope: source.kotlin }
+      - text: id
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: ']'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 124
+    sourceText: '  fun save(user: KtUser): KtUser {'
+    segments:
+      - text: fun
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: save
+        textmate: { scope: source.kotlin }
+        semantic: { type: method, modifiers: [ declaration ] }
+      - text: (
+        textmate: { scope: source.kotlin }
+      - text: user
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ declaration, readonly ] }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: )
+        textmate: { scope: source.kotlin }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: ' {'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 125
+    sourceText: '    val existing = store[user.id]'
+    segments:
+      - text: val
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: existing
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ declaration, readonly ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: '['
+        textmate: { scope: source.kotlin }
+      - text: user
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: id
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: ']'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 126
+    sourceText: '    if (existing != null && existing.name == user.name) return existing'
+    segments:
+      - text: if
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+      - text: ' ('
+        textmate: { scope: source.kotlin }
+      - text: existing
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: '!='
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: operator, modifiers: [ defaultLibrary ] }
+      - text: 'null'
+        textmate: { scope: constant.language.kotlin, rest: [ source.kotlin ] }
+      - text: '&&'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: existing
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: 'name '
+        textmate: { scope: source.kotlin }
+      - text: ==
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: operator, modifiers: [ defaultLibrary ] }
+      - text: user
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: name
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: ') '
+        textmate: { scope: source.kotlin }
+      - text: return
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+      - text: existing
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ readonly ] }
+  - lineNumber: 127
+    sourceText: '    store[user.id] = user'
+    segments:
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: '['
+        textmate: { scope: source.kotlin }
+      - text: user
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: id
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: '] '
+        textmate: { scope: source.kotlin }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: user
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+  - lineNumber: 128
+    sourceText: '    return user'
+    segments:
+      - text: return
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+      - text: user
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+  - lineNumber: 129
+    sourceText: '  }'
+    segments:
+      - text: '  }'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 131
+    sourceText: '  fun findAll(predicate: KtPredicate<KtUser> = { true }): List<KtUser> ='
+    segments:
+      - text: fun
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: findAll
+        textmate: { scope: source.kotlin }
+        semantic: { type: method, modifiers: [ declaration ] }
+      - text: (
+        textmate: { scope: source.kotlin }
+      - text: predicate
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ declaration, readonly ] }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtPredicate
+        textmate: { scope: source.kotlin }
+        semantic: { type: interface, modifiers: [ abstract, defaultLibrary ] }
+      - text: <
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: ' { '
+        textmate: { scope: source.kotlin }
+      - text: 'true'
+        textmate: { scope: constant.language.kotlin, rest: [ source.kotlin ] }
+      - text: ' })'
+        textmate: { scope: source.kotlin }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: List
+        textmate: { scope: support.type.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: interface, modifiers: [ abstract, defaultLibrary ] }
+      - text: <
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+  - lineNumber: 132
+    sourceText: '      store.values.filter(predicate)'
+    segments:
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: values
+        textmate: { scope: source.kotlin }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: filter(
+        textmate: { scope: source.kotlin }
+      - text: predicate
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: )
+        textmate: { scope: source.kotlin }
+  - lineNumber: 134
+    sourceText: '  fun findByRole(role: KtRole): List<KtUser> = findAll { role in it.roles }'
+    segments:
+      - text: fun
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: findByRole
+        textmate: { scope: source.kotlin }
+        semantic: { type: method, modifiers: [ declaration ] }
+      - text: (
+        textmate: { scope: source.kotlin }
+      - text: role
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ declaration, readonly ] }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtRole
+        textmate: { scope: source.kotlin }
+        semantic: { type: enum }
+      - text: )
+        textmate: { scope: source.kotlin }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: List
+        textmate: { scope: support.type.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: interface, modifiers: [ abstract, defaultLibrary ] }
+      - text: <
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: KtUser
+        textmate: { scope: source.kotlin }
+        semantic: { type: struct }
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: findAll
+        textmate: { scope: source.kotlin }
+        semantic: { type: method }
+      - text: ' { '
+        textmate: { scope: source.kotlin }
+      - text: role
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: in
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: operator, modifiers: [ abstract, defaultLibrary ] }
+      - text: it
+        textmate: { scope: source.kotlin }
+        semantic: { type: parameter, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: roles
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: ' }'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 136
+    sourceText: '  fun count(): Int = store.size'
+    segments:
+      - text: fun
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: count
+        textmate: { scope: source.kotlin }
+        semantic: { type: method, modifiers: [ declaration ] }
+      - text: ()
+        textmate: { scope: source.kotlin }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: Int
+        textmate: { scope: support.type.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: class, modifiers: [ defaultLibrary ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: size
+        textmate: { scope: source.kotlin }
+  - lineNumber: 138
+    sourceText: '  fun summary(): String {'
+    segments:
+      - text: fun
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: summary
+        textmate: { scope: source.kotlin }
+        semantic: { type: method, modifiers: [ declaration ] }
+      - text: ()
+        textmate: { scope: source.kotlin }
+      - text: ':'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: String
+        textmate: { scope: support.type.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: class, modifiers: [ defaultLibrary ] }
+      - text: ' {'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 139
+    sourceText: '    val total = store.size'
+    segments:
+      - text: val
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: total
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ declaration, readonly ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: store
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly ] }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: size
+        textmate: { scope: source.kotlin }
+  - lineNumber: 140
+    sourceText: '    val adminCount = findByRole(KtRole.ADMIN).size'
+    segments:
+      - text: val
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: adminCount
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ declaration, readonly ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: findByRole
+        textmate: { scope: source.kotlin }
+        semantic: { type: method }
+      - text: (
+        textmate: { scope: source.kotlin }
+      - text: KtRole
+        textmate: { scope: source.kotlin }
+        semantic: { type: enum }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: ADMIN
+        textmate: { scope: source.kotlin }
+        semantic: { type: enumMember, modifiers: [ readonly ] }
+      - text: )
+        textmate: { scope: source.kotlin }
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: size
+        textmate: { scope: source.kotlin }
+        semantic: { type: property, modifiers: [ readonly, abstract, defaultLibrary ] }
+  - lineNumber: 141
+    sourceText: '    val ratio = if (total > 0) adminCount * 100 / total else 0'
+    segments:
+      - text: val
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+      - text: ratio
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ declaration, readonly ] }
+      - text: =
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: if
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+      - text: ' ('
+        textmate: { scope: source.kotlin }
+      - text: total
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: '0'
+        textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
+      - text: ') '
+        textmate: { scope: source.kotlin }
+      - text: adminCount
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: '*'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        semantic: { type: operator, modifiers: [ defaultLibrary ] }
+      - text: '100'
+        textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
+      - text: /
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+      - text: total
+        textmate: { scope: source.kotlin }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: else
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+      - text: '0'
+        textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
+  - lineNumber: 142
+    sourceText: '    return "Repository: $total users, $adminCount admins ($ratio%)"'
+    segments:
+      - text: return
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+      - text: 'Repository: '
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+      - text: $
+        textmate: { scope: variable.other.interpolated.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+      - text: total
+        textmate: { scope: variable.other.interpolated.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: ' users, '
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+      - text: $
+        textmate: { scope: variable.other.interpolated.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+      - text: adminCount
+        textmate: { scope: variable.other.interpolated.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: ' admins ('
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+      - text: $
+        textmate: { scope: variable.other.interpolated.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+      - text: ratio
+        textmate: { scope: variable.other.interpolated.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        semantic: { type: variable, modifiers: [ readonly ] }
+      - text: '%)'
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+  - lineNumber: 143
+    sourceText: '  }'
+    segments:
+      - text: '  }'
+        textmate: { scope: source.kotlin }
+  - lineNumber: 144
     sourceText: '}'
     segments:
       - text: '}'

@@ -1,6 +1,6 @@
 # Security policy
 
-Rider Light Minimal is a color theme with a small markdown-preview plugin (`src/extension.js`) and preview stylesheets. This page explains how to report a security problem in it.
+Rider Light Minimal is a color theme with a Markdown preview plugin and webview. This page explains how to report a security problem in it.
 
 ## Reporting a vulnerability
 
@@ -12,7 +12,7 @@ Include the affected version, the steps to reproduce, and what an attacker could
 
 In scope:
 
-- the extension as published to Open VSX or attached to a GitHub release: `src/extension.js`, the preview stylesheets, and `package.json`
+- the entire VSIX distributed through the VS Code Marketplace, Open VSX and GitHub Releases, including the Markdown renderer (`src/extension.js`) and the webview script (`src/markdown-preview.js`)
 - the GitHub Actions workflows that build and publish it
 
 VS Code itself, its built-in markdown extension, and other extensions are maintained elsewhere; report problems in them to their maintainers.

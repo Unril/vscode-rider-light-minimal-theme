@@ -50,8 +50,11 @@ class CSharpLang(BaseLanguage):
                 s.field,
             ),
             tcr("C# enum members", "entity.name.variable.enum-member.cs", s.enum_member),
-            tcr("C# interpolation punctuation", "punctuation.definition.interpolation.begin.cs", s.keyword),
-            tcr("C# interpolation end", "punctuation.definition.interpolation.end.cs", s.keyword),
+            tcr(
+                "C# interpolation punctuation",
+                ["punctuation.definition.interpolation.begin.cs", "punctuation.definition.interpolation.end.cs"],
+                s.keyword,
+            ),
             tcr(
                 "C# XML doc comment tags",
                 ["entity.name.tag.localname.cs", "punctuation.definition.tag.cs"],
@@ -68,6 +71,7 @@ class CSharpLang(BaseLanguage):
         """
         s = theme.syntax
         return {
+            # Roslyn emits method declarations without the declaration modifier.
             "method": SemanticTokenStyle(foreground=s.function_decl, font_style=FontStyle.BOLD),
             "extensionMethod": SemanticTokenStyle(foreground=s.function, font_style=FontStyle.ITALIC),
             "delegate": s.type,

@@ -7,6 +7,7 @@ import pytest
 from coloraide import Color
 
 from theme_gen.core.tcol import TCol
+from theme_gen.palette.ansi import AnsiColors
 from theme_gen.palette.editor import (
     EditorChrome,
     EditorPalette,
@@ -18,10 +19,10 @@ from theme_gen.palette.editor import (
 from theme_gen.palette.palette import Palette
 from theme_gen.palette.syntax import SyntaxPalette
 from theme_gen.palette.theme import Theme
+from theme_gen.pipeline import build_theme_document
 
 _WCAG_AA = 4.5
-_WCAG_AA_TOLERANCE = 4.4
-_SEMANTIC_MIN = 4.5
+_DARK_SYNTAX_CONTRAST_CEILING = 8.6
 _LAB_L_TOLERANCE = 0.5  # Lab L* precision after sRGB gamut mapping and hex rounding
 _FG_LIGHT_MIN = 0.7  # dark-variant foreground must be lighter than this
 _HUE_WRAP = 180  # half-circle for shortest-arc hue comparison
@@ -30,7 +31,6 @@ _ALPHA_OPAQUE_MIN = 0.5  # colors with alpha below this are transparent overlays
 _LIGHTNESS_RANGE_MIN = 0.10  # dark editor palette: minimum acceptable lightness
 _LIGHTNESS_RANGE_MAX = 0.95  # dark editor palette: maximum acceptable lightness
 _DARK_BG_MAX_LIGHTNESS = 0.3  # dark palette background must be darker than this
-_CONTRAST_TOLERANCE = 1e-4  # brentq precision for contrast floor
 _CHROMA_TOLERANCE = 0.01  # acceptable chroma drift after darkening
 
 
@@ -90,17 +90,12 @@ class TestTColWithMinContrast:
         light = TCol.from_oklch(0.70, 0.12, 175.0)
         assert light.contrast(self._BG) < _WCAG_AA
         result = light.with_min_contrast(self._BG, _WCAG_AA)
-        assert result.contrast(self._BG) >= _WCAG_AA - _CONTRAST_TOLERANCE
-
-    def test_darkens_to_meet_semantic_floor(self) -> None:
-        light = TCol.from_oklch(0.70, 0.12, 175.0)
-        result = light.with_min_contrast(self._BG, _SEMANTIC_MIN)
-        assert result.contrast(self._BG) >= _SEMANTIC_MIN - _CONTRAST_TOLERANCE
+        assert result.rendered_contrast(self._BG) >= _WCAG_AA
 
     def test_contrast_is_exact_not_over_darkened(self) -> None:
         light = TCol.from_oklch(0.70, 0.12, 175.0)
         result = light.with_min_contrast(self._BG, _WCAG_AA)
-        assert result.contrast(self._BG) < _WCAG_AA + 0.05
+        assert result.rendered_contrast(self._BG) < _WCAG_AA + 0.05
 
     def test_preserves_hue(self) -> None:
         light = TCol.from_oklch(0.70, 0.12, 175.0)
@@ -122,50 +117,59 @@ class TestTColWithMinContrast:
         result = light.with_min_contrast(self._BG, _WCAG_AA)
         assert result.lightness < light.lightness
 
-    class TestTColWithMinContrastDark:
-        """TCol.with_min_contrast on a dark background: lightens to meet contrast floor."""
 
-        _BG: TCol = TCol.from_oklch(0.20, 0.015, 260.0)
+class TestTColWithMinContrastDark:
+    """TCol.with_min_contrast on a dark background: lightens to meet contrast floor."""
 
-        def test_returns_self_when_already_passes(self) -> None:
-            light = TCol.from_oklch(0.80, 0.12, 175.0)
-            assert light.contrast(self._BG) > _WCAG_AA
-            result = light.with_min_contrast(self._BG, _WCAG_AA)
-            assert result == light
+    _BG: TCol = TCol.from_oklch(0.20, 0.015, 260.0)
 
-        def test_lightens_to_meet_wcag_aa_floor(self) -> None:
-            dark = TCol.from_oklch(0.30, 0.12, 175.0)
-            assert dark.contrast(self._BG) < _WCAG_AA
-            result = dark.with_min_contrast(self._BG, _WCAG_AA)
-            assert result.contrast(self._BG) >= _WCAG_AA - _CONTRAST_TOLERANCE
+    def test_returns_self_when_already_passes(self) -> None:
+        light = TCol.from_oklch(0.80, 0.12, 175.0)
+        assert light.contrast(self._BG) > _WCAG_AA
+        result = light.with_min_contrast(self._BG, _WCAG_AA)
+        assert result == light
 
-        def test_contrast_is_exact_not_over_lightened(self) -> None:
-            dark = TCol.from_oklch(0.30, 0.12, 175.0)
-            result = dark.with_min_contrast(self._BG, _WCAG_AA)
-            assert result.contrast(self._BG) < _WCAG_AA + 0.05
+    def test_lightens_to_meet_wcag_aa_floor(self) -> None:
+        dark = TCol.from_oklch(0.30, 0.12, 175.0)
+        assert dark.contrast(self._BG) < _WCAG_AA
+        result = dark.with_min_contrast(self._BG, _WCAG_AA)
+        assert result.rendered_contrast(self._BG) >= _WCAG_AA
 
-        def test_preserves_hue(self) -> None:
-            dark = TCol.from_oklch(0.30, 0.12, 175.0)
-            result = dark.with_min_contrast(self._BG, _WCAG_AA)
-            assert abs(result.h - 175.0) < 1.0
+    def test_contrast_is_exact_not_over_lightened(self) -> None:
+        dark = TCol.from_oklch(0.30, 0.12, 175.0)
+        result = dark.with_min_contrast(self._BG, _WCAG_AA)
+        assert result.rendered_contrast(self._BG) < _WCAG_AA + 0.05
 
-        def test_preserves_chroma(self) -> None:
-            dark = TCol.from_oklch(0.30, 0.12, 175.0)
-            result = dark.with_min_contrast(self._BG, _WCAG_AA)
-            assert abs(result.c - 0.12) < _CHROMA_TOLERANCE
+    def test_preserves_hue(self) -> None:
+        dark = TCol.from_oklch(0.30, 0.12, 175.0)
+        result = dark.with_min_contrast(self._BG, _WCAG_AA)
+        assert abs(result.h - 175.0) < 1.0
 
-        def test_result_is_lighter_than_input(self) -> None:
-            dark = TCol.from_oklch(0.30, 0.12, 175.0)
-            result = dark.with_min_contrast(self._BG, _WCAG_AA)
-            assert result.lightness > dark.lightness
+    def test_preserves_chroma(self) -> None:
+        dark = TCol.from_oklch(0.30, 0.12, 175.0)
+        result = dark.with_min_contrast(self._BG, _WCAG_AA)
+        assert abs(result.c - 0.12) < _CHROMA_TOLERANCE
 
-        def test_zero_floor_returns_self_unchanged(self) -> None:
-            col = TCol.from_oklch(0.30, 0.12, 175.0)
-            result = col.with_min_contrast(self._BG, 0.0)
-            assert result == col
+    def test_result_is_lighter_than_input(self) -> None:
+        dark = TCol.from_oklch(0.30, 0.12, 175.0)
+        result = dark.with_min_contrast(self._BG, _WCAG_AA)
+        assert result.lightness > dark.lightness
+
+    def test_zero_floor_returns_self_unchanged(self) -> None:
+        col = TCol.from_oklch(0.30, 0.12, 175.0)
+        result = col.with_min_contrast(self._BG, 0.0)
+        assert result == col
 
 
 class TestSyntaxPalette:
+    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
+    def test_zero_chroma_creates_neutral_syntax_and_quotes(self, *, is_dark: bool) -> None:
+        background = TCol("#1F1A11" if is_dark else "#FFFFFF")
+        syntax = SyntaxPalette.create(background=background, is_dark=is_dark, chroma_scale=0.0)
+        assert syntax.keyword.c == 0.0
+        assert all(color.c == 0.0 for color in syntax.editor_depth_colors)
+        assert all(color.c == 0.0 for color in syntax.hue_shifted_quote)
+
     def test_create_produces_all_roles(self) -> None:
         bg = TCol.from_hex("#FFFFFF")
         sp = SyntaxPalette.create(background=bg)
@@ -190,33 +194,6 @@ class TestSyntaxPalette:
         ]
         for role in roles:
             assert isinstance(getattr(sp, role), TCol)
-
-    def test_wcag_aa_contrast(self) -> None:
-        """Structural roles must meet WCAG AA (4.5:1); semantic roles meet 3.0:1."""
-        bg = TCol.from_hex("#FFFFFF")
-        sp = SyntaxPalette.create(background=bg)
-
-        def _check(color: TCol, role: str, floor: float) -> None:
-            ratio = color.contrast(bg)
-            assert ratio >= floor, f"{role} contrast {ratio:.2f} < {floor}"
-
-        # Structural roles: WCAG AA required
-        _check(sp.keyword, "keyword", _WCAG_AA_TOLERANCE)
-        _check(sp.control, "control", _WCAG_AA_TOLERANCE)
-        _check(sp.type, "type", _WCAG_AA_TOLERANCE)
-        _check(sp.namespace, "namespace", _WCAG_AA_TOLERANCE)
-        _check(sp.escape, "escape", _WCAG_AA_TOLERANCE)
-        _check(sp.param, "param", _WCAG_AA_TOLERANCE)
-        _check(sp.punct, "punct", _WCAG_AA_TOLERANCE)
-        # Semantic color roles: 3.0:1 minimum
-        _check(sp.function, "function", _SEMANTIC_MIN)
-        _check(sp.field, "field", _SEMANTIC_MIN)
-        _check(sp.comment, "comment", _SEMANTIC_MIN)
-        _check(sp.string, "string", _SEMANTIC_MIN)
-        _check(sp.metadata, "metadata", _SEMANTIC_MIN)
-        _check(sp.number, "number", _SEMANTIC_MIN)
-        _check(sp.enum_member, "enum_member", _SEMANTIC_MIN)
-        _check(sp.deprecated, "deprecated", _SEMANTIC_MIN)
 
     def test_foreground_and_background(self) -> None:
         bg = TCol.from_hex("#FFFFFF")
@@ -251,29 +228,6 @@ class TestSyntaxPaletteDark:
         ]
         for role in roles:
             assert isinstance(getattr(sp, role), TCol)
-
-    def test_wcag_aa_contrast_on_dark_bg(self) -> None:
-        sp = SyntaxPalette.create(background=self._DARK_BG, is_dark=True)
-        for role in [
-            "keyword",
-            "control",
-            "type",
-            "namespace",
-            "escape",
-            "param",
-            "punct",
-            "function",
-            "field",
-            "comment",
-            "string",
-            "metadata",
-            "number",
-            "enum_member",
-            "deprecated",
-        ]:
-            color = cast("TCol", getattr(sp, role))
-            ratio: float = color.contrast(self._DARK_BG)
-            assert ratio >= _WCAG_AA_TOLERANCE, f"{role} contrast {ratio:.2f} < {_WCAG_AA_TOLERANCE}"
 
     def test_foreground_is_light(self) -> None:
         sp = SyntaxPalette.create(background=self._DARK_BG, is_dark=True)
@@ -323,12 +277,15 @@ class TestEditorPaletteDark:
     def test_all_opaque_colors_in_lightness_range(self) -> None:
         t = Theme.create(is_dark=True)
         ep = t.editor
-        sub_palettes: list[tuple[str, SymbolColors | OutputColors | EditorChrome | SelectionColors | WidgetColors]] = [
+        sub_palettes: list[
+            tuple[str, SymbolColors | OutputColors | EditorChrome | SelectionColors | WidgetColors | AnsiColors]
+        ] = [
             ("symbols", ep.symbols),
             ("output", ep.output),
             ("chrome", ep.chrome),
             ("selection", ep.selection),
             ("widgets", ep.widgets),
+            ("ansi", ep.ansi),
         ]
         for sub_name, sub in sub_palettes:
             for f in dc_fields(sub):
@@ -372,36 +329,113 @@ class TestTheme:
         t = Theme.create(is_dark=True)
         assert t.palette.background.lightness < _DARK_BG_MAX_LIGHTNESS
 
-    def test_dark_syntax_roles_pass_wcag_aa(self) -> None:
-        t = Theme.create(is_dark=True)
-        bg = t.syntax.background
+    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
+    def test_emitted_syntax_colors_pass_wcag_aa(self, *, is_dark: bool) -> None:
+        syntax = Theme.create(is_dark=is_dark).syntax
+        background = Color(syntax.background.hex)
+        for field in dc_fields(syntax):
+            value = cast("object", getattr(syntax, field.name))
+            if isinstance(value, TCol) and field.name != "background":
+                assert Color(value.hex).contrast(background) >= _WCAG_AA, field.name
+        for color in syntax.hue_shifted:
+            assert Color(color.hex).contrast(background) >= _WCAG_AA, color.hex
 
-        def _check(color: TCol, role: str, floor: float) -> None:
-            assert color.contrast(bg) >= floor, f"{role} contrast below {floor}:1"
+    def test_dark_syntax_and_bracket_pairs_stay_below_contrast_ceiling(self) -> None:
+        document = build_theme_document(is_dark=True)
+        colors = document["colors"]
+        background = TCol(colors["editor.background"])
+        editor_foreground = colors["editor.foreground"]
+        token_foregrounds = [
+            (f"TextMate {rule['name']}", cast("dict[str, str]", rule["settings"]).get("foreground"))
+            for rule in document["tokenColors"]
+        ]
+        token_foregrounds.extend(
+            (f"semantic {scope}", style if isinstance(style, str) else style.get("foreground"))
+            for scope, style in document["semanticTokenColors"].items()
+        )
+        plain_roles = {
+            "semantic label",
+            "semantic preprocessorText:csharp",
+            "TextMate Labels",
+            "TextMate Constant placeholder",
+            "TextMate Reset embedded expression colors",
+            "TextMate CSS property values",
+            "TextMate Markdown body text",
+            "TextMate Markdown fenced code body",
+        }
+        foregrounds = [
+            (name, fg)
+            for name, fg in token_foregrounds
+            if fg is not None and (name not in plain_roles or fg != editor_foreground)
+        ]
+        foregrounds.extend(
+            (key, fg) for key, fg in colors.items() if key.startswith("editorBracketHighlight.foreground")
+        )
+        for name, fg in foregrounds:
+            ratio = TCol(fg).rendered_contrast(background)
+            assert ratio <= _DARK_SYNTAX_CONTRAST_CEILING, f"{name} ({fg}) on editor.background: {ratio:.2f}"
 
-        _check(t.syntax.keyword, "keyword", _WCAG_AA)
-        _check(t.syntax.type, "type", _WCAG_AA)
-        _check(t.syntax.param, "param", _WCAG_AA)
-        _check(t.syntax.punct, "punct", _WCAG_AA)
-        _check(t.syntax.function, "function", _SEMANTIC_MIN)
-        _check(t.syntax.field, "field", _SEMANTIC_MIN)
-        _check(t.syntax.string, "string", _SEMANTIC_MIN)
-        _check(t.syntax.comment, "comment", _SEMANTIC_MIN)
-        _check(t.syntax.number, "number", _SEMANTIC_MIN)
+    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
+    def test_syntax_stays_readable_on_editor_highlights(self, *, is_dark: bool) -> None:
+        syntax = Theme.create(is_dark=is_dark).syntax
+        syntax_colors = [
+            (field.name, TCol(value.hex))
+            for field in dc_fields(syntax)
+            if field.name != "background" and isinstance(value := cast("object", getattr(syntax, field.name)), TCol)
+        ]
+        document = build_theme_document(is_dark=is_dark)
+        for rule in document["tokenColors"]:
+            name = cast("str", rule["name"])
+            if name.startswith(("Markdown H", "Markdown heading ", "Invalid ")) or name == "Markup deleted":
+                settings = cast("dict[str, str]", rule["settings"])
+                syntax_colors.append((name, TCol(settings["foreground"])))
+        colors = {key: TCol(value) for key, value in document["colors"].items()}
+        syntax_colors.extend(
+            (key, color) for key, color in colors.items() if key.startswith("editorBracketHighlight.foreground")
+        )
+        editor = colors["editor.background"]
+        for key in (
+            "editor.selectionBackground",
+            "editor.inactiveSelectionBackground",
+            "editor.selectionHighlightBackground",
+            "editor.hoverHighlightBackground",
+            "editor.wordHighlightBackground",
+            "editor.wordHighlightStrongBackground",
+            "editorBracketMatch.background",
+            "editor.stackFrameHighlightBackground",
+            "editor.focusedStackFrameHighlightBackground",
+            "editor.findMatchBackground",
+            "editor.findMatchHighlightBackground",
+            "diffEditor.insertedTextBackground",
+            "diffEditor.removedTextBackground",
+        ):
+            backing = colors[key.replace("Text", "Line")].over(editor) if key.startswith("diffEditor.") else editor
+            surface = colors[key].over(backing)
+            for role, color in syntax_colors:
+                ratio = color.contrast(surface)
+                assert ratio >= _WCAG_AA, f"{role} on {key}: {ratio:.2f}"
 
-    def test_syntax_roles_pass_wcag_aa(self) -> None:
-        t = Theme.create()
-        bg = t.syntax.background
+    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
+    def test_editor_selection_and_find_fills_increase_in_strength(self, *, is_dark: bool) -> None:
+        colors = {key: TCol(value) for key, value in build_theme_document(is_dark=is_dark)["colors"].items()}
+        editor = colors["editor.background"]
+        keys = (
+            "editor.hoverHighlightBackground",
+            "editor.inactiveSelectionBackground",
+            "editor.selectionHighlightBackground",
+            "editor.findMatchBackground",
+            "editor.selectionBackground",
+        )
+        contrasts = [colors[key].over(editor).contrast(editor) for key in keys]
+        assert contrasts == sorted(set(contrasts))
 
-        def _check(color: TCol, role: str, floor: float) -> None:
-            assert color.contrast(bg) >= floor, f"{role} contrast below {floor}:1"
-
-        _check(t.syntax.keyword, "keyword", _WCAG_AA)
-        _check(t.syntax.type, "type", _WCAG_AA)
-        _check(t.syntax.param, "param", _WCAG_AA)
-        _check(t.syntax.punct, "punct", _WCAG_AA)
-        _check(t.syntax.function, "function", _SEMANTIC_MIN)
-        _check(t.syntax.field, "field", _SEMANTIC_MIN)
-        _check(t.syntax.string, "string", _SEMANTIC_MIN)
-        _check(t.syntax.comment, "comment", _SEMANTIC_MIN)
-        _check(t.syntax.number, "number", _SEMANTIC_MIN)
+    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
+    def test_emitted_chromatic_ansi_colors_pass_wcag_aa(self, *, is_dark: bool) -> None:
+        theme = Theme.create(is_dark=is_dark)
+        colors = theme.editor.ansi
+        background = Color(theme.palette.background.hex)
+        for field in dc_fields(colors):
+            # The neutral slots intentionally preserve a terminal black-to-white ramp.
+            if not field.name.endswith(("black", "white")):
+                color = cast("TCol", getattr(colors, field.name))
+                assert Color(color.hex).contrast(background) >= _WCAG_AA, field.name
