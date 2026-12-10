@@ -27,6 +27,36 @@ body.vscode-dark .rlm-preview {
 
 body.vscode-high-contrast-light .rlm-preview,
 body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview {
+    --rlm-fg: var(--vscode-editor-foreground, CanvasText);
+    --rlm-muted: var(--rlm-fg);
+    --rlm-accent: var(--vscode-textLink-foreground, LinkText);
+    --rlm-link-active: var(--vscode-textLink-activeForeground, LinkText);
+    --rlm-border: var(--vscode-contrastBorder, CanvasText);
+    --rlm-panel: var(--vscode-editor-background, Canvas);
+    --rlm-code-bg: var(--rlm-panel);
+    /* Use the foreground paired with the user's high-contrast editor background. */
+    --rlm-keyword: var(--rlm-fg);
+    --rlm-type: var(--rlm-fg);
+    --rlm-function: var(--rlm-fg);
+    --rlm-string: var(--rlm-fg);
+    --rlm-number: var(--rlm-fg);
+    --rlm-comment: var(--rlm-fg);
+    --rlm-table-code: var(--rlm-fg);
+    --rlm-field: var(--rlm-fg);
+    --rlm-metadata: var(--rlm-fg);
+    --rlm-escape: var(--rlm-fg);
+    --rlm-h1: var(--rlm-fg);
+    --rlm-h2: var(--rlm-fg);
+    --rlm-h3: var(--rlm-fg);
+    --rlm-h4: var(--rlm-fg);
+    --rlm-h5: var(--rlm-fg);
+    --rlm-h6: var(--rlm-fg);
+    --rlm-h1-quote: var(--rlm-border);
+    --rlm-h2-quote: var(--rlm-border);
+    --rlm-h3-quote: var(--rlm-border);
+    --rlm-h4-quote: var(--rlm-border);
+    --rlm-h5-quote: var(--rlm-border);
+    --rlm-h6-quote: var(--rlm-border);
     --preview-border-color: var(--rlm-border);
     --preview-heading-underline-color: currentColor;
 }
@@ -296,40 +326,32 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview a[href] 
     width: 100%;
     max-width: 100%;
     display: table;
-}
-
-.rlm-preview table:not(.frontmatter, .rlm-table-scroll > table) {
     overflow-wrap: break-word;
 }
 
 .rlm-preview .rlm-table-scroll > table {
-    width: max-content;
+    /* Fit prose to the reading column. Keep whole words in the intrinsic
+     * minimum so dense tables can expand into the gutters or scroll. */
+    width: auto;
     min-width: 100%;
     max-width: none;
     margin-bottom: 0;
 }
 
 .rlm-preview > .rlm-table-scroll > table {
-    /* Keep the table's minimum at the reading width as its container expands. */
-    min-width: calc(100% - var(--preview-table-extra-width, 0px));
+    /* Size against the prose column even after the scroller has borrowed gutter space. */
+    width: calc(100% - var(--preview-table-extra-width, 0px));
+    min-width: 0;
 }
 
-.rlm-preview .rlm-table-scroll > table :is(th, td) {
-    max-width: 36ch;
-}
-
-/* Let two-column Markdown tables share the reading width according to their content.
- * The cell cap used for wide grids otherwise gives short labels excess space. */
-.rlm-preview .rlm-table-scroll > table:has(> thead > tr > th:nth-child(2):last-child) {
-    width: auto;
-}
-
-.rlm-preview .rlm-table-scroll > table:has(> thead > tr > th:nth-child(2):last-child) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
-    max-width: none;
+/* Let the table scroller handle long code lines. Prose around inline code can still wrap. */
+.rlm-preview .rlm-table-scroll :is(th, td) :is(code, pre) {
+    white-space: pre;
 }
 
 .rlm-preview :is(th, td):not(:where(.frontmatter > :is(thead, tbody, tfoot) > tr > *, .frontmatter > tr > *)) {
-    padding: 8px 16px;
+    padding: 8px;
+    vertical-align: top;
     border: none;
 }
 

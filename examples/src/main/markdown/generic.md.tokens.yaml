@@ -1,14 +1,14 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-12-10T16:13:21.934Z
+exportedAt: 2026-12-10T19:04:40.889Z
 source:
   languageId: markdown
-  version: 1
+  version: 5
   path: c:\Users\xunri\projects\vscode-rider-light-minimal-theme\examples\src\main\markdown\generic.md
 grammar: text.html.markdown
 semanticLegend: null
-stats: { lineCount: 214, semanticTokenCount: 0, textmateTokenCount: 1425, exportedSegmentCount: 983 }
+stats: { lineCount: 280, semanticTokenCount: 0, textmateTokenCount: 2179, exportedSegmentCount: 1380 }
 lines:
   - lineNumber: 1
     sourceText: ---
@@ -3436,3 +3436,1335 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.div.end.html ] }
         span: [ 5, 6 ]
+  - lineNumber: 215
+    sourceText: '## Table sizing examples'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Table sizing examples
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 24 ]
+  - lineNumber: 217
+    sourceText: '### One column'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: One column
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 14 ]
+  - lineNumber: 219
+    sourceText: '| Release note |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Release note
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 14 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 15, 16 ]
+  - lineNumber: 220
+    sourceText: '| --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+  - lineNumber: 221
+    sourceText: '| Fixed table sizing. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Fixed table sizing.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 21 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 22, 23 ]
+  - lineNumber: 222
+    sourceText: '| Longer release notes should wrap inside the preview when the editor and preview share a narrow pane. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Longer release notes should wrap inside the preview when the editor and preview share a narrow pane.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 102 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 103, 104 ]
+  - lineNumber: 224
+    sourceText: '### Three columns with prose in the middle'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Three columns with prose in the middle
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 42 ]
+  - lineNumber: 226
+    sourceText: '| Option | Description | Default |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Option
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 8 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 9, 10 ]
+      - text: Description
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 11, 22 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 23, 24 ]
+      - text: Default
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 25, 32 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 33, 34 ]
+  - lineNumber: 227
+    sourceText: '| --- | --- | ---: |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: '---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 18 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 19, 20 ]
+  - lineNumber: 228
+    sourceText: '| Retries | Number of times the worker can reconnect before it records a failed delivery. | 3 |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Retries
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 9 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 10, 11 ]
+      - text: Number of times the worker can reconnect before it records a failed delivery.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 12, 89 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 90, 91 ]
+      - text: '3'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 92, 93 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 94, 95 ]
+  - lineNumber: 229
+    sourceText: '| Timeout | Maximum wait for a response from the health endpoint, in seconds. | 30 |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Timeout
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 9 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 10, 11 ]
+      - text: Maximum wait for a response from the health endpoint, in seconds.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 12, 77 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 78, 79 ]
+      - text: '30'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 80, 82 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 83, 84 ]
+  - lineNumber: 231
+    sourceText: '### Four-column review findings'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Four-column review findings
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 31 ]
+  - lineNumber: 233
+    sourceText: '| Finding | Claim | State | What the files say now |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Finding
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 9 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 10, 11 ]
+      - text: Claim
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 12, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+      - text: State
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 20, 25 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 26, 27 ]
+      - text: What the files say now
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 28, 50 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 51, 52 ]
+  - lineNumber: 234
+    sourceText: '| --- | :---: | :---: | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ':---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 13 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 15 ]
+      - text: ':---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 16, 21 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 22, 23 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 24, 27 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 28, 29 ]
+  - lineNumber: 235
+    sourceText: '| 1. Deleted loading procedure | ⚪ | ✅ | The reviewer and planning guides still refer to `00_core_principles.md`. The loading procedure lists the same three steps. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: 1. Deleted loading procedure
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 30 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 31, 32 ]
+      - text: ⚪
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 33, 34 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 35, 36 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 37, 38 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 39, 40 ]
+      - text: 'The reviewer and planning guides still refer to '
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 41, 89 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 89, 90 ]
+      - text: 00_core_principles.md
+        textmate: { scope: markup.inline.raw.string.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 90, 111 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 111, 112 ]
+      - text: . The loading procedure lists the same three steps.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 112, 163 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 164, 165 ]
+  - lineNumber: 236
+    sourceText: '| 2. Technical-writing presets | ⚪ | ✅ | The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: 2. Technical-writing presets
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 30 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 31, 32 ]
+      - text: ⚪
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 33, 34 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 35, 36 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 37, 38 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 39, 40 ]
+      - text: The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 41, 169 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 170, 171 ]
+  - lineNumber: 237
+    sourceText: '| 3. Markdown and PDF versus the scripts | ⬇️ | ⏸️ | The entry describes how `fix_md` checks the current directory and when the command writes changes. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: 3. Markdown and PDF versus the scripts
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 40 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 41, 42 ]
+      - text: ⬇️
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 43, 45 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 46, 47 ]
+      - text: ⏸️
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 48, 50 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 51, 52 ]
+      - text: 'The entry describes how '
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 53, 77 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 77, 78 ]
+      - text: fix_md
+        textmate: { scope: markup.inline.raw.string.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 78, 84 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 84, 85 ]
+      - text: ' checks the current directory and when the command writes changes.'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 85, 151 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 152, 153 ]
+  - lineNumber: 239
+    sourceText: '### Four columns of comparable width'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Four columns of comparable width
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 36 ]
+  - lineNumber: 241
+    sourceText: '| Draft | Review | Approve | Publish |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Draft
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 7 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 9 ]
+      - text: Review
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 10, 16 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 17, 18 ]
+      - text: Approve
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 19, 26 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 27, 28 ]
+      - text: Publish
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 29, 36 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 37, 38 ]
+  - lineNumber: 242
+    sourceText: '| --- | --- | --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 20, 23 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 24, 25 ]
+  - lineNumber: 243
+    sourceText: '| Prepare the release notes | Read the sample document | Confirm both previews | Upload the signed package |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Prepare the release notes
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 27 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 28, 29 ]
+      - text: Read the sample document
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 30, 54 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 55, 56 ]
+      - text: Confirm both previews
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 57, 78 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 79, 80 ]
+      - text: Upload the signed package
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 81, 106 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 107, 108 ]
+  - lineNumber: 244
+    sourceText: '| Choose a code sample | Inspect nested lists | Check link contrast | Verify the release tag |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Choose a code sample
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 22 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 23, 24 ]
+      - text: Inspect nested lists
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 25, 45 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 46, 47 ]
+      - text: Check link contrast
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 48, 67 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 68, 69 ]
+      - text: Verify the release tag
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 70, 92 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 93, 94 ]
+  - lineNumber: 246
+    sourceText: '### Five-column review findings'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Five-column review findings
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 31 ]
+  - lineNumber: 248
+    sourceText: '| Finding | Claim | State | What the files say now | Owner |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Finding
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 9 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 10, 11 ]
+      - text: Claim
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 12, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+      - text: State
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 20, 25 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 26, 27 ]
+      - text: What the files say now
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 28, 50 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 51, 52 ]
+      - text: Owner
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 53, 58 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 59, 60 ]
+  - lineNumber: 249
+    sourceText: '| --- | :---: | :---: | --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ':---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 13 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 15 ]
+      - text: ':---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 16, 21 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 22, 23 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 24, 27 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 28, 29 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 30, 33 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 34, 35 ]
+  - lineNumber: 250
+    sourceText: '| 1. Deleted loading procedure | ⚪ | ✅ | The reviewer and planning guides still refer to `00_core_principles.md`. The loading procedure lists the same three steps. | Docs |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: 1. Deleted loading procedure
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 30 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 31, 32 ]
+      - text: ⚪
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 33, 34 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 35, 36 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 37, 38 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 39, 40 ]
+      - text: 'The reviewer and planning guides still refer to '
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 41, 89 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 89, 90 ]
+      - text: 00_core_principles.md
+        textmate: { scope: markup.inline.raw.string.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 90, 111 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 111, 112 ]
+      - text: . The loading procedure lists the same three steps.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 112, 163 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 164, 165 ]
+      - text: Docs
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 166, 170 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 171, 172 ]
+  - lineNumber: 251
+    sourceText: '| 2. Technical-writing presets | ⚪ | ✅ | The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately. | Tools |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: 2. Technical-writing presets
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 30 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 31, 32 ]
+      - text: ⚪
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 33, 34 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 35, 36 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 37, 38 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 39, 40 ]
+      - text: The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 41, 169 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 170, 171 ]
+      - text: Tools
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 172, 177 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 178, 179 ]
+  - lineNumber: 253
+    sourceText: '### Five columns of comparable width'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Five columns of comparable width
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 36 ]
+  - lineNumber: 255
+    sourceText: '| Draft | Review | Approve | Publish | Verify |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Draft
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 7 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 9 ]
+      - text: Review
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 10, 16 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 17, 18 ]
+      - text: Approve
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 19, 26 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 27, 28 ]
+      - text: Publish
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 29, 36 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 37, 38 ]
+      - text: Verify
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 39, 45 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 46, 47 ]
+  - lineNumber: 256
+    sourceText: '| --- | --- | --- | --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 20, 23 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 24, 25 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 26, 29 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 30, 31 ]
+  - lineNumber: 257
+    sourceText: '| Prepare the release notes | Read the sample document | Confirm both previews | Upload the signed package | Check the registry entry |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Prepare the release notes
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 27 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 28, 29 ]
+      - text: Read the sample document
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 30, 54 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 55, 56 ]
+      - text: Confirm both previews
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 57, 78 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 79, 80 ]
+      - text: Upload the signed package
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 81, 106 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 107, 108 ]
+      - text: Check the registry entry
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 109, 133 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 134, 135 ]
+  - lineNumber: 258
+    sourceText: '| Choose a code sample | Inspect nested lists | Check link contrast | Verify the release tag | Open the installed theme |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Choose a code sample
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 22 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 23, 24 ]
+      - text: Inspect nested lists
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 25, 45 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 46, 47 ]
+      - text: Check link contrast
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 48, 67 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 68, 69 ]
+      - text: Verify the release tag
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 70, 92 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 93, 94 ]
+      - text: Open the installed theme
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 95, 119 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 120, 121 ]
+  - lineNumber: 260
+    sourceText: '### Six columns of comparable width'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Six columns of comparable width
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 35 ]
+  - lineNumber: 262
+    sourceText: '| Draft | Review | Approve | Publish | Verify | Announce |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Draft
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 7 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 9 ]
+      - text: Review
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 10, 16 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 17, 18 ]
+      - text: Approve
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 19, 26 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 27, 28 ]
+      - text: Publish
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 29, 36 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 37, 38 ]
+      - text: Verify
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 39, 45 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 46, 47 ]
+      - text: Announce
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 48, 56 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 57, 58 ]
+  - lineNumber: 263
+    sourceText: '| --- | --- | --- | --- | --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 20, 23 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 24, 25 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 26, 29 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 30, 31 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 32, 35 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 36, 37 ]
+  - lineNumber: 264
+    sourceText: '| Prepare the release notes | Read the sample document | Confirm both previews | Upload the signed package | Check the registry entry | Share the preview images |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Prepare the release notes
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 27 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 28, 29 ]
+      - text: Read the sample document
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 30, 54 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 55, 56 ]
+      - text: Confirm both previews
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 57, 78 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 79, 80 ]
+      - text: Upload the signed package
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 81, 106 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 107, 108 ]
+      - text: Check the registry entry
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 109, 133 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 134, 135 ]
+      - text: Share the preview images
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 136, 160 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 161, 162 ]
+  - lineNumber: 265
+    sourceText: '| Choose a code sample | Inspect nested lists | Check link contrast | Verify the release tag | Open the installed theme | Link to the release notes |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Choose a code sample
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 22 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 23, 24 ]
+      - text: Inspect nested lists
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 25, 45 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 46, 47 ]
+      - text: Check link contrast
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 48, 67 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 68, 69 ]
+      - text: Verify the release tag
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 70, 92 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 93, 94 ]
+      - text: Open the installed theme
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 95, 119 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 120, 121 ]
+      - text: Link to the release notes
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 122, 147 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 148, 149 ]
+  - lineNumber: 267
+    sourceText: '### Six columns with a long first column'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Six columns with a long first column
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 40 ]
+  - lineNumber: 269
+    sourceText: '| Observation | Area | Theme | Zoom | State | Owner |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Observation
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 13 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 15 ]
+      - text: Area
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 16, 20 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 21, 22 ]
+      - text: Theme
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 23, 28 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 29, 30 ]
+      - text: Zoom
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 31, 35 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 36, 37 ]
+      - text: State
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 38, 43 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 44, 45 ]
+      - text: Owner
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 46, 51 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 52, 53 ]
+  - lineNumber: 270
+    sourceText: '| --- | --- | --- | ---: | :---: | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+      - text: '---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 20, 24 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 25, 26 ]
+      - text: ':---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 27, 32 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 33, 34 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 35, 38 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 39, 40 ]
+  - lineNumber: 271
+    sourceText: '| The longest heading wraps onto a second line when the preview shares the window with the editor. | Prose | Light | 150% | ✅ | Docs |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: The longest heading wraps onto a second line when the preview shares the window with the editor.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 98 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 99, 100 ]
+      - text: Prose
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 101, 106 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 107, 108 ]
+      - text: Light
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 109, 114 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 115, 116 ]
+      - text: 150%
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 117, 121 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 122, 123 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 124, 125 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 126, 127 ]
+      - text: Docs
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 128, 132 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 133, 134 ]
+  - lineNumber: 272
+    sourceText: '| A wide table can use the space beside the reading column before its horizontal scrollbar appears. | Tables | Dark | 100% | ✅ | UI |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: A wide table can use the space beside the reading column before its horizontal scrollbar appears.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 99 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 100, 101 ]
+      - text: Tables
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 102, 108 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 109, 110 ]
+      - text: Dark
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 111, 115 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 116, 117 ]
+      - text: 100%
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 118, 122 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 123, 124 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 125, 126 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 127, 128 ]
+      - text: UI
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 129, 131 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 132, 133 ]
+  - lineNumber: 274
+    sourceText: '### Six columns with prose in the middle and at the end'
+    segments:
+      - text: '###'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 0, 3 ]
+      - text: Six columns with prose in the middle and at the end
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
+        span: [ 4, 55 ]
+  - lineNumber: 276
+    sourceText: '| ID | Symptom | Pane&nbsp;(px) | Status | Owner | Expected result |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ID
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 4 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 5, 6 ]
+      - text: Symptom
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 7, 14 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 15, 16 ]
+      - text: Pane&nbsp;(px)
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 17, 31 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 32, 33 ]
+      - text: Status
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 34, 40 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 41, 42 ]
+      - text: Owner
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 43, 48 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 49, 50 ]
+      - text: Expected result
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 51, 66 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 67, 68 ]
+  - lineNumber: 277
+    sourceText: '| ---: | --- | ---: | :---: | --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: '---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 6 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 7, 8 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 9, 12 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 13, 14 ]
+      - text: '---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 15, 19 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 20, 21 ]
+      - text: ':---:'
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 22, 27 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 28, 29 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 30, 33 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 34, 35 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 36, 39 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 40, 41 ]
+  - lineNumber: 278
+    sourceText: '| 12 | A long description wraps while the status column has room to spare. | 980 | ✅ | UI | Short status labels leave enough room for both prose columns to stay readable. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: '12'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 4 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 5, 6 ]
+      - text: A long description wraps while the status column has room to spare.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 7, 74 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 75, 76 ]
+      - text: '980'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 77, 80 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 81, 82 ]
+      - text: ✅
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 83, 84 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 85, 86 ]
+      - text: UI
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 87, 89 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 90, 91 ]
+      - text: Short status labels leave enough room for both prose columns to stay readable.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 92, 170 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 171, 172 ]
+  - lineNumber: 279
+    sourceText: '| 13 | The last columns disappear when the editor and preview share a narrow window. | 400 | ⏸️ | Docs | Focus the table and scroll to its last column while the surrounding paragraphs stay in place. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: '13'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 4 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 5, 6 ]
+      - text: The last columns disappear when the editor and preview share a narrow window.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 7, 84 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 85, 86 ]
+      - text: '400'
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 87, 90 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 91, 92 ]
+      - text: ⏸️
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 93, 95 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 96, 97 ]
+      - text: Docs
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 98, 102 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 103, 104 ]
+      - text: Focus the table and scroll to its last column while the surrounding paragraphs stay in place.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 105, 198 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 199, 200 ]

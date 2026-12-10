@@ -4,6 +4,13 @@ All notable changes to the "vscode-rider-light-minimal-theme" extension will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.5.2] - 2026-12-10
+
+### Fixed
+
+- Markdown preview tables size columns to their content at any column count. Prose wraps, while code in cells stays intact. Wide tables use the side margins before scrolling horizontally.
+- High-contrast Markdown previews use the active editor colors for code and diff lines, including when the editor background is customized.
+
 ## [0.5.1] - 2026-12-10
 
 ### Fixed

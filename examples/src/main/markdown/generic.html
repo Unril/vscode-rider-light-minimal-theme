@@ -398,7 +398,260 @@ preview-check --theme <span class="hljs-string">&quot;<span class="hljs-variable
     <tbody><tr><td>ألف</td><td>باء</td><td>جيم</td></tr></tbody>
   </table>
 </div>
-</div><div class="code-line" data-line="214"></div></div>
+<h2 id="table-sizing-examples" data-line="214" class="code-line" dir="auto">Table sizing examples</h2>
+<h3 id="one-column" data-line="216" class="code-line" dir="auto">One column</h3>
+<div class="rlm-table-scroll"><table data-line="218" class="code-line" dir="auto">
+<thead data-line="218" class="code-line" dir="auto">
+<tr data-line="218" class="code-line" dir="auto">
+<th>Release note</th>
+</tr>
+</thead>
+<tbody data-line="220" class="code-line" dir="auto">
+<tr data-line="220" class="code-line" dir="auto">
+<td>Fixed table sizing.</td>
+</tr>
+<tr data-line="221" class="code-line" dir="auto">
+<td>Longer release notes should wrap inside the preview when the editor and preview share a narrow pane.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="three-columns-with-prose-in-the-middle" data-line="223" class="code-line" dir="auto">Three columns with prose in the middle</h3>
+<div class="rlm-table-scroll"><table data-line="225" class="code-line" dir="auto">
+<thead data-line="225" class="code-line" dir="auto">
+<tr data-line="225" class="code-line" dir="auto">
+<th>Option</th>
+<th>Description</th>
+<th style="text-align:right">Default</th>
+</tr>
+</thead>
+<tbody data-line="227" class="code-line" dir="auto">
+<tr data-line="227" class="code-line" dir="auto">
+<td>Retries</td>
+<td>Number of times the worker can reconnect before it records a failed delivery.</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr data-line="228" class="code-line" dir="auto">
+<td>Timeout</td>
+<td>Maximum wait for a response from the health endpoint, in seconds.</td>
+<td style="text-align:right">30</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="four-column-review-findings" data-line="230" class="code-line" dir="auto">Four-column review findings</h3>
+<div class="rlm-table-scroll"><table data-line="232" class="code-line" dir="auto">
+<thead data-line="232" class="code-line" dir="auto">
+<tr data-line="232" class="code-line" dir="auto">
+<th>Finding</th>
+<th style="text-align:center">Claim</th>
+<th style="text-align:center">State</th>
+<th>What the files say now</th>
+</tr>
+</thead>
+<tbody data-line="234" class="code-line" dir="auto">
+<tr data-line="234" class="code-line" dir="auto">
+<td>1. Deleted loading procedure</td>
+<td style="text-align:center">⚪</td>
+<td style="text-align:center">✅</td>
+<td>The reviewer and planning guides still refer to <code>00_core_principles.md</code>. The loading procedure lists the same three steps.</td>
+</tr>
+<tr data-line="235" class="code-line" dir="auto">
+<td>2. Technical-writing presets</td>
+<td style="text-align:center">⚪</td>
+<td style="text-align:center">✅</td>
+<td>The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately.</td>
+</tr>
+<tr data-line="236" class="code-line" dir="auto">
+<td>3. Markdown and PDF versus the scripts</td>
+<td style="text-align:center">⬇️</td>
+<td style="text-align:center">⏸️</td>
+<td>The entry describes how <code>fix_md</code> checks the current directory and when the command writes changes.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="four-columns-of-comparable-width" data-line="238" class="code-line" dir="auto">Four columns of comparable width</h3>
+<div class="rlm-table-scroll"><table data-line="240" class="code-line" dir="auto">
+<thead data-line="240" class="code-line" dir="auto">
+<tr data-line="240" class="code-line" dir="auto">
+<th>Draft</th>
+<th>Review</th>
+<th>Approve</th>
+<th>Publish</th>
+</tr>
+</thead>
+<tbody data-line="242" class="code-line" dir="auto">
+<tr data-line="242" class="code-line" dir="auto">
+<td>Prepare the release notes</td>
+<td>Read the sample document</td>
+<td>Confirm both previews</td>
+<td>Upload the signed package</td>
+</tr>
+<tr data-line="243" class="code-line" dir="auto">
+<td>Choose a code sample</td>
+<td>Inspect nested lists</td>
+<td>Check link contrast</td>
+<td>Verify the release tag</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="five-column-review-findings" data-line="245" class="code-line" dir="auto">Five-column review findings</h3>
+<div class="rlm-table-scroll"><table data-line="247" class="code-line" dir="auto">
+<thead data-line="247" class="code-line" dir="auto">
+<tr data-line="247" class="code-line" dir="auto">
+<th>Finding</th>
+<th style="text-align:center">Claim</th>
+<th style="text-align:center">State</th>
+<th>What the files say now</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody data-line="249" class="code-line" dir="auto">
+<tr data-line="249" class="code-line" dir="auto">
+<td>1. Deleted loading procedure</td>
+<td style="text-align:center">⚪</td>
+<td style="text-align:center">✅</td>
+<td>The reviewer and planning guides still refer to <code>00_core_principles.md</code>. The loading procedure lists the same three steps.</td>
+<td>Docs</td>
+</tr>
+<tr data-line="250" class="code-line" dir="auto">
+<td>2. Technical-writing presets</td>
+<td style="text-align:center">⚪</td>
+<td style="text-align:center">✅</td>
+<td>The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately.</td>
+<td>Tools</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="five-columns-of-comparable-width" data-line="252" class="code-line" dir="auto">Five columns of comparable width</h3>
+<div class="rlm-table-scroll"><table data-line="254" class="code-line" dir="auto">
+<thead data-line="254" class="code-line" dir="auto">
+<tr data-line="254" class="code-line" dir="auto">
+<th>Draft</th>
+<th>Review</th>
+<th>Approve</th>
+<th>Publish</th>
+<th>Verify</th>
+</tr>
+</thead>
+<tbody data-line="256" class="code-line" dir="auto">
+<tr data-line="256" class="code-line" dir="auto">
+<td>Prepare the release notes</td>
+<td>Read the sample document</td>
+<td>Confirm both previews</td>
+<td>Upload the signed package</td>
+<td>Check the registry entry</td>
+</tr>
+<tr data-line="257" class="code-line" dir="auto">
+<td>Choose a code sample</td>
+<td>Inspect nested lists</td>
+<td>Check link contrast</td>
+<td>Verify the release tag</td>
+<td>Open the installed theme</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="six-columns-of-comparable-width" data-line="259" class="code-line" dir="auto">Six columns of comparable width</h3>
+<div class="rlm-table-scroll"><table data-line="261" class="code-line" dir="auto">
+<thead data-line="261" class="code-line" dir="auto">
+<tr data-line="261" class="code-line" dir="auto">
+<th>Draft</th>
+<th>Review</th>
+<th>Approve</th>
+<th>Publish</th>
+<th>Verify</th>
+<th>Announce</th>
+</tr>
+</thead>
+<tbody data-line="263" class="code-line" dir="auto">
+<tr data-line="263" class="code-line" dir="auto">
+<td>Prepare the release notes</td>
+<td>Read the sample document</td>
+<td>Confirm both previews</td>
+<td>Upload the signed package</td>
+<td>Check the registry entry</td>
+<td>Share the preview images</td>
+</tr>
+<tr data-line="264" class="code-line" dir="auto">
+<td>Choose a code sample</td>
+<td>Inspect nested lists</td>
+<td>Check link contrast</td>
+<td>Verify the release tag</td>
+<td>Open the installed theme</td>
+<td>Link to the release notes</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="six-columns-with-a-long-first-column" data-line="266" class="code-line" dir="auto">Six columns with a long first column</h3>
+<div class="rlm-table-scroll"><table data-line="268" class="code-line" dir="auto">
+<thead data-line="268" class="code-line" dir="auto">
+<tr data-line="268" class="code-line" dir="auto">
+<th>Observation</th>
+<th>Area</th>
+<th>Theme</th>
+<th style="text-align:right">Zoom</th>
+<th style="text-align:center">State</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody data-line="270" class="code-line" dir="auto">
+<tr data-line="270" class="code-line" dir="auto">
+<td>The longest heading wraps onto a second line when the preview shares the window with the editor.</td>
+<td>Prose</td>
+<td>Light</td>
+<td style="text-align:right">150%</td>
+<td style="text-align:center">✅</td>
+<td>Docs</td>
+</tr>
+<tr data-line="271" class="code-line" dir="auto">
+<td>A wide table can use the space beside the reading column before its horizontal scrollbar appears.</td>
+<td>Tables</td>
+<td>Dark</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:center">✅</td>
+<td>UI</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="six-columns-with-prose-in-the-middle-and-at-the-end" data-line="273" class="code-line" dir="auto">Six columns with prose in the middle and at the end</h3>
+<div class="rlm-table-scroll"><table data-line="275" class="code-line" dir="auto">
+<thead data-line="275" class="code-line" dir="auto">
+<tr data-line="275" class="code-line" dir="auto">
+<th style="text-align:right">ID</th>
+<th>Symptom</th>
+<th style="text-align:right">Pane&nbsp;(px)</th>
+<th style="text-align:center">Status</th>
+<th>Owner</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody data-line="277" class="code-line" dir="auto">
+<tr data-line="277" class="code-line" dir="auto">
+<td style="text-align:right">12</td>
+<td>A long description wraps while the status column has room to spare.</td>
+<td style="text-align:right">980</td>
+<td style="text-align:center">✅</td>
+<td>UI</td>
+<td>Short status labels leave enough room for both prose columns to stay readable.</td>
+</tr>
+<tr data-line="278" class="code-line" dir="auto">
+<td style="text-align:right">13</td>
+<td>The last columns disappear when the editor and preview share a narrow window.</td>
+<td style="text-align:right">400</td>
+<td style="text-align:center">⏸️</td>
+<td>Docs</td>
+<td>Focus the table and scroll to its last column while the surrounding paragraphs stay in place.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="code-line" data-line="280"></div></div>
 
 </body>
 </html>

@@ -175,28 +175,33 @@
     min-width: 100%;
 }
 
-body.vscode-light .rlm-preview .hljs-addition,
-body.vscode-high-contrast-light .rlm-preview .hljs-addition {
+body.vscode-light .rlm-preview .hljs-addition {
     color: var(--rlm-success);
     background-color: color-mix(in srgb, var(--rlm-success) 5%, transparent);
 }
 
-body.vscode-light .rlm-preview .hljs-deletion,
-body.vscode-high-contrast-light .rlm-preview .hljs-deletion {
+body.vscode-light .rlm-preview .hljs-deletion {
     color: var(--rlm-error);
     background-color: color-mix(in srgb, var(--rlm-error) 5%, transparent);
 }
 
-body.vscode-dark .rlm-preview .hljs-addition,
-body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview .hljs-addition {
+body.vscode-dark .rlm-preview .hljs-addition {
     color: var(--rlm-success);
     background-color: color-mix(in srgb, var(--rlm-success) 15%, transparent);
 }
 
-body.vscode-dark .rlm-preview .hljs-deletion,
-body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview .hljs-deletion {
+body.vscode-dark .rlm-preview .hljs-deletion {
     color: var(--rlm-error);
     background-color: color-mix(in srgb, var(--rlm-error) 15%, transparent);
+}
+
+/* The diff's literal + and - markers remain visible on the editor surface. */
+body.vscode-high-contrast-light .rlm-preview .hljs-addition,
+body.vscode-high-contrast-light .rlm-preview .hljs-deletion,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview .hljs-addition,
+body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview .hljs-deletion {
+    color: var(--rlm-fg);
+    background-color: transparent;
 }
 
 /* ── Punctuation (newer scope, subtle) ── */

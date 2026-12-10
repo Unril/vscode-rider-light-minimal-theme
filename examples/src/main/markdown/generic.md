@@ -211,3 +211,69 @@ This paragraph should fit the preview width while the command wraps or scrolls a
     <tbody><tr><td>ألف</td><td>باء</td><td>جيم</td></tr></tbody>
   </table>
 </div>
+
+## Table sizing examples
+
+### One column
+
+| Release note |
+| --- |
+| Fixed table sizing. |
+| Longer release notes should wrap inside the preview when the editor and preview share a narrow pane. |
+
+### Three columns with prose in the middle
+
+| Option | Description | Default |
+| --- | --- | ---: |
+| Retries | Number of times the worker can reconnect before it records a failed delivery. | 3 |
+| Timeout | Maximum wait for a response from the health endpoint, in seconds. | 30 |
+
+### Four-column review findings
+
+| Finding | Claim | State | What the files say now |
+| --- | :---: | :---: | --- |
+| 1. Deleted loading procedure | ⚪ | ✅ | The reviewer and planning guides still refer to `00_core_principles.md`. The loading procedure lists the same three steps. |
+| 2. Technical-writing presets | ⚪ | ✅ | The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately. |
+| 3. Markdown and PDF versus the scripts | ⬇️ | ⏸️ | The entry describes how `fix_md` checks the current directory and when the command writes changes. |
+
+### Four columns of comparable width
+
+| Draft | Review | Approve | Publish |
+| --- | --- | --- | --- |
+| Prepare the release notes | Read the sample document | Confirm both previews | Upload the signed package |
+| Choose a code sample | Inspect nested lists | Check link contrast | Verify the release tag |
+
+### Five-column review findings
+
+| Finding | Claim | State | What the files say now | Owner |
+| --- | :---: | :---: | --- | --- |
+| 1. Deleted loading procedure | ⚪ | ✅ | The reviewer and planning guides still refer to `00_core_principles.md`. The loading procedure lists the same three steps. | Docs |
+| 2. Technical-writing presets | ⚪ | ✅ | The README opens with a task table covering tutorials, how-to guides, and API references. Longer runbooks are linked separately. | Tools |
+
+### Five columns of comparable width
+
+| Draft | Review | Approve | Publish | Verify |
+| --- | --- | --- | --- | --- |
+| Prepare the release notes | Read the sample document | Confirm both previews | Upload the signed package | Check the registry entry |
+| Choose a code sample | Inspect nested lists | Check link contrast | Verify the release tag | Open the installed theme |
+
+### Six columns of comparable width
+
+| Draft | Review | Approve | Publish | Verify | Announce |
+| --- | --- | --- | --- | --- | --- |
+| Prepare the release notes | Read the sample document | Confirm both previews | Upload the signed package | Check the registry entry | Share the preview images |
+| Choose a code sample | Inspect nested lists | Check link contrast | Verify the release tag | Open the installed theme | Link to the release notes |
+
+### Six columns with a long first column
+
+| Observation | Area | Theme | Zoom | State | Owner |
+| --- | --- | --- | ---: | :---: | --- |
+| The longest heading wraps onto a second line when the preview shares the window with the editor. | Prose | Light | 150% | ✅ | Docs |
+| A wide table can use the space beside the reading column before its horizontal scrollbar appears. | Tables | Dark | 100% | ✅ | UI |
+
+### Six columns with prose in the middle and at the end
+
+| ID | Symptom | Pane&nbsp;(px) | Status | Owner | Expected result |
+| ---: | --- | ---: | :---: | --- | --- |
+| 12 | A long description wraps while the status column has room to spare. | 980 | ✅ | UI | Short status labels leave enough room for both prose columns to stay readable. |
+| 13 | The last columns disappear when the editor and preview share a narrow window. | 400 | ⏸️ | Docs | Focus the table and scroll to its last column while the surrounding paragraphs stay in place. |
