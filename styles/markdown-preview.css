@@ -318,6 +318,16 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview a[href] 
     max-width: 36ch;
 }
 
+/* Let two-column Markdown tables share the reading width according to their content.
+ * The cell cap used for wide grids otherwise gives short labels excess space. */
+.rlm-preview .rlm-table-scroll > table:has(> thead > tr > th:nth-child(2):last-child) {
+    width: auto;
+}
+
+.rlm-preview .rlm-table-scroll > table:has(> thead > tr > th:nth-child(2):last-child) > :is(thead, tbody, tfoot) > tr > :is(th, td) {
+    max-width: none;
+}
+
 .rlm-preview :is(th, td):not(:where(.frontmatter > :is(thead, tbody, tfoot) > tr > *, .frontmatter > tr > *)) {
     padding: 8px 16px;
     border: none;

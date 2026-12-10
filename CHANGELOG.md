@@ -4,6 +4,12 @@ All notable changes to the "vscode-rider-light-minimal-theme" extension will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.5.1] - 2026-12-10
+
+### Fixed
+
+- Two-column Markdown preview tables give more room to long descriptions when the other column contains short labels.
+
 ## [0.5.0] - 2026-12-09
 
 ### Changed
