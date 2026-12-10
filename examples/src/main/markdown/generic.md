@@ -133,6 +133,17 @@ This paragraph should fit the preview width even when the table needs horizontal
 
 This paragraph should remain fully readable after scrolling the table to its last column.
 
+## Candidate descriptions used in the trial
+
+| Skill | Exact candidate |
+| --- | --- |
+| images | Create, review or convert SVG, PNG and WebP assets, including Godot or ThorVG rendering, nine-slice UI, and palette choices using perceptual color distance or contrast. |
+| workstate | Save or restore unfinished work across sessions or agent CLIs, recover after compaction, or produce a requested session handoff. Ordinary continuation in the current turn needs no handoff. |
+| search-techniques | Build multi-filter file searches, parse structured JSON/XML/YAML, or scope a large or unusual tree search. An ordinary literal lookup uses the standard search tool directly. |
+| vscode-lsp-navigation | Use the VS Code bridge for symbol definitions, types, references and semantic renames, including Kotlin. Plain-text file searches use ordinary search. |
+| sem-filter | Find and rank passages by meaning when literal search misses the concept, or compare texts for semantic overlap. |
+| md-tools | Format, spell-check or validate Markdown files, tables and links, including heading fragments and a project vocabulary. |
+
 ## Long code block
 
 ```bash

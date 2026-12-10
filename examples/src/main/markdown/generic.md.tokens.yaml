@@ -1,14 +1,14 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-12-09T15:26:47.900Z
+exportedAt: 2026-12-10T16:13:21.934Z
 source:
   languageId: markdown
-  version: 2
+  version: 1
   path: c:\Users\xunri\projects\vscode-rider-light-minimal-theme\examples\src\main\markdown\generic.md
 grammar: text.html.markdown
 semanticLegend: null
-stats: { lineCount: 203, semanticTokenCount: 0, textmateTokenCount: 1348, exportedSegmentCount: 941 }
+stats: { lineCount: 214, semanticTokenCount: 0, textmateTokenCount: 1425, exportedSegmentCount: 983 }
 lines:
   - lineNumber: 1
     sourceText: ---
@@ -2084,6 +2084,159 @@ lines:
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
         span: [ 0, 89 ]
   - lineNumber: 136
+    sourceText: '## Candidate descriptions used in the trial'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Candidate descriptions used in the trial
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 43 ]
+  - lineNumber: 138
+    sourceText: '| Skill | Exact candidate |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Skill
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 7 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 9 ]
+      - text: Exact candidate
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 10, 25 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 26, 27 ]
+  - lineNumber: 139
+    sourceText: '| --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+  - lineNumber: 140
+    sourceText: '| images | Create, review or convert SVG, PNG and WebP assets, including Godot or ThorVG rendering, nine-slice UI, and palette choices using perceptual color distance or contrast. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: images
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 8 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 9, 10 ]
+      - text: Create, review or convert SVG, PNG and WebP assets, including Godot or ThorVG rendering, nine-slice UI, and palette choices using perceptual color distance or contrast.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 11, 179 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 180, 181 ]
+  - lineNumber: 141
+    sourceText: '| workstate | Save or restore unfinished work across sessions or agent CLIs, recover after compaction, or produce a requested session handoff. Ordinary continuation in the current turn needs no handoff. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: workstate
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: Save or restore unfinished work across sessions or agent CLIs, recover after compaction, or produce a requested session handoff. Ordinary continuation in the current turn needs no handoff.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 14, 202 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 203, 204 ]
+  - lineNumber: 142
+    sourceText: '| search-techniques | Build multi-filter file searches, parse structured JSON/XML/YAML, or scope a large or unusual tree search. An ordinary literal lookup uses the standard search tool directly. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: search-techniques
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 19 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 20, 21 ]
+      - text: Build multi-filter file searches, parse structured JSON/XML/YAML, or scope a large or unusual tree search. An ordinary literal lookup uses the standard search tool directly.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 22, 195 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 196, 197 ]
+  - lineNumber: 143
+    sourceText: '| vscode-lsp-navigation | Use the VS Code bridge for symbol definitions, types, references and semantic renames, including Kotlin. Plain-text file searches use ordinary search. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: vscode-lsp-navigation
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 23 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 24, 25 ]
+      - text: Use the VS Code bridge for symbol definitions, types, references and semantic renames, including Kotlin. Plain-text file searches use ordinary search.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 26, 176 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 177, 178 ]
+  - lineNumber: 144
+    sourceText: '| sem-filter | Find and rank passages by meaning when literal search misses the concept, or compare texts for semantic overlap. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: sem-filter
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 12 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 13, 14 ]
+      - text: Find and rank passages by meaning when literal search misses the concept, or compare texts for semantic overlap.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 15, 127 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 128, 129 ]
+  - lineNumber: 145
+    sourceText: '| md-tools | Format, spell-check or validate Markdown files, tables and links, including heading fragments and a project vocabulary. |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: md-tools
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 10 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 11, 12 ]
+      - text: Format, spell-check or validate Markdown files, tables and links, including heading fragments and a project vocabulary.
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 13, 132 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 133, 134 ]
+  - lineNumber: 147
     sourceText: '## Long code block'
     segments:
       - text: '##'
@@ -2092,7 +2245,7 @@ lines:
       - text: Long code block
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
         span: [ 3, 18 ]
-  - lineNumber: 138
+  - lineNumber: 149
     sourceText: '```bash'
     segments:
       - text: '```'
@@ -2101,7 +2254,7 @@ lines:
       - text: bash
         textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
         span: [ 3, 7 ]
-  - lineNumber: 139
+  - lineNumber: 150
     sourceText: '# Check the preview at a narrow width.'
     segments:
       - text: '#'
@@ -2110,7 +2263,7 @@ lines:
       - text: ' Check the preview at a narrow width.'
         textmate: { scope: comment.line.number-sign.shell, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.shellscript ] }
         span: [ 1, 38 ]
-  - lineNumber: 140
+  - lineNumber: 151
     sourceText: preview-check --theme "${PREVIEW_THEME:-rider-light-minimal-dark}" --preview-width 320 --include wide-table,quoted-lists,nested-tasks,link-heavy-prose --report "output/markdown-preview-layout-check.json"
     segments:
       - text: preview-check
@@ -2179,19 +2332,19 @@ lines:
       - text: '"'
         textmate: { scope: punctuation.definition.string.end.shell, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.shellscript, meta.statement.shell, meta.statement.command.shell, meta.argument.shell, string.quoted.double.shell ] }
         span: [ 202, 203 ]
-  - lineNumber: 141
+  - lineNumber: 152
     sourceText: '```'
     segments:
       - text: '```'
         textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
         span: [ 0, 3 ]
-  - lineNumber: 143
+  - lineNumber: 154
     sourceText: This paragraph should fit the preview width while the command wraps or scrolls according to the preview settings.
     segments:
       - text: This paragraph should fit the preview width while the command wraps or scrolls according to the preview settings.
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
         span: [ 0, 113 ]
-  - lineNumber: 145
+  - lineNumber: 156
     sourceText: '## Quoted instructions'
     segments:
       - text: '##'
@@ -2200,7 +2353,7 @@ lines:
       - text: Quoted instructions
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
         span: [ 3, 22 ]
-  - lineNumber: 147
+  - lineNumber: 158
     sourceText: '> Review the following items in a narrow pane.'
     segments:
       - text: '>'
@@ -2209,13 +2362,13 @@ lines:
       - text: Review the following items in a narrow pane.
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
         span: [ 2, 46 ]
-  - lineNumber: 148
+  - lineNumber: 159
     sourceText: '>'
     segments:
       - text: '>'
         textmate: { scope: punctuation.definition.quote.begin.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
         span: [ 0, 1 ]
-  - lineNumber: 149
+  - lineNumber: 160
     sourceText: '> - Keep the **quoted list text** consistent with the quoted paragraph.'
     segments:
       - text: '>'
@@ -2239,7 +2392,7 @@ lines:
       - text: ' consistent with the quoted paragraph.'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown, markup.list.unnumbered.markdown ] }
         span: [ 33, 71 ]
-  - lineNumber: 150
+  - lineNumber: 161
     sourceText: '> - Compare [linked text](#prose-and-links) with `inline code`.'
     segments:
       - text: '>'
@@ -2284,13 +2437,13 @@ lines:
       - text: .
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown, markup.list.unnumbered.markdown ] }
         span: [ 62, 63 ]
-  - lineNumber: 151
+  - lineNumber: 162
     sourceText: '>'
     segments:
       - text: '>'
         textmate: { scope: punctuation.definition.quote.begin.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
         span: [ 0, 1 ]
-  - lineNumber: 152
+  - lineNumber: 163
     sourceText: '> > Check the nested quote independently.'
     segments:
       - text: '>'
@@ -2302,7 +2455,7 @@ lines:
       - text: Check the nested quote independently.
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown, markup.quote.markdown ] }
         span: [ 4, 41 ]
-  - lineNumber: 153
+  - lineNumber: 164
     sourceText: '> >'
     segments:
       - text: '>'
@@ -2311,7 +2464,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.quote.begin.markdown, rest: [ text.html.markdown, markup.quote.markdown, markup.quote.markdown ] }
         span: [ 2, 3 ]
-  - lineNumber: 154
+  - lineNumber: 165
     sourceText: '> > 1. Compare the ordered list with the surrounding quote text.'
     segments:
       - text: '>'
@@ -2326,7 +2479,7 @@ lines:
       - text: Compare the ordered list with the surrounding quote text.
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown, markup.quote.markdown, markup.list.numbered.markdown ] }
         span: [ 7, 64 ]
-  - lineNumber: 155
+  - lineNumber: 166
     sourceText: '> > 2. Follow the [table link](#wide-table) using the keyboard.'
     segments:
       - text: '>'
@@ -2362,7 +2515,7 @@ lines:
       - text: ' using the keyboard.'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown, markup.quote.markdown, markup.list.numbered.markdown ] }
         span: [ 43, 63 ]
-  - lineNumber: 157
+  - lineNumber: 168
     sourceText: '## Task lists'
     segments:
       - text: '##'
@@ -2371,7 +2524,7 @@ lines:
       - text: Task lists
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
         span: [ 3, 13 ]
-  - lineNumber: 159
+  - lineNumber: 170
     sourceText: '### Tight task list'
     segments:
       - text: '###'
@@ -2380,7 +2533,7 @@ lines:
       - text: Tight task list
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
         span: [ 4, 19 ]
-  - lineNumber: 161
+  - lineNumber: 172
     sourceText: '- [x] Reviewed the page layout'
     segments:
       - text: '-'
@@ -2398,7 +2551,7 @@ lines:
       - text: ' Reviewed the page layout'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
         span: [ 5, 30 ]
-  - lineNumber: 162
+  - lineNumber: 173
     sourceText: '  - [ ] Still open: check [the wide table](#wide-table)'
     segments:
       - text: '-'
@@ -2425,7 +2578,7 @@ lines:
       - text: )
         textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.unnumbered.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
         span: [ 54, 55 ]
-  - lineNumber: 163
+  - lineNumber: 174
     sourceText: '  - [x] Done: check `inline code`'
     segments:
       - text: '-'
@@ -2452,7 +2605,7 @@ lines:
       - text: '`'
         textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.unnumbered.markdown, meta.paragraph.markdown, markup.inline.raw.string.markdown ] }
         span: [ 32, 33 ]
-  - lineNumber: 164
+  - lineNumber: 175
     sourceText: '- [ ] Review the remaining cases'
     segments:
       - text: '-'
@@ -2461,7 +2614,7 @@ lines:
       - text: '[ ] Review the remaining cases'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
         span: [ 2, 32 ]
-  - lineNumber: 165
+  - lineNumber: 176
     sourceText: '  - [x] Done: verify normal-width prose'
     segments:
       - text: '-'
@@ -2479,7 +2632,7 @@ lines:
       - text: ' Done: verify normal-width prose'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.unnumbered.markdown ] }
         span: [ 7, 39 ]
-  - lineNumber: 167
+  - lineNumber: 178
     sourceText: '### Loose task list'
     segments:
       - text: '###'
@@ -2488,7 +2641,7 @@ lines:
       - text: Loose task list
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
         span: [ 4, 19 ]
-  - lineNumber: 169
+  - lineNumber: 180
     sourceText: '- [x] Reviewed the default preview size.'
     segments:
       - text: '-'
@@ -2506,7 +2659,7 @@ lines:
       - text: ' Reviewed the default preview size.'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
         span: [ 5, 40 ]
-  - lineNumber: 171
+  - lineNumber: 182
     sourceText: '  The parent has a second paragraph linking to the [prose readability examples](#prose-and-links).'
     segments:
       - text: 'The parent has a second paragraph linking to the '
@@ -2533,7 +2686,7 @@ lines:
       - text: .
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
         span: [ 97, 98 ]
-  - lineNumber: 173
+  - lineNumber: 184
     sourceText: '  - [ ] Still open: review the enlarged preview size.'
     segments:
       - text: '-'
@@ -2542,13 +2695,13 @@ lines:
       - text: '[ ] Still open: review the enlarged preview size.'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.unnumbered.markdown ] }
         span: [ 4, 53 ]
-  - lineNumber: 175
+  - lineNumber: 186
     sourceText: '    The unchecked child also has a second paragraph.'
     segments:
       - text: The unchecked child also has a second paragraph.
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
         span: [ 4, 52 ]
-  - lineNumber: 177
+  - lineNumber: 188
     sourceText: '- [ ] Review keyboard focus.'
     segments:
       - text: '-'
@@ -2557,7 +2710,7 @@ lines:
       - text: '[ ] Review keyboard focus.'
         textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
         span: [ 2, 28 ]
-  - lineNumber: 179
+  - lineNumber: 190
     sourceText: '### Labeled checkboxes'
     segments:
       - text: '###'
@@ -2566,7 +2719,7 @@ lines:
       - text: Labeled checkboxes
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.3.markdown ] }
         span: [ 4, 22 ]
-  - lineNumber: 181
+  - lineNumber: 192
     sourceText: <ul class="contains-task-list">
     segments:
       - text: <
@@ -2593,7 +2746,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.ul.start.html ] }
         span: [ 30, 31 ]
-  - lineNumber: 182
+  - lineNumber: 193
     sourceText: '  <li class="task-list-item">'
     segments:
       - text: <
@@ -2620,7 +2773,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.li.start.html ] }
         span: [ 28, 29 ]
-  - lineNumber: 183
+  - lineNumber: 194
     sourceText: '    <label><input class="task-list-item-checkbox" type="checkbox" checked disabled> Done: review the default font size</label>'
     segments:
       - text: <
@@ -2689,7 +2842,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.label.end.html ] }
         span: [ 125, 126 ]
-  - lineNumber: 184
+  - lineNumber: 195
     sourceText: '    <ul class="contains-task-list">'
     segments:
       - text: <
@@ -2716,7 +2869,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.ul.start.html ] }
         span: [ 34, 35 ]
-  - lineNumber: 185
+  - lineNumber: 196
     sourceText: '      <li class="task-list-item">'
     segments:
       - text: <
@@ -2743,7 +2896,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.li.start.html ] }
         span: [ 32, 33 ]
-  - lineNumber: 186
+  - lineNumber: 197
     sourceText: '        <label><input class="task-list-item-checkbox" type="checkbox" disabled> Still open: review the enlarged font size</label>'
     segments:
       - text: <
@@ -2809,7 +2962,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.label.end.html ] }
         span: [ 128, 129 ]
-  - lineNumber: 187
+  - lineNumber: 198
     sourceText: '      </li>'
     segments:
       - text: </
@@ -2821,7 +2974,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.li.end.html ] }
         span: [ 10, 11 ]
-  - lineNumber: 188
+  - lineNumber: 199
     sourceText: '    </ul>'
     segments:
       - text: </
@@ -2833,7 +2986,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.ul.end.html ] }
         span: [ 8, 9 ]
-  - lineNumber: 189
+  - lineNumber: 200
     sourceText: '  </li>'
     segments:
       - text: </
@@ -2845,7 +2998,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.li.end.html ] }
         span: [ 6, 7 ]
-  - lineNumber: 190
+  - lineNumber: 201
     sourceText: </ul>
     segments:
       - text: </
@@ -2857,7 +3010,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.ul.end.html ] }
         span: [ 4, 5 ]
-  - lineNumber: 192
+  - lineNumber: 203
     sourceText: '## Right-to-left layout'
     segments:
       - text: '##'
@@ -2866,7 +3019,7 @@ lines:
       - text: Right-to-left layout
         textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
         span: [ 3, 23 ]
-  - lineNumber: 194
+  - lineNumber: 205
     sourceText: <div dir="rtl" lang="ar">
     segments:
       - text: <
@@ -2908,7 +3061,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.div.start.html ] }
         span: [ 24, 25 ]
-  - lineNumber: 195
+  - lineNumber: 206
     sourceText: '  <blockquote>اقتباس مع <strong><a href="#wide-table">رابط الجدول</a></strong>'
     segments:
       - text: <
@@ -2977,7 +3130,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.inline.strong.end.html ] }
         span: [ 77, 78 ]
-  - lineNumber: 196
+  - lineNumber: 207
     sourceText: '    <blockquote>اقتباس متداخل</blockquote>'
     segments:
       - text: <
@@ -3001,7 +3154,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.blockquote.end.html ] }
         span: [ 41, 42 ]
-  - lineNumber: 197
+  - lineNumber: 208
     sourceText: '  </blockquote>'
     segments:
       - text: </
@@ -3013,7 +3166,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.blockquote.end.html ] }
         span: [ 14, 15 ]
-  - lineNumber: 198
+  - lineNumber: 209
     sourceText: '  <table>'
     segments:
       - text: <
@@ -3025,7 +3178,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.table.start.html ] }
         span: [ 8, 9 ]
-  - lineNumber: 199
+  - lineNumber: 210
     sourceText: '    <thead><tr><th>الاسم</th><th style="text-align: center">الوسط</th><th style="text-align: right">اليمين</th></tr></thead>'
     segments:
       - text: <
@@ -3157,7 +3310,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.thead.end.html ] }
         span: [ 123, 124 ]
-  - lineNumber: 200
+  - lineNumber: 211
     sourceText: '    <tbody><tr><td>ألف</td><td>باء</td><td>جيم</td></tr></tbody>'
     segments:
       - text: <
@@ -3259,7 +3412,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.tbody.end.html ] }
         span: [ 63, 64 ]
-  - lineNumber: 201
+  - lineNumber: 212
     sourceText: '  </table>'
     segments:
       - text: </
@@ -3271,7 +3424,7 @@ lines:
       - text: '>'
         textmate: { scope: punctuation.definition.tag.end.html, rest: [ text.html.markdown, meta.tag.structure.table.end.html ] }
         span: [ 9, 10 ]
-  - lineNumber: 202
+  - lineNumber: 213
     sourceText: </div>
     segments:
       - text: </
