@@ -1,6 +1,7 @@
 """Language layer -- protocol, base rules, semantic tokens, per-language, registry."""
 
 from theme_gen.lang.base import BaseSyntax
+from theme_gen.lang.csharp import CSharpLang
 from theme_gen.lang.css import CssLang
 from theme_gen.lang.html import HtmlLang
 from theme_gen.lang.java import JavaLang
@@ -24,6 +25,7 @@ from theme_gen.lang.yaml import YamlLang
 __all__ = [
     "BaseLanguage",
     "BaseSyntax",
+    "CSharpLang",
     "CssLang",
     "GlobalSemanticTokens",
     "HtmlLang",

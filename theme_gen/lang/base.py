@@ -129,6 +129,8 @@ class BaseSyntax(BaseLanguage):
                 [
                     "entity.name.type",
                     "entity.name.class",
+                    "storage.type.mermaid",
+                    "storage.type.sql",
                     "support.class",
                     "support.type",
                     "entity.other.inherited-class",
@@ -165,9 +167,18 @@ class BaseSyntax(BaseLanguage):
                 s.param,
             ),
             tcr("Parameters", "variable.parameter", s.param),
+            # SQL uses text.variable for @names. Mermaid uses bare variable
+            # for participants, services and nodes, including references.
+            tcr("SQL variables", ["source.sql text.variable", "meta.embedded.block.sql text.variable"], s.field),
+            tcr(
+                "Mermaid identifiers",
+                ["source.mermaid variable", "meta.embedded.block.mermaid variable", "meta.embedded.mermaid variable"],
+                s.field,
+            ),
             tcr(
                 "Properties, fields",
                 [
+                    "entity.name.variable.field.mermaid",
                     "variable.other.property",
                     "variable.other.object.property",
                     "variable.other.member",
@@ -209,7 +220,7 @@ class BaseSyntax(BaseLanguage):
             # ── Punctuation ──
             tcr("Punctuation", "punctuation", s.punct),
             # ── Misc generic ──
-            tcr("Attribute names", "entity.other.attribute-name", s.comment),
+            tcr("Attribute names", "entity.other.attribute-name", s.field),
             tcr("Section headings", "entity.name.section", s.field, FontStyle.BOLD),
             tcr("Support (framework)", "support", s.function),
             tcr("Invalid (catch-all)", "invalid", error),

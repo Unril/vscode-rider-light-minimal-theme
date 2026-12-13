@@ -42,9 +42,7 @@ class KotlinLang(BaseLanguage):
     def semantic_token_overrides(self, theme: Theme) -> dict[str, SemanticTokenValue]:
         """Kotlin-scoped semantic token overrides.
 
-        Kotlin LSP emits `variable [readonly]` for local vals without the
-        `local` modifier, causing them to match the global `variable.readonly`
-        -> field_const. Override to param so local vals look like variables.
+        Kotlin LSP emits the readonly modifier without local for local vals. Use the parameter color to keep them distinct from global constants.
         """
         s = theme.syntax
         # Keys are bare selectors -- registry auto-appends `:kotlin`

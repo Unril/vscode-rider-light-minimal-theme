@@ -27,6 +27,9 @@
     "textPreformat.foreground": "#C7C7C7",
     "textPreformat.background": "#161108",
     "textSeparator.foreground": "#2D281F",
+    "charts.foreground": "#C7C7C7",
+    "chart.line": "#7CA4ED",
+    "chart.guide": "#A4A4A4",
     "button.background": "#6886BD",
     "button.foreground": "#1F1A11",
     "button.border": "#0000002E",
@@ -302,7 +305,8 @@
     "peekViewTitleDescription.foreground": "#A4A4A4",
     "peekViewResult.fileForeground": "#C7C7C7",
     "peekViewResult.lineForeground": "#A4A4A4",
-    "peekViewEditor.matchHighlightBackground": "#DC905A40",
+    "peekViewEditor.matchHighlightBackground": "#161108BF",
+    "peekViewEditor.matchHighlightBorder": "#DC905A99",
     "peekViewResult.matchHighlightBackground": "#DC905A40",
     "notifications.background": "#322D24",
     "notifications.foreground": "#C7C7C7",
@@ -809,6 +813,8 @@
       "scope": [
         "entity.name.type",
         "entity.name.class",
+        "storage.type.mermaid",
+        "storage.type.sql",
         "support.class",
         "support.type",
         "entity.other.inherited-class",
@@ -884,8 +890,30 @@
       }
     },
     {
+      "name": "SQL variables",
+      "scope": [
+        "source.sql text.variable",
+        "meta.embedded.block.sql text.variable"
+      ],
+      "settings": {
+        "foreground": "#45ABC8"
+      }
+    },
+    {
+      "name": "Mermaid identifiers",
+      "scope": [
+        "source.mermaid variable",
+        "meta.embedded.block.mermaid variable",
+        "meta.embedded.mermaid variable"
+      ],
+      "settings": {
+        "foreground": "#45ABC8"
+      }
+    },
+    {
       "name": "Properties, fields",
       "scope": [
+        "entity.name.variable.field.mermaid",
         "variable.other.property",
         "variable.other.object.property",
         "variable.other.member",
@@ -1016,7 +1044,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#88A964"
+        "foreground": "#45ABC8"
       }
     },
     {
@@ -1812,7 +1840,7 @@
         "source.css variable"
       ],
       "settings": {
-        "foreground": "#719CFF"
+        "foreground": "#45ABC8"
       }
     },
     {
@@ -2298,8 +2326,15 @@
     },
     {
       "name": "Info token",
+      "scope": "token.info-token",
+      "settings": {
+        "foreground": "#7CA4ED"
+      }
+    },
+    {
+      "name": "Log info",
       "scope": [
-        "token.info-token"
+        "text.log log.info"
       ],
       "settings": {
         "foreground": "#7CA4ED"
@@ -2307,8 +2342,15 @@
     },
     {
       "name": "Warn token",
+      "scope": "token.warn-token",
+      "settings": {
+        "foreground": "#DC905A"
+      }
+    },
+    {
+      "name": "Log warning",
       "scope": [
-        "token.warn-token"
+        "text.log log.warning"
       ],
       "settings": {
         "foreground": "#DC905A"
@@ -2316,8 +2358,15 @@
     },
     {
       "name": "Error token",
+      "scope": "token.error-token",
+      "settings": {
+        "foreground": "#E48686"
+      }
+    },
+    {
+      "name": "Log error",
       "scope": [
-        "token.error-token"
+        "text.log log.error"
       ],
       "settings": {
         "foreground": "#E48686"
@@ -2325,11 +2374,27 @@
     },
     {
       "name": "Debug token",
+      "scope": "token.debug-token",
+      "settings": {
+        "foreground": "#A4A4A4"
+      }
+    },
+    {
+      "name": "Log debug",
       "scope": [
-        "token.debug-token"
+        "text.log log.debug"
       ],
       "settings": {
         "foreground": "#A4A4A4"
+      }
+    },
+    {
+      "name": "Log timestamp",
+      "scope": [
+        "text.log log.date"
+      ],
+      "settings": {
+        "foreground": "#88A964"
       }
     },
     {
@@ -2419,7 +2484,7 @@
     "punctuation": "#ABABAB",
     "label": "#C7C7C7",
     "macro": "#719CFF",
-    "macro.declaration": "#57BCA4",
+    "macro.declaration": "#719CFF",
     "namespace": "#C29CDF",
     "comment": {
       "foreground": "#88A964",

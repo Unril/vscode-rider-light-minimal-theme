@@ -1,195 +1,391 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-12-09T15:22:11.880Z
+exportedAt: 2026-12-13T00:23:53.861Z
 source:
-  languageId: gradle-kotlin-dsl
-  version: 1
-grammar: source.gradle-kotlin-dsl
-semanticLegend: null
-stats: { lineCount: 27, semanticTokenCount: 0, textmateTokenCount: 83, exportedSegmentCount: 59 }
+  languageId: kotlin
+  version: 3
+  path: c:\Users\xunri\projects\vscode-rider-light-minimal-theme\examples\build.gradle.kts
+grammar: source.kotlin
+semanticLegend:
+  tokenTypes:
+    - namespace
+    - class
+    - enum
+    - interface
+    - struct
+    - typeParameter
+    - type
+    - parameter
+    - variable
+    - property
+    - enumMember
+    - event
+    - function
+    - method
+    - macro
+    - keyword
+    - modifier
+    - comment
+    - string
+    - number
+    - regexp
+    - operator
+    - decorator
+    - label
+  tokenModifiers:
+    - declaration
+    - definition
+    - readonly
+    - static
+    - deprecated
+    - abstract
+    - async
+    - modification
+    - documentation
+    - defaultLibrary
+    - namedArgument
+stats: { lineCount: 35, semanticTokenCount: 0, textmateTokenCount: 96, exportedSegmentCount: 86 }
 lines:
   - lineNumber: 1
+    sourceText: import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+    segments:
+      - text: import
+        textmate: { scope: storage.type.kotlin, rest: [ source.kotlin ] }
+        span: [ 0, 6 ]
+      - text: ' org'
+        textmate: { scope: source.kotlin }
+        span: [ 6, 10 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 10, 11 ]
+      - text: jetbrains
+        textmate: { scope: source.kotlin }
+        span: [ 11, 20 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 20, 21 ]
+      - text: kotlin
+        textmate: { scope: source.kotlin }
+        span: [ 21, 27 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 27, 28 ]
+      - text: gradle
+        textmate: { scope: source.kotlin }
+        span: [ 28, 34 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 34, 35 ]
+      - text: dsl
+        textmate: { scope: source.kotlin }
+        span: [ 35, 38 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 38, 39 ]
+      - text: JvmTarget
+        textmate: { scope: source.kotlin }
+        span: [ 39, 48 ]
+  - lineNumber: 3
     sourceText: plugins {
     segments:
-      - text: plugins
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 2
+      - text: plugins {
+        textmate: { scope: source.kotlin }
+        span: [ 0, 9 ]
+  - lineNumber: 4
     sourceText: '    kotlin("jvm") version "2.4.21"'
     segments:
-      - text: kotlin
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: (
-        textmate: { scope: source.gradle-kotlin-dsl }
+      - text: '    kotlin('
+        textmate: { scope: source.kotlin }
+        span: [ 0, 11 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 11, 12 ]
       - text: jvm
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+        span: [ 12, 15 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 15, 16 ]
       - text: ') version '
-        textmate: { scope: source.gradle-kotlin-dsl }
+        textmate: { scope: source.kotlin }
+        span: [ 16, 26 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 26, 27 ]
       - text: 2.4.21
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+        span: [ 27, 33 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-  - lineNumber: 3
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 33, 34 ]
+  - lineNumber: 5
     sourceText: '    java'
     segments:
       - text: '    java'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 4
+        textmate: { scope: source.kotlin }
+        span: [ 0, 8 ]
+  - lineNumber: 6
     sourceText: '}'
     segments:
       - text: '}'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 6
+        textmate: { scope: source.kotlin }
+        span: [ 0, 1 ]
+  - lineNumber: 8
     sourceText: group = "tests"
     segments:
-      - text: group
-        textmate: { scope: variable.other.definition.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+      - text: 'group '
+        textmate: { scope: source.kotlin }
+        span: [ 0, 6 ]
       - text: =
-        textmate: { scope: keyword.operator.assignment.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 6, 7 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 8, 9 ]
       - text: tests
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+        span: [ 9, 14 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-  - lineNumber: 7
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 14, 15 ]
+  - lineNumber: 9
     sourceText: version = "1.0"
     segments:
-      - text: version
-        textmate: { scope: variable.other.definition.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+      - text: 'version '
+        textmate: { scope: source.kotlin }
+        span: [ 0, 8 ]
       - text: =
-        textmate: { scope: keyword.operator.assignment.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 8, 9 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 10, 11 ]
       - text: '1.0'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+        span: [ 11, 14 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-  - lineNumber: 9
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 14, 15 ]
+  - lineNumber: 11
     sourceText: repositories {
     segments:
-      - text: repositories
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 10
+      - text: repositories {
+        textmate: { scope: source.kotlin }
+        span: [ 0, 14 ]
+  - lineNumber: 12
     sourceText: '    mavenCentral()'
     segments:
-      - text: mavenCentral
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: ()
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 11
+      - text: '    mavenCentral()'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 18 ]
+  - lineNumber: 13
     sourceText: '}'
     segments:
       - text: '}'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 13
+        textmate: { scope: source.kotlin }
+        span: [ 0, 1 ]
+  - lineNumber: 15
     sourceText: kotlin {
     segments:
-      - text: kotlin
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 14
-    sourceText: '    jvmToolchain(21)'
+      - text: kotlin {
+        textmate: { scope: source.kotlin }
+        span: [ 0, 8 ]
+  - lineNumber: 16
+    sourceText: '    jvmToolchain(27)'
     segments:
-      - text: jvmToolchain
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: (
-        textmate: { scope: source.gradle-kotlin-dsl }
-      - text: '21'
-        textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+      - text: '    jvmToolchain('
+        textmate: { scope: source.kotlin }
+        span: [ 0, 17 ]
+      - text: '27'
+        textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
+        span: [ 17, 19 ]
       - text: )
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 15
+        textmate: { scope: source.kotlin }
+        span: [ 19, 20 ]
+  - lineNumber: 17
+    sourceText: '    // Kotlin 2.4 supports JVM bytecode up to Java 26.'
+    segments:
+      - text: // Kotlin 2.4 supports JVM bytecode up to Java 26.
+        textmate: { scope: comment.line.double-slash.kotlin, rest: [ source.kotlin ] }
+        span: [ 4, 54 ]
+  - lineNumber: 18
+    sourceText: '    compilerOptions.jvmTarget.set(JvmTarget.JVM_26)'
+    segments:
+      - text: '    compilerOptions'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 19 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 19, 20 ]
+      - text: jvmTarget
+        textmate: { scope: source.kotlin }
+        span: [ 20, 29 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 29, 30 ]
+      - text: set
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+        span: [ 30, 33 ]
+      - text: (JvmTarget
+        textmate: { scope: source.kotlin }
+        span: [ 33, 43 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 43, 44 ]
+      - text: JVM_26)
+        textmate: { scope: source.kotlin }
+        span: [ 44, 51 ]
+  - lineNumber: 19
     sourceText: '}'
     segments:
       - text: '}'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 17
+        textmate: { scope: source.kotlin }
+        span: [ 0, 1 ]
+  - lineNumber: 21
+    sourceText: tasks.withType<JavaCompile>().configureEach {
+    segments:
+      - text: tasks
+        textmate: { scope: source.kotlin }
+        span: [ 0, 5 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 5, 6 ]
+      - text: withType
+        textmate: { scope: source.kotlin }
+        span: [ 6, 14 ]
+      - text: <
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 14, 15 ]
+      - text: JavaCompile
+        textmate: { scope: source.kotlin }
+        span: [ 15, 26 ]
+      - text: '>'
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 26, 27 ]
+      - text: ()
+        textmate: { scope: source.kotlin }
+        span: [ 27, 29 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 29, 30 ]
+      - text: configureEach {
+        textmate: { scope: source.kotlin }
+        span: [ 30, 45 ]
+  - lineNumber: 22
+    sourceText: '    options.release.set(26)'
+    segments:
+      - text: '    options'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 11 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 11, 12 ]
+      - text: release
+        textmate: { scope: source.kotlin }
+        span: [ 12, 19 ]
+      - text: .
+        textmate: { scope: keyword.operator.kotlin, rest: [ source.kotlin ] }
+        span: [ 19, 20 ]
+      - text: set
+        textmate: { scope: keyword.control.kotlin, rest: [ source.kotlin ] }
+        span: [ 20, 23 ]
+      - text: (
+        textmate: { scope: source.kotlin }
+        span: [ 23, 24 ]
+      - text: '26'
+        textmate: { scope: constant.numeric.decimal.kotlin, rest: [ source.kotlin ] }
+        span: [ 24, 26 ]
+      - text: )
+        textmate: { scope: source.kotlin }
+        span: [ 26, 27 ]
+  - lineNumber: 23
+    sourceText: '}'
+    segments:
+      - text: '}'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 1 ]
+  - lineNumber: 25
     sourceText: sourceSets {
     segments:
-      - text: sourceSets
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 18
+      - text: sourceSets {
+        textmate: { scope: source.kotlin }
+        span: [ 0, 12 ]
+  - lineNumber: 26
     sourceText: '    main {'
     segments:
-      - text: main
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 19
+      - text: '    main {'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 10 ]
+  - lineNumber: 27
     sourceText: '        kotlin {'
     segments:
-      - text: kotlin
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 20
+      - text: '        kotlin {'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 16 ]
+  - lineNumber: 28
     sourceText: '            srcDirs("src/main/kotlin")'
     segments:
-      - text: srcDirs
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: (
-        textmate: { scope: source.gradle-kotlin-dsl }
+      - text: '            srcDirs('
+        textmate: { scope: source.kotlin }
+        span: [ 0, 20 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 20, 21 ]
       - text: src/main/kotlin
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+        span: [ 21, 36 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 36, 37 ]
       - text: )
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 21
+        textmate: { scope: source.kotlin }
+        span: [ 37, 38 ]
+  - lineNumber: 29
     sourceText: '        }'
     segments:
       - text: '        }'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 22
+        textmate: { scope: source.kotlin }
+        span: [ 0, 9 ]
+  - lineNumber: 30
     sourceText: '        java {'
     segments:
-      - text: java
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: '{'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 23
+      - text: '        java {'
+        textmate: { scope: source.kotlin }
+        span: [ 0, 14 ]
+  - lineNumber: 31
     sourceText: '            srcDirs("src/main/java")'
     segments:
-      - text: srcDirs
-        textmate: { scope: entity.name.function.call.kotlin, rest: [ source.gradle-kotlin-dsl ] }
-      - text: (
-        textmate: { scope: source.gradle-kotlin-dsl }
+      - text: '            srcDirs('
+        textmate: { scope: source.kotlin }
+        span: [ 0, 20 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.begin.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 20, 21 ]
       - text: src/main/java
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: string.quoted.double.kotlin, rest: [ source.kotlin ] }
+        span: [ 21, 34 ]
       - text: '"'
-        textmate: { scope: string.quoted.double.kotlin, rest: [ source.gradle-kotlin-dsl ] }
+        textmate: { scope: punctuation.definition.string.end.kotlin, rest: [ source.kotlin, string.quoted.double.kotlin ] }
+        span: [ 34, 35 ]
       - text: )
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 24
+        textmate: { scope: source.kotlin }
+        span: [ 35, 36 ]
+  - lineNumber: 32
     sourceText: '        }'
     segments:
       - text: '        }'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 25
+        textmate: { scope: source.kotlin }
+        span: [ 0, 9 ]
+  - lineNumber: 33
     sourceText: '    }'
     segments:
       - text: '    }'
-        textmate: { scope: source.gradle-kotlin-dsl }
-  - lineNumber: 26
+        textmate: { scope: source.kotlin }
+        span: [ 0, 5 ]
+  - lineNumber: 34
     sourceText: '}'
     segments:
       - text: '}'
-        textmate: { scope: source.gradle-kotlin-dsl }
+        textmate: { scope: source.kotlin }
+        span: [ 0, 1 ]

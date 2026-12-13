@@ -24,6 +24,21 @@ def test_endpoint_roundoff_is_normalized_on_a_private_copy() -> None:
     assert result.lightness == result.color.get("lightness") == 1.0
 
 
+@pytest.mark.parametrize(("hue", "wrapped"), [(-90.0, 270.0), (450.0, 90.0), (360.0, 0.0), (-1e-20, 0.0)])
+@pytest.mark.parametrize("chroma", [0.0, 0.12], ids=["neutral", "chromatic"])
+def test_hue_normalization_preserves_explicit_seed_and_copies_input(hue: float, wrapped: float, chroma: float) -> None:
+    source = Color("oklch", [0.55, chroma, hue])
+    direct = TCol(source)
+    factory = TCol.from_oklch(0.55, chroma, hue)
+    assert source.get("hue") == hue
+    assert direct.h == direct.color.get("hue") == factory.h == wrapped
+    assert direct.with_chroma(0.1).h == wrapped
+
+
+def test_undefined_neutral_hue_is_exposed_as_zero() -> None:
+    assert TCol.from_hex("#808080").h == 0.0
+
+
 class TestTColHexRoundTrip:
     def test_opaque_hex_round_trip(self) -> None:
         t = TCol.from_hex("#FF0000")
@@ -55,6 +70,9 @@ class TestTColAlpha:
         t = TCol.from_hex("#FF0000").with_alpha(0.5)
         assert len(t.hex) == _HEX_8_LEN
         assert t.hex.endswith("80")
+
+    def test_alpha_tie_rounds_to_even(self) -> None:
+        assert TCol.from_hex("#FF0000").with_alpha(0.30).hex == "#FF00004C"
 
     @pytest.mark.parametrize("alpha", [1.0, 0.999])
     def test_alpha_that_rounds_to_opaque_produces_6_digit_hex(self, alpha: float) -> None:

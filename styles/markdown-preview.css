@@ -66,9 +66,10 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview {
     overflow-x: auto;
 }
 
-@media (max-width: 480px) {
+/* Return the extra 32px to the gutters gradually as the pane grows past 480px. */
+@media (max-width: 512px) {
     .rlm-preview {
-        --preview-narrow-width: min(100% + 32px, 100vw - 24px);
+        --preview-narrow-width: min(100% + clamp(0px, 512px - 100vw, 32px), 100vw - 24px);
         width: var(--preview-narrow-width);
         margin-inline: calc((100% - var(--preview-narrow-width)) / 2);
     }
@@ -123,6 +124,8 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview {
 
 .rlm-preview a {
     color: var(--rlm-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
 }
 
 .rlm-preview a:hover,
@@ -143,12 +146,19 @@ body.vscode-high-contrast-light .rlm-preview a[href] {
 
 body.vscode-dark .rlm-preview a[href],
 body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview a[href] {
+    --preview-bold-link-decoration: underline;
     font-weight: 600;
 }
 
-.rlm-preview blockquote :is(strong, b) a[href],
-.rlm-preview blockquote a[href]:has(:is(strong, b)) {
-    text-decoration: underline;
+/* Where links are already semibold, weight cannot distinguish a bold link. */
+.rlm-preview :where(strong, b) a[href],
+.rlm-preview a[href]:where(:has(strong, b)) {
+    text-decoration-line: var(--preview-bold-link-decoration, none);
+}
+
+.rlm-preview :is(h1, h2, h3, h4, h5, h6) a[href],
+.rlm-preview a[href]:hover {
+    text-decoration-line: underline;
 }
 
 .rlm-preview a[href] code {
@@ -194,10 +204,33 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview a[href] 
     color: inherit;
 }
 
+/* VS Code places its 28px button 8px from the right edge. Leave an 8px gap. */
+.rlm-preview pre:has(> .code-block-copy-button) {
+    padding-right: 44px;
+}
+
+/* Scroll the code inside the reserved space so the button stays reachable. */
+:where(body:not(.wordWrap)) .rlm-preview pre:has(> .code-block-copy-button) > code {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Keep the pan and zoom viewport's border inside the reading column. */
+.rlm-preview .mermaid-wrapper {
+    width: auto;
+}
+
+/* Inline SVGs leave a baseline gap below the diagram. */
+.rlm-preview .mermaid > svg {
+    display: block;
+}
+
 /* ── Blockquotes: lighter heading hues by nesting depth ── */
 
 .rlm-preview blockquote {
     --preview-link-weight: 600;
+    --preview-bold-link-decoration: underline;
     border-left: 0;
     padding-inline: 10px 16px;
     border-inline-start: 4px solid var(--rlm-h1-quote);
@@ -229,12 +262,22 @@ body.vscode-high-contrast:not(.vscode-high-contrast-light) .rlm-preview a[href] 
 
 .rlm-preview ul,
 .rlm-preview ol {
-    padding-inline-start: min(40px, 10%);
+    --preview-list-indent: min(40px, 10%);
+    padding-inline-start: var(--preview-list-indent);
 }
 
 .rlm-preview li > :is(ul, ol) {
     /* Approximate four monospace spaces while leaving room in narrow panes. */
-    padding-inline-start: min(2.4em, 10%);
+    --preview-list-indent: min(2.4em, 10%);
+}
+
+/* Size outside markers from the digit count, leaving at least 40% for the text. */
+@supports (padding: attr(start ch)) {
+    .rlm-preview ol[start] {
+        --preview-start: max(1, abs(attr(start type(<integer>), 1)));
+        --preview-digits: calc(1 + round(down, log(var(--preview-start), 10)));
+        padding-inline-start: max(var(--preview-list-indent), min(60%, (var(--preview-digits) + 1.5) * 1ch));
+    }
 }
 
 .rlm-preview ul {

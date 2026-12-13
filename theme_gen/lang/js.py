@@ -6,6 +6,24 @@ from theme_gen.lang.protocol import BaseLanguage, TokenColorRule, tcr
 from theme_gen.palette.theme import Theme
 
 
+def script_rules(theme: Theme, suffix: str) -> list[TokenColorRule]:
+    """Build import and constructor rules for the language and its JSX variant."""
+    label = suffix.upper()
+    suffixes = (suffix, f"{suffix}x")
+    return [
+        tcr(
+            f"{label} import/export keywords",
+            [f"keyword.control.{name}.{ext}" for name in ("import", "export", "default", "from") for ext in suffixes],
+            theme.syntax.keyword,
+        ),
+        tcr(
+            f"{label} constructor calls",
+            [f"new.expr.{ext} entity.name.function.{ext}" for ext in suffixes],
+            theme.syntax.type,
+        ),
+    ]
+
+
 class JavaScriptLang(BaseLanguage):
     @property
     @override
@@ -14,25 +32,4 @@ class JavaScriptLang(BaseLanguage):
 
     @override
     def textmate_rules(self, theme: Theme) -> list[TokenColorRule]:
-        s = theme.syntax
-        return [
-            tcr(
-                "JS import/export keywords",
-                [
-                    "keyword.control.import.js",
-                    "keyword.control.import.jsx",
-                    "keyword.control.export.js",
-                    "keyword.control.export.jsx",
-                    "keyword.control.default.js",
-                    "keyword.control.default.jsx",
-                    "keyword.control.from.js",
-                    "keyword.control.from.jsx",
-                ],
-                s.keyword,
-            ),
-            tcr(
-                "JS constructor calls",
-                ["new.expr.js entity.name.function.js", "new.expr.jsx entity.name.function.jsx"],
-                s.type,
-            ),
-        ]
+        return script_rules(theme, "js")

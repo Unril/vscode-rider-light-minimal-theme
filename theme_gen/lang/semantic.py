@@ -70,7 +70,7 @@ class GlobalSemanticTokens:
             "punctuation": s.punct,
             "label": s.foreground,
             "macro": s.keyword,
-            "macro.declaration": s.function_decl,
+            "macro.declaration": s.keyword,
             # ── Annotations and metadata (standard + custom) ──
             "namespace": s.namespace,
             "comment": SemanticTokenStyle(foreground=s.comment, font_style=FontStyle.ITALIC),

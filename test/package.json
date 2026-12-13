@@ -9,7 +9,7 @@
   "devDependencies": {
     "@vscode/vsce": "^4.1.1",
     "markdown-it": "^15.0.3",
-    "ovsx": "^1.4.0",
+    "ovsx": "^1.5.0",
     "prettier": "^3.10.2"
   }
 }

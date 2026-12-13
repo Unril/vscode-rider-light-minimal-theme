@@ -9,13 +9,15 @@ Usage:
 
 import argparse
 import sys
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import NotRequired, TypedDict, cast
 
 from ruamel.yaml import YAML
 from ruamel.yaml.error import YAMLError
+
+_SPAN_LENGTH = 2
 
 
 class _TextMate(TypedDict, total=False):
@@ -36,7 +38,7 @@ class _ExportSegment(TypedDict):
 
 
 class _ExportLine(TypedDict):
-    lineNumber: int | str
+    lineNumber: object
     sourceText: object
     segments: NotRequired[list[_ExportSegment] | None]
 
@@ -72,7 +74,7 @@ class TokenSegment:
 
 def load_export(path: Path) -> TokenExport:
     """Load a .tokens.yaml file using ruamel.yaml (YAML 1.2)."""
-    # The round-trip loader accepts the unquoted "=" tokens produced by the exporter.
+    # The round-trip loader accepts unquoted "=" and "<<" tokens from the exporter.
     ry = YAML()
     with path.open(encoding="utf-8") as f:
         data = cast("object", ry.load(f))  # pyright: ignore[reportUnknownMemberType]
@@ -91,18 +93,26 @@ def _scope_list(value: object, field: str) -> tuple[str, ...]:
     return tuple(str(item) for item in cast("list[object]", value) if item is not None)
 
 
+def _decimal_integer(value: object) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    if isinstance(value, str) and value.isdecimal():
+        try:
+            return int(value)
+        except ValueError:
+            # A decimal string can exceed Python's integer conversion limit.
+            return None
+    return None
+
+
 def _parse_span(value: object, line_number: int) -> tuple[int, int] | None:
     if value is None:
         return None
-    if isinstance(value, list):
-        columns = [int(col) if isinstance(col, str) and col.isdecimal() else col for col in cast("list[object]", value)]
-        match columns:
-            case [int(start), int(end)] if (
-                not isinstance(start, bool) and not isinstance(end, bool) and 0 <= start <= end
-            ):
-                return start, end
-            case _:
-                pass
+    columns = cast("list[object]", value) if isinstance(value, list) else []
+    if len(columns) == _SPAN_LENGTH:
+        start, end = map(_decimal_integer, columns)
+        if start is not None and end is not None and 0 <= start <= end:
+            return start, end
     raise ValueError(f"line {line_number}: span must contain two nonnegative integer columns in ascending order")
 
 
@@ -118,18 +128,29 @@ def _parse_segment(seg: _ExportSegment, line_number: int, source_text: str) -> T
         span=_parse_span(seg.get("span"), line_number),
         semantic_type=str(semantic_type) if semantic_type else None,
         semantic_modifiers=_scope_list(sem.get("modifiers"), "semantic.modifiers"),
-        textmate_most_specific=str(scope) if scope is not None else None,
+        textmate_most_specific=str(scope) if scope is not None and scope != "" else None,
         textmate_scopes=_scope_list(tm.get("rest"), "textmate.rest"),
     )
 
 
+def _iter_segments(data: TokenExport, *, snippet: str | None = None) -> Iterator[TokenSegment]:
+    for line in data.get("lines") or ():
+        segments = line.get("segments")
+        if not segments:
+            continue
+        source_text = str(line["sourceText"])
+        if snippet is not None and snippet not in source_text:
+            continue
+        line_number = _decimal_integer(line.get("lineNumber"))
+        if line_number is None or line_number < 1:
+            raise ValueError("lineNumber must be a positive integer")
+        for segment in segments:
+            yield _parse_segment(segment, line_number, source_text)
+
+
 def all_segments(data: TokenExport) -> list[TokenSegment]:
     """Flatten all lines into a list of TokenSegment."""
-    return [
-        _parse_segment(seg, int(line["lineNumber"]), str(line["sourceText"]))
-        for line in data.get("lines") or ()
-        for seg in line.get("segments") or ()
-    ]
+    return list(_iter_segments(data))
 
 
 def query_snippet(data: TokenExport, snippet: str) -> list[TokenSegment]:
@@ -137,26 +158,23 @@ def query_snippet(data: TokenExport, snippet: str) -> list[TokenSegment]:
 
     Matches lines where `snippet` appears as a substring of sourceText, then returns all segments from those lines.
     """
-    return [
-        _parse_segment(seg, int(line["lineNumber"]), str(line["sourceText"]))
-        for line in data.get("lines") or ()
-        if snippet in str(line["sourceText"])
-        for seg in line.get("segments") or ()
-    ]
+    return list(_iter_segments(data, snippet=snippet))
 
 
 def query_scope(data: TokenExport, scope_pattern: str) -> list[TokenSegment]:
     """Find segments whose textmate mostSpecific scope contains the pattern."""
     return [
-        seg for seg in all_segments(data) if seg.textmate_most_specific and scope_pattern in seg.textmate_most_specific
+        seg
+        for seg in _iter_segments(data)
+        if seg.textmate_most_specific and scope_pattern in seg.textmate_most_specific
     ]
 
 
 def _print_segments(segments: list[TokenSegment]) -> None:
-    current_line = -1
+    current_line = None
     for seg in segments:
         if seg.line_number != current_line:
-            if current_line != -1:
+            if current_line is not None:
                 print()
             print(f"L{seg.line_number}: {seg.source_text}")
             current_line = seg.line_number

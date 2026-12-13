@@ -1,0 +1,537 @@
+schema: token-scope-export/v1
+note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
+positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
+exportedAt: 2026-12-12T23:58:59.297Z
+source:
+  languageId: markdown
+  version: 1
+  path: c:\Users\xunri\projects\vscode-rider-light-minimal-theme\examples\src\main\markdown\layout.md
+grammar: text.html.markdown
+semanticLegend: null
+stats: { lineCount: 56, semanticTokenCount: 0, textmateTokenCount: 203, exportedSegmentCount: 140 }
+lines:
+  - lineNumber: 1
+    sourceText: '# Markdown preview layout checks'
+    segments:
+      - text: '#'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.1.markdown ] }
+        span: [ 0, 1 ]
+      - text: Markdown preview layout checks
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.1.markdown ] }
+        span: [ 2, 32 ]
+  - lineNumber: 3
+    sourceText: Open this file in the built-in Markdown preview. Compare both themes at normal and enlarged text sizes. Narrow the pane to about 320 px, then widen it slowly past 480 px.
+    segments:
+      - text: Open this file in the built-in Markdown preview. Compare both themes at normal and enlarged text sizes. Narrow the pane to about 320 px, then widen it slowly past 480 px.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 170 ]
+  - lineNumber: 5
+    sourceText: '## Ordered lists'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Ordered lists
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 16 ]
+  - lineNumber: 7
+    sourceText: 123456789. All nine digits should remain visible.
+    segments:
+      - text: '123456789.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 0, 10 ]
+      - text: All nine digits should remain visible.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 11, 49 ]
+  - lineNumber: 8
+    sourceText: 123456790. This item should align with the previous one.
+    segments:
+      - text: '123456790.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 0, 10 ]
+      - text: This item should align with the previous one.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 11, 56 ]
+  - lineNumber: 10
+    sourceText: '- A nested list with a large starting number'
+    segments:
+      - text: '-'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
+        span: [ 0, 1 ]
+      - text: A nested list with a large starting number
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
+        span: [ 2, 44 ]
+  - lineNumber: 12
+    sourceText: '  123456789. Keep the text aligned when this item wraps.'
+    segments:
+      - text: '123456789.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 2, 12 ]
+      - text: Keep the text aligned when this item wraps.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 13, 56 ]
+  - lineNumber: 13
+    sourceText: '  123456790. Keep the number next to the first line.'
+    segments:
+      - text: '123456790.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 2, 12 ]
+      - text: Keep the number next to the first line.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 13, 52 ]
+  - lineNumber: 15
+    sourceText: '- A short list should keep its usual indent.'
+    segments:
+      - text: '-'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
+        span: [ 0, 1 ]
+      - text: A short list should keep its usual indent.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown ] }
+        span: [ 2, 44 ]
+  - lineNumber: 16
+    sourceText: '  1. First'
+    segments:
+      - text: '1.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 2, 4 ]
+      - text: First
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 5, 10 ]
+  - lineNumber: 17
+    sourceText: '  2. Second'
+    segments:
+      - text: '2.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 2, 4 ]
+      - text: Second
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.unnumbered.markdown, markup.list.numbered.markdown ] }
+        span: [ 5, 11 ]
+  - lineNumber: 19
+    sourceText: 42. A loose list starts here.
+    segments:
+      - text: '42.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 0, 3 ]
+      - text: A loose list starts here.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 4, 29 ]
+  - lineNumber: 21
+    sourceText: '    The second paragraph should align with the first.'
+    segments:
+      - text: The second paragraph should align with the first.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 4, 53 ]
+  - lineNumber: 23
+    sourceText: 43. Another item follows.
+    segments:
+      - text: '43.'
+        textmate: { scope: punctuation.definition.list.begin.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 0, 3 ]
+      - text: Another item follows.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.list.numbered.markdown ] }
+        span: [ 4, 25 ]
+  - lineNumber: 25
+    sourceText: '## Links in [headings](#ordered-lists)'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: 'Links in '
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 12 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown, entity.name.section.markdown, meta.link.inline.markdown ] }
+        span: [ 12, 13 ]
+      - text: headings
+        textmate: { scope: string.other.link.title.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown, entity.name.section.markdown, meta.link.inline.markdown ] }
+        span: [ 13, 21 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown, entity.name.section.markdown, meta.link.inline.markdown ] }
+        span: [ 21, 22 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown, entity.name.section.markdown, meta.link.inline.markdown ] }
+        span: [ 22, 23 ]
+      - text: '#ordered-lists'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown, entity.name.section.markdown, meta.link.inline.markdown ] }
+        span: [ 23, 37 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown, entity.name.section.markdown, meta.link.inline.markdown ] }
+        span: [ 37, 38 ]
+  - lineNumber: 27
+    sourceText: Compare [ordinary links](#ordered-lists) in [running text](#code-blocks) with **a [bold link](#ordered-lists)** and [**bold link text**](#code-blocks). Hover the links and tab through them.
+    segments:
+      - text: 'Compare '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 8 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 8, 9 ]
+      - text: ordinary links
+        textmate: { scope: string.other.link.title.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 9, 23 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 23, 24 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 24, 25 ]
+      - text: '#ordered-lists'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 25, 39 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 39, 40 ]
+      - text: ' in '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 40, 44 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 44, 45 ]
+      - text: running text
+        textmate: { scope: string.other.link.title.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 45, 57 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 57, 58 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 58, 59 ]
+      - text: '#code-blocks'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 59, 71 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 71, 72 ]
+      - text: ' with '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 72, 78 ]
+      - text: '**'
+        textmate: { scope: punctuation.definition.bold.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown ] }
+        span: [ 78, 80 ]
+      - text: 'a '
+        textmate: { scope: markup.bold.markdown, rest: [ text.html.markdown, meta.paragraph.markdown ] }
+        span: [ 80, 82 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 82, 83 ]
+      - text: bold link
+        textmate: { scope: string.other.link.title.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 83, 92 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 92, 93 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 93, 94 ]
+      - text: '#ordered-lists'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 94, 108 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 108, 109 ]
+      - text: '**'
+        textmate: { scope: punctuation.definition.bold.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.bold.markdown ] }
+        span: [ 109, 111 ]
+      - text: ' and '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 111, 116 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 116, 117 ]
+      - text: '**'
+        textmate: { scope: punctuation.definition.bold.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown, string.other.link.title.markdown, markup.bold.markdown ] }
+        span: [ 117, 119 ]
+      - text: bold link text
+        textmate: { scope: markup.bold.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown, string.other.link.title.markdown ] }
+        span: [ 119, 133 ]
+      - text: '**'
+        textmate: { scope: punctuation.definition.bold.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown, string.other.link.title.markdown, markup.bold.markdown ] }
+        span: [ 133, 135 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 135, 136 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 136, 137 ]
+      - text: '#code-blocks'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 137, 149 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 149, 150 ]
+      - text: . Hover the links and tab through them.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 150, 189 ]
+  - lineNumber: 29
+    sourceText: '> Compare **a [link inside bold text](#code-blocks)** with an [ordinary link](#ordered-lists).'
+    segments:
+      - text: '>'
+        textmate: { scope: punctuation.definition.quote.begin.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
+        span: [ 0, 1 ]
+      - text: 'Compare '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
+        span: [ 2, 10 ]
+      - text: '**'
+        textmate: { scope: punctuation.definition.bold.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown ] }
+        span: [ 10, 12 ]
+      - text: 'a '
+        textmate: { scope: markup.bold.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown ] }
+        span: [ 12, 14 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 14, 15 ]
+      - text: link inside bold text
+        textmate: { scope: string.other.link.title.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 15, 36 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 36, 37 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 37, 38 ]
+      - text: '#code-blocks'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 38, 50 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown, meta.link.inline.markdown ] }
+        span: [ 50, 51 ]
+      - text: '**'
+        textmate: { scope: punctuation.definition.bold.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, markup.bold.markdown ] }
+        span: [ 51, 53 ]
+      - text: ' with an '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
+        span: [ 53, 62 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.link.title.begin.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 62, 63 ]
+      - text: ordinary link
+        textmate: { scope: string.other.link.title.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 63, 76 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.link.title.end.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 76, 77 ]
+      - text: (
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 77, 78 ]
+      - text: '#ordered-lists'
+        textmate: { scope: markup.underline.link.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 78, 92 ]
+      - text: )
+        textmate: { scope: punctuation.definition.metadata.markdown, rest: [ text.html.markdown, markup.quote.markdown, meta.paragraph.markdown, meta.link.inline.markdown ] }
+        span: [ 92, 93 ]
+      - text: .
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown, markup.quote.markdown ] }
+        span: [ 93, 94 ]
+  - lineNumber: 31
+    sourceText: '## Code blocks'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Code blocks
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 14 ]
+  - lineNumber: 33
+    sourceText: Hover each block or tab to its copy button. The first line should stay readable. With wrapping off, scroll the second diff to the right edge. Both row backgrounds should still fill the code area.
+    segments:
+      - text: Hover each block or tab to its copy button. The first line should stay readable. With wrapping off, scroll the second diff to the right edge. Both row backgrounds should still fill the code area.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 195 ]
+  - lineNumber: 35
+    sourceText: '```diff'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: diff
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 7 ]
+  - lineNumber: 36
+    sourceText: '- old'
+    segments:
+      - text: '-'
+        textmate: { scope: punctuation.definition.deleted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff, markup.deleted.diff ] }
+        span: [ 0, 1 ]
+      - text: ' old'
+        textmate: { scope: markup.deleted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff ] }
+        span: [ 1, 5 ]
+  - lineNumber: 37
+    sourceText: + new
+    segments:
+      - text: +
+        textmate: { scope: punctuation.definition.inserted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff, markup.inserted.diff ] }
+        span: [ 0, 1 ]
+      - text: ' new'
+        textmate: { scope: markup.inserted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff ] }
+        span: [ 1, 5 ]
+  - lineNumber: 38
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 40
+    sourceText: '```diff'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: diff
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 7 ]
+  - lineNumber: 41
+    sourceText: '- Use the default settings.'
+    segments:
+      - text: '-'
+        textmate: { scope: punctuation.definition.deleted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff, markup.deleted.diff ] }
+        span: [ 0, 1 ]
+      - text: ' Use the default settings.'
+        textmate: { scope: markup.deleted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff ] }
+        span: [ 1, 27 ]
+  - lineNumber: 42
+    sourceText: + Use a narrower preview pane and scroll to the end of this longer line to check that the green background reaches the last word.
+    segments:
+      - text: +
+        textmate: { scope: punctuation.definition.inserted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff, markup.inserted.diff ] }
+        span: [ 0, 1 ]
+      - text: ' Use a narrower preview pane and scroll to the end of this longer line to check that the green background reaches the last word.'
+        textmate: { scope: markup.inserted.diff, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.diff ] }
+        span: [ 1, 129 ]
+  - lineNumber: 43
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 45
+    sourceText: '```js'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: js
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 5 ]
+  - lineNumber: 46
+    sourceText: const description = "This first line should stay readable when the copy button is visible, even in a narrow pane.";
+    segments:
+      - text: const
+        textmate: { scope: storage.type.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript, meta.var.expr.js ] }
+        span: [ 0, 5 ]
+      - text: description
+        textmate: { scope: variable.other.constant.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript, meta.var.expr.js, meta.var-single-variable.expr.js, meta.definition.variable.js ] }
+        span: [ 6, 17 ]
+      - text: =
+        textmate: { scope: keyword.operator.assignment.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript, meta.var.expr.js ] }
+        span: [ 18, 19 ]
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.begin.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript, meta.var.expr.js, string.quoted.double.js ] }
+        span: [ 20, 21 ]
+      - text: This first line should stay readable when the copy button is visible, even in a narrow pane.
+        textmate: { scope: string.quoted.double.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript, meta.var.expr.js ] }
+        span: [ 21, 113 ]
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.end.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript, meta.var.expr.js, string.quoted.double.js ] }
+        span: [ 113, 114 ]
+      - text: ;
+        textmate: { scope: punctuation.terminator.statement.js, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.javascript ] }
+        span: [ 114, 115 ]
+  - lineNumber: 47
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 49
+    sourceText: '## Table gutters'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Table gutters
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 16 ]
+  - lineNumber: 51
+    sourceText: The paragraph and table should keep their width or grow as the pane widens. Only the table should scroll when its contents need more space.
+    segments:
+      - text: The paragraph and table should keep their width or grow as the pane widens. Only the table should scroll when its contents need more space.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 139 ]
+  - lineNumber: 53
+    sourceText: '| Environment | Build artifact | Status |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Environment
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 13 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 15 ]
+      - text: Build artifact
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 16, 30 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 31, 32 ]
+      - text: Status
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 33, 39 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 40, 41 ]
+  - lineNumber: 54
+    sourceText: '| --- | --- | --- |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 2, 5 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 6, 7 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 8, 11 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 12, 13 ]
+      - text: ---
+        textmate: { scope: punctuation.separator.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 14, 17 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 18, 19 ]
+  - lineNumber: 55
+    sourceText: '| Staging | `preview-service-europe-west-staging-linux-x86_64.tar.gz` | Ready |'
+    segments:
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 0, 1 ]
+      - text: Staging
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 2, 9 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 10, 11 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 12, 13 ]
+      - text: preview-service-europe-west-staging-linux-x86_64.tar.gz
+        textmate: { scope: markup.inline.raw.string.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 13, 68 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, markup.table.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 68, 69 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 70, 71 ]
+      - text: Ready
+        textmate: { scope: markup.table.markdown, rest: [ text.html.markdown ] }
+        span: [ 72, 77 ]
+      - text: '|'
+        textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
+        span: [ 78, 79 ]

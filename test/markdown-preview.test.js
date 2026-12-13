@@ -39,9 +39,12 @@ class Element {
     }
 
     matches(selector) {
-        return selector
-            .split(', ')
-            .some((part) => part === this.tag || (part.startsWith('.') && this.classList.contains(part.slice(1))));
+        return selector.split(', ').some((part) => {
+            if (part.startsWith('code > ')) {
+                return this.parentElement?.tag === 'code' && this.matches(part.slice('code > '.length));
+            }
+            return part === this.tag || (part.startsWith('.') && this.classList.contains(part.slice(1)));
+        });
     }
 
     closest(selector) {
@@ -90,6 +93,10 @@ class Element {
         return siblings[siblings.indexOf(this) + 1] ?? null;
     }
 
+    get firstChild() {
+        return this.children[0] ?? null;
+    }
+
     getBoundingClientRect() {
         return this.rect;
     }
@@ -129,6 +136,14 @@ function previewFixture(readyState = 'complete') {
             },
             createElement: (tag) => new Element(tag),
             querySelectorAll: (selector) => {
+                if (selector === '.rlm-preview pre > code:has(> .hljs-addition, > .hljs-deletion)') {
+                    return descendants(preview).filter(
+                        (node) =>
+                            node.tag === 'code' &&
+                            node.parentElement.tag === 'pre' &&
+                            node.children.some((child) => child.matches('.hljs-addition, .hljs-deletion')),
+                    );
+                }
                 assert.equal(selector, '.rlm-preview table:not(.frontmatter)');
                 return descendants(preview).filter(
                     (node) => node.tag === 'table' && !node.classList.contains('frontmatter'),
@@ -159,6 +174,41 @@ function previewFixture(readyState = 'complete') {
     };
     return { body, preview, observed, callbacks, start: () => runInNewContext(script, context) };
 }
+
+test('shares the diff width without replacing code, losing whitespace or wrapping twice on refresh', () => {
+    const { preview, start, callbacks } = previewFixture();
+    const pre = new Element('pre');
+    const code = new Element('code');
+    const button = new Element('button', 'code-block-copy-button');
+    const deletion = new Element('span', 'hljs-deletion');
+    const newline = new Element('#text');
+    newline.textContent = '\n';
+    const addition = new Element('span', 'hljs-addition');
+    const plain = new Element('code');
+    const keyword = new Element('span', 'hljs-keyword');
+    plain.append(keyword);
+    for (const node of [deletion, newline, addition]) code.append(node);
+    pre.append(code);
+    pre.append(button);
+    preview.append(pre);
+    const other = new Element('pre');
+    other.append(plain);
+    preview.append(other);
+    start();
+
+    const lines = code.firstChild;
+    assert.equal(lines.className, 'rlm-diff-lines');
+    const added = new Element('code');
+    added.append(new Element('span', 'hljs-addition'));
+    other.append(added);
+    callbacks.mutation([{ type: 'childList', target: other, addedNodes: [added], removedNodes: [] }]);
+    callbacks.frames.shift()();
+    assert.deepEqual(pre.children, [code, button]);
+    assert.deepEqual(code.children, [lines]);
+    assert.deepEqual(lines.children, [deletion, newline, addition]);
+    assert.deepEqual(plain.children, [keyword]);
+    assert.equal(added.firstChild.className, 'rlm-diff-lines');
+});
 
 test('wraps ordinary raw tables and keeps native frontmatter and outside tables in place', () => {
     const { body, preview, start } = previewFixture();

@@ -1,6 +1,7 @@
 """Palette -- central seed values derived from accent_hue + variant parameters."""
 
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Self
 
 from theme_gen.core.tcol import TCol
@@ -30,7 +31,7 @@ _DARK_BG_CHROMA = 0.018
 # when large contiguous surface areas filled the viewport.)
 _LIGHT_SURFACE_HUE = 85.0
 _LIGHT_SURFACE_CHROMA = 0.002
-_TEXT_CONTRAST_FLOOR = 4.6  # Allow for quantization to 8-bit sRGB.
+TEXT_CONTRAST_FLOOR = 4.6  # Allow for quantization to 8-bit sRGB.
 _STATUS_HOVER_CONTRAST_FLOOR = 6.0
 _STATUS_HOVER_CONTRAST_MULTIPLIER = 1.15
 
@@ -136,22 +137,25 @@ class Palette:
     # Variant flag
     is_dark: bool
 
-    def list_foreground(self, color: TCol) -> TCol:
-        """Adjust a label color for resting, selected, focused, and inactive rows."""
-        surfaces = (
+    @cached_property
+    def _list_surfaces(self) -> tuple[TCol, ...]:
+        return (
             self.panel_bg,
-            self.selection_bg.over(self.panel_bg),
+            self.selected_tab_bg,
             self.list_focus_bg.over(self.panel_bg),
             self.inactive_list_bg.over(self.panel_bg),
             self.selection_bg.over(self.surface_elevated),
         )
-        return color.with_min_contrast(surfaces, _TEXT_CONTRAST_FLOOR)
 
-    @property
+    def list_foreground(self, color: TCol) -> TCol:
+        """Adjust a label color for resting, selected, focused, and inactive rows."""
+        return color.with_min_contrast(self._list_surfaces, TEXT_CONTRAST_FLOOR)
+
+    @cached_property
     def selected_tab_bg(self) -> TCol:
         return self.selection_bg.over(self.panel_bg)
 
-    @property
+    @cached_property
     def match_fg(self) -> TCol:
         return self.list_foreground(self.accent)
 
@@ -160,21 +164,21 @@ class Palette:
         """Return the resting and hover fills for primary buttons."""
         if not self.is_dark:
             return self.accent, self.accent_hover
-        resting = self.accent.mix(self.background, 0.22).with_min_contrast(self.fg_on_accent, _TEXT_CONTRAST_FLOOR)
+        resting = self.accent.mix(self.background, 0.22).with_min_contrast(self.fg_on_accent, TEXT_CONTRAST_FLOOR)
         hover = self.accent.mix(self.background, 0.15)
         return resting, hover
 
-    @property
+    @cached_property
     def secondary_button_border(self) -> TCol:
         """Keep the secondary button outline visible on panels and popovers."""
         surfaces = (self.panel_bg, self.surface_elevated, self.btn_secondary_bg, self.border_subtle)
         return self.border.with_min_contrast(surfaces, 3.1)
 
-    @property
+    @cached_property
     def status_hover_bg(self) -> TCol:
         return self.hover_bg.over(self.surface_sunken)
 
-    @property
+    @cached_property
     def status_active_bg(self) -> TCol:
         return self.selection_bg.over(self.surface_sunken)
 
@@ -182,24 +186,24 @@ class Palette:
     def status_prominent_bg(self) -> TCol:
         return self.drop_bg.over(self.surface_sunken)
 
-    @property
+    @cached_property
     def popup_separator(self) -> TCol:
         """Keep menu and picker dividers visible on the elevated popup surface."""
         if self.is_dark:
             return self.border_subtle.with_min_contrast(self.surface_elevated, 1.35)
         return self.border_subtle
 
-    @property
+    @cached_property
     def validation_error_fg(self) -> TCol:
-        return self.error.with_min_contrast(self.error_bg, _TEXT_CONTRAST_FLOOR)
+        return self.error.with_min_contrast(self.error_bg, TEXT_CONTRAST_FLOOR)
 
     @property
     def validation_warning_fg(self) -> TCol:
-        return self.warning.with_min_contrast(self.warn_bg, _TEXT_CONTRAST_FLOOR)
+        return self.warning.with_min_contrast(self.warn_bg, TEXT_CONTRAST_FLOOR)
 
     @property
     def validation_info_fg(self) -> TCol:
-        return self.accent.with_min_contrast(self.info_bg, _TEXT_CONTRAST_FLOOR)
+        return self.accent.with_min_contrast(self.info_bg, TEXT_CONTRAST_FLOOR)
 
     @property
     def status_error_hover_bg(self) -> TCol:
@@ -234,9 +238,7 @@ class Palette:
           L=0.56  muted text (descriptions, inactive tabs, line numbers)
           L=0.72  disabled text (placeholders, ghost text)
 
-        The off-white at L=0.995 with a 0.002 chroma at hue 85 is a barely-perceptible
-        warm tint. It hides the "blue-screen glow" of pure white #FFFFFF without
-        reading as colored at any reasonable viewing distance.
+        The warm tint at L=0.995 and chroma 0.002 softens the glare of pure white without visibly coloring the editor.
         """
         accent_base = TCol.from_oklch(0.50, _CHROMA_VIVID, accent_hue)
         secondary_base = TCol.from_oklch(0.50, _CHROMA_VIVID, accent_hue + _SECONDARY_HUE_OFFSET)
@@ -254,15 +256,15 @@ class Palette:
         # Foregrounds -- darker than before for better contrast (Rider uses #000000)
         fg = TCol.from_oklch(_FG_LIGHTNESS_LIGHT, 0.0, 0.0)
 
-        accent = accent_base.shade(600).with_min_contrast(panel, 4.6)
-        secondary = secondary_base.shade(600).with_min_contrast(panel, 4.6)
+        accent = accent_base.shade(600).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
+        secondary = secondary_base.shade(600).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
         error_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_ERROR)
         warning_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_WARNING)
         success_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_SUCCESS)
-        error = error_base.shade(600).with_min_contrast(panel, 4.6)
-        warning = warning_base.shade(400).with_min_contrast(panel, 4.6)
-        success = success_base.shade(600).with_min_contrast(panel, 4.6)
-        selection = focus = accent.a15
+        error = error_base.shade(600).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
+        warning = warning_base.shade(400).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
+        success = success_base.shade(600).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
+        selection = accent.a15
 
         return cls(
             accent=accent,
@@ -282,7 +284,7 @@ class Palette:
             # (not 4.5) absorbs quantization loss when Brent's OKLCH solution is
             # rounded to 8-bit sRGB -- without the buffer the output misses 4.5:1
             # by ~0.02 on sunken (found by quality review).
-            fg_muted=neutral.shade(600).with_min_contrast(sunken, 4.6),
+            fg_muted=neutral.shade(600).with_min_contrast(sunken, TEXT_CONTRAST_FLOOR),
             fg_disabled=neutral.shade(400),
             fg_icon=fg,
             fg_on_accent=elevated,
@@ -292,8 +294,8 @@ class Palette:
             list_focus_bg=accent.with_alpha(0.10),
             list_drop_bg=accent.a25,
             inactive_list_bg=accent.with_alpha(0.12),
-            debug_exception_fg=error.with_min_contrast(error.a15.over(panel), _TEXT_CONTRAST_FLOOR),
-            debug_state_fg=accent.with_min_contrast(accent.a15.over(panel), _TEXT_CONTRAST_FLOOR),
+            debug_exception_fg=error.with_min_contrast(error.a15.over(panel), TEXT_CONTRAST_FLOOR),
+            debug_state_fg=accent.with_min_contrast(accent.a15.over(panel), TEXT_CONTRAST_FLOOR),
             # Darken the hover accent so white text meets WCAG AA.
             accent_hover=accent_base.shade(700),
             error_bg=error.with_alpha(0.08).over(elevated),
@@ -330,7 +332,7 @@ class Palette:
             status_prominent_hover_bg=accent.with_alpha(0.28).over(sunken),
             welcome_tile_hover=sunken,
             shadow=fg.a05,  # soft drop shadow -- widgets float rather than bordered
-            drop_bg=focus,
+            drop_bg=selection,
             accent_wash=accent.a05,
             hover_bg_opaque=accent.shade(100),
             is_dark=False,
@@ -379,9 +381,9 @@ class Palette:
         error_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_ERROR)
         warning_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_WARNING)
         success_base = TCol.from_oklch(0.50, _CHROMA_VIVID, _HUE_SUCCESS)
-        error = error_base.shade(400).with_min_contrast(panel, 4.6)
-        warning = warning_base.shade(400).with_min_contrast(panel, 4.6)
-        success = success_base.shade(400).with_min_contrast(panel, 4.6)
+        error = error_base.shade(400).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
+        warning = warning_base.shade(400).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
+        success = success_base.shade(400).with_min_contrast(panel, TEXT_CONTRAST_FLOOR)
         selection = accent.with_alpha(0.22)
         focus = accent.a25
 
@@ -401,7 +403,7 @@ class Palette:
             border_subtle=border_sub,
             # fg_muted targets sunken (deepest chrome) for WCAG AA. Floor 4.6
             # absorbs sRGB quantization loss; see light variant.
-            fg_muted=neutral.shade(400).with_min_contrast(sunken, 4.6),
+            fg_muted=neutral.shade(400).with_min_contrast(sunken, TEXT_CONTRAST_FLOOR),
             fg_disabled=neutral.shade(600),
             fg_icon=fg,
             fg_on_accent=editor_bg,
@@ -411,8 +413,8 @@ class Palette:
             list_focus_bg=focus,
             list_drop_bg=accent.with_alpha(0.35),
             inactive_list_bg=accent.with_alpha(0.14),
-            debug_exception_fg=error.with_min_contrast(error.a15.over(panel), _TEXT_CONTRAST_FLOOR),
-            debug_state_fg=accent.with_min_contrast(accent.a15.over(panel), _TEXT_CONTRAST_FLOOR),
+            debug_exception_fg=error.with_min_contrast(error.a15.over(panel), TEXT_CONTRAST_FLOOR),
+            debug_state_fg=accent.with_min_contrast(accent.a15.over(panel), TEXT_CONTRAST_FLOOR),
             accent_hover=accent_base.shade(300),
             error_bg=error.with_alpha(0.10).over(elevated),
             error_border=error.a50,

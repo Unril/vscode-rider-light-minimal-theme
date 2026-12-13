@@ -19,13 +19,8 @@ _MIN_SEMANTIC_COUNT = 55
 
 
 @pytest.fixture
-def theme() -> Theme:
-    return Theme.create()
-
-
-@pytest.fixture
-def syntax(theme: Theme) -> SyntaxPalette:
-    return theme.syntax
+def syntax(light_theme: Theme) -> SyntaxPalette:
+    return light_theme.syntax
 
 
 # ── TokenColorRule ──
@@ -111,11 +106,10 @@ class TestSemanticTokenStyle:
 
 
 class TestBaseLanguage:
-    def test_default_semantic_overrides_empty(self) -> None:
+    def test_default_semantic_overrides_empty(self, light_theme: Theme) -> None:
         # BaseSyntax inherits the default empty semantic_token_overrides from BaseLanguage
         lang = BaseSyntax()
-        theme = Theme.create()
-        assert lang.semantic_token_overrides(theme) == {}  # exact empty dict check intentional
+        assert lang.semantic_token_overrides(light_theme) == {}  # exact empty dict check intentional
 
     def test_is_abstract(self) -> None:
         with pytest.raises(TypeError):
@@ -129,31 +123,31 @@ class TestBaseSyntax:
     def test_id(self) -> None:
         assert BaseSyntax().id == "base"
 
-    def test_returns_list_of_token_color_rules(self, theme: Theme) -> None:
-        rules = BaseSyntax().textmate_rules(theme)
+    def test_returns_list_of_token_color_rules(self, light_theme: Theme) -> None:
+        rules = BaseSyntax().textmate_rules(light_theme)
         assert isinstance(rules, list)
         assert all(isinstance(r, TokenColorRule) for r in rules)
 
-    def test_rule_count_at_least_50(self, theme: Theme) -> None:
-        rules = BaseSyntax().textmate_rules(theme)
+    def test_rule_count_at_least_50(self, light_theme: Theme) -> None:
+        rules = BaseSyntax().textmate_rules(light_theme)
         assert len(rules) >= _MIN_BASE_RULES
 
-    def test_first_rule_styles_comments(self, theme: Theme) -> None:
-        rules = BaseSyntax().textmate_rules(theme)
+    def test_first_rule_styles_comments(self, light_theme: Theme) -> None:
+        rules = BaseSyntax().textmate_rules(light_theme)
         assert rules[0].name == "Comments"
-        assert rules[0].color == theme.syntax.comment
+        assert rules[0].color == light_theme.syntax.comment
 
-    def test_last_rule_is_cross_lang(self, theme: Theme) -> None:
-        rules = BaseSyntax().textmate_rules(theme)
+    def test_last_rule_is_cross_lang(self, light_theme: Theme) -> None:
+        rules = BaseSyntax().textmate_rules(light_theme)
         assert rules[-1].name == "Go/C#/Groovy/Java storage types"
 
-    def test_all_rules_have_names(self, theme: Theme) -> None:
-        rules = BaseSyntax().textmate_rules(theme)
+    def test_all_rules_have_names(self, light_theme: Theme) -> None:
+        rules = BaseSyntax().textmate_rules(light_theme)
         for r in rules:
             assert r.name, f"Rule missing name: {r}"
 
-    def test_all_rules_serialize(self, theme: Theme) -> None:
-        rules = BaseSyntax().textmate_rules(theme)
+    def test_all_rules_serialize(self, light_theme: Theme) -> None:
+        rules = BaseSyntax().textmate_rules(light_theme)
         for r in rules:
             d = r.to_dict()
             assert "name" in d
@@ -162,7 +156,6 @@ class TestBaseSyntax:
 
     def test_inherits_base_language(self) -> None:
         assert isinstance(BaseSyntax(), BaseLanguage)
-        assert BaseSyntax().semantic_token_overrides(Theme.create()) == {}
 
 
 # ── GlobalSemanticTokens ──
@@ -182,19 +175,36 @@ class TestGlobalSemanticTokens:
         for key, val in tokens.items():
             assert isinstance(val, (TCol, SemanticTokenStyle)), f"{key}: {type(val)}"
 
-    def test_standard_types_present(self, syntax: SyntaxPalette) -> None:
-        tokens = GlobalSemanticTokens(syntax).build()
-        for key in [
-            "function",
+    @pytest.mark.parametrize(
+        "token_type",
+        [
+            "namespace",
             "class",
-            "variable",
+            "enum",
+            "interface",
+            "struct",
+            "typeParameter",
+            "type",
             "parameter",
-            "keyword",
-            "string",
-            "number",
+            "variable",
+            "property",
+            "enumMember",
+            "decorator",
+            "event",
+            "function",
+            "method",
+            "macro",
+            "label",
             "comment",
-        ]:
-            assert key in tokens, f"Missing standard type: {key}"
+            "string",
+            "keyword",
+            "number",
+            "regexp",
+            "operator",
+        ],
+    )
+    def test_standard_types_present(self, syntax: SyntaxPalette, token_type: str) -> None:
+        assert token_type in GlobalSemanticTokens(syntax).build()
 
     def test_comment_has_italic_style(self, syntax: SyntaxPalette) -> None:
         tokens = GlobalSemanticTokens(syntax).build()
@@ -205,6 +215,9 @@ class TestGlobalSemanticTokens:
     def test_function_maps_to_syntax_function(self, syntax: SyntaxPalette) -> None:
         tokens = GlobalSemanticTokens(syntax).build()
         assert tokens["function"] == syntax.function
+
+    def test_macro_declarations_use_the_keyword_color(self, syntax: SyntaxPalette) -> None:
+        assert GlobalSemanticTokens(syntax).build()["macro.declaration"] == syntax.keyword
 
     def test_no_language_scoped_selectors(self, syntax: SyntaxPalette) -> None:
         tokens = GlobalSemanticTokens(syntax).build()

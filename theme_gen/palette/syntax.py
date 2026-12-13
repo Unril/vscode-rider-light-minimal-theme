@@ -29,7 +29,7 @@ Contrast floors:
 
 import math
 from dataclasses import dataclass
-from typing import Self
+from typing import NamedTuple, Self
 
 from theme_gen.core.hue_series import hue_series
 from theme_gen.core.tcol import TCol
@@ -37,37 +37,27 @@ from theme_gen.core.tcol import TCol
 # Bracket pairs, SCM graph, and markdown headings all share this count.
 _HUE_SERIES_COUNT = 6
 
-# CIELab L* targets per lightness tier (light variant).
-# These produce consistent visual weight across all hues (10-point steps).
-_LAB_BRIGHT = 54.0  # string, metadata, number, field, comment
-_LAB_MID = 44.0  # function, keyword, control, escape, enum_member
-_LAB_DARK = 34.0  # type, namespace, function_decl, punct -- structural anchors
-_LAB_IDENT = 28.0  # param -- dark base text; identifiers sit below colored roles
-_LAB_ANCHOR = 24.0  # field_const -- deepest anchor, constants are visually fixed
 
-# CIELab L* targets for dark variant.
-# Calibrated to produce clear visual hierarchy on dark backgrounds.
-# The bright and mid tiers are two Lab L* units apart.
-_DARK_LAB_BRIGHT = 60.0
-_DARK_LAB_MID = 62.0
-_DARK_LAB_DARK = 70.0
-# Keep parameters and constants distinct while limiting their contrast on the dark editor background.
-_DARK_LAB_IDENT = 72.0
-_DARK_LAB_ANCHOR = 74.0
+class _LightnessTier(NamedTuple):
+    """Paired CIELab L* targets.
+
+    Different roles can share one target in just one variant.
+    """
+
+    light: float
+    dark: float
+
+
+_LAB_BRIGHT = _LightnessTier(light=54.0, dark=60.0)
+_LAB_MID = _LightnessTier(light=44.0, dark=62.0)
+_LAB_DARK = _LightnessTier(light=34.0, dark=70.0)
+_LAB_IDENT = _LightnessTier(light=28.0, dark=72.0)
+_LAB_ANCHOR = _LightnessTier(light=24.0, dark=74.0)
 
 # Chroma reduction for dark variant (Hunt effect: colors appear more
 # saturated at lower luminance levels, so we reduce chroma to match
 # the perceived saturation of the light theme).
 _DARK_CHROMA_SCALE = 0.85
-
-# Mapping from light tier -> dark tier for substitution
-_LIGHT_TO_DARK_LAB: dict[float, float] = {
-    _LAB_BRIGHT: _DARK_LAB_BRIGHT,
-    _LAB_MID: _DARK_LAB_MID,
-    _LAB_DARK: _DARK_LAB_DARK,
-    _LAB_IDENT: _DARK_LAB_IDENT,
-    _LAB_ANCHOR: _DARK_LAB_ANCHOR,
-}
 
 # Chroma bands (scaled by chroma_scale)
 _C_ZERO = 0.00
@@ -90,7 +80,7 @@ _CI_TYPE = 6  # 310° purple
 _CI_NUMBER = 7  # 355° magenta
 
 # (cluster_index, lab_l_target, chroma_band, guard_contrast) per role
-_SPECS: dict[str, tuple[int, float, float, bool]] = {
+_SPECS: dict[str, tuple[int, _LightnessTier, float, bool]] = {
     # String cluster: muted brown; deprecated shares hue + strikethrough style
     "string": (_CI_STRING, _LAB_BRIGHT, _C_STRING, True),
     "deprecated": (_CI_STRING, _LAB_BRIGHT, _C_STRING, True),
@@ -189,9 +179,8 @@ class SyntaxPalette:
         highlight_floor = editor_contrast_floor(is_dark=is_dark)
 
         def _make(role: str) -> TCol:
-            cluster_idx, lab_l_target, c_band, guard_contrast = _SPECS[role]
-            if is_dark:
-                lab_l_target = _LIGHT_TO_DARK_LAB[lab_l_target]
+            cluster_idx, tier, c_band, guard_contrast = _SPECS[role]
+            lab_l_target = tier.dark if is_dark else tier.light
             hue = hues[cluster_idx]
             chrom = c_band * chroma_scale
             if is_dark:

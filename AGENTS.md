@@ -11,7 +11,7 @@ Published to the VS Code Marketplace and Open VSX as `NikolaiFedorov.vscode-ride
 ### Goals
 
 - Consistent syntax colors across every supported language -- a class is always purple, a function always green, regardless of language
-- WCAG AA contrast (4.5:1 minimum) for all syntax colors on the background
+- Keep syntax contrast at the WCAG AA minimum of 4.5∶1 or higher, including on selections and stacked Peek highlights. The dark theme also caps syntax and bracket contrast at 8.6∶1 on the editor background, with explicit plain-text exceptions in [test_theme.py](theme_gen/tests/test_theme.py).
 - Dedicated semantic highlighting scopes for Kotlin LSP, Roslyn (C#), and basedpyright
 - Full UI coverage (editor, terminal, debug, testing, VCS, and more), plus a 16-color ANSI palette at perceptually uniform lightness
 - Themed markdown preview (colored headings, highlighted code blocks, styled tables, lists, blockquotes)
@@ -33,7 +33,7 @@ Published to the VS Code Marketplace and Open VSX as `NikolaiFedorov.vscode-ride
 
 ### Extension
 
-- `src/extension.js` adds the `.rlm-preview` wrapper and a `.rlm-table-scroll` container for each Markdown-rendered table while `rider-light-minimal.markdownPreview.enabled` is true. `src/markdown-preview.js` wraps raw HTML tables in the webview and adds a scroll cue and focus stop to overflowing tables. Changes must preserve the table element and its source-line metadata, a single preview wrapper during recursive rendering, and the original output when the setting is off.
+- `src/extension.js` adds the `.rlm-preview` wrapper and a `.rlm-table-scroll` container for each Markdown-rendered table while `rider-light-minimal.markdownPreview.enabled` is true. `src/markdown-preview.js` wraps raw HTML tables in the webview and adds a scroll cue and focus stop to overflowing tables. It also groups highlighted diff lines inside `code` so they share a width while the native copy button stays in place. Changes must preserve source-line metadata, table and code elements, a single preview wrapper during recursive rendering, and the original output when the setting is off.
 - Activation: empty `activationEvents` plus `extensionDependencies: ["vscode.markdown-language-features"]`. Together they are the 0.3.2 fix for a `.vsix` install missing the plugin, so keep both and do not add `onLanguage:markdown`, the setting that fix removed. The extension needs no activation event of its own because VS Code's markdown extension activates every extension that contributes `markdown.markdownItPlugins` and calls its `extendMarkdownIt`. `test_extension_contract.py` pins both halves.
 - `.vscodeignore` is an allowlist (`**`, then `!` patterns): a new file the extension needs ships only once a `!` pattern re-includes it.
 
@@ -56,23 +56,24 @@ Published to the VS Code Marketplace and Open VSX as `NikolaiFedorov.vscode-ride
 
 ### CI and release
 
-- `.github/workflows/ci.yml` runs `just package` (every check, regeneration, and `vsce package`) on pushes and pull requests, then `git diff --exit-code`, so generated files that were not regenerated fail the build. It runs on `ubuntu-slim`, whose jobs are cut off at 15 minutes.
-- `.github/workflows/publish.yml` runs when `package.json` changes on `master`. If the tag `v{version}` does not exist, it runs `just package`, publishes to Open VSX through trusted publishing and to the VS Code Marketplace through `azure/login` and `vsce publish --azure-credential`, then creates the tag and GitHub release. Open VSX matches the workflow file name and the `open-vsx` environment name, and the Entra app's federated credential matches the `vs-marketplace` environment name, so renaming any of them breaks publishing. `test_extension_contract.py` checks that `CHANGELOG.md` has a section for the current version, because the release notes come from it.
+- [CI](.github/workflows/ci.yml) runs on pushes to `master` and on pull requests. The `test` job has a 12-minute timeout on `ubuntu-slim`. Both CI and publishing run `just package` with `UV_LOCKED=1`, then `git diff --exit-code` to catch stale generated files or baseline changes.
+- [Publishing](.github/workflows/publish.yml) runs when a push to `master` changes `package.json` or when triggered manually from `master`. An existing `v{version}` tag skips publication. Both registries receive the same VSIX before the workflow creates the tag and GitHub release. Release notes come from the matching `CHANGELOG.md` section checked by `test_extension_contract.py`.
+- Keep the `publish.yml` filename and the `open-vsx` environment name for Open VSX trusted publishing. The Entra app's federated credential for Marketplace publishing depends on the `vs-marketplace` environment name.
 - Every action is pinned to a full commit SHA with its version in a trailing comment. `.github/dependabot.yml` keeps the actions, the `test/` npm packages, and the uv dependencies current.
 - GitHub settings the workflows depend on: the `master` ruleset requires the check named `test` (the CI job id) on pull requests, so renaming that job blocks merges. Repository admins bypass the ruleset, so direct pushes to `master` still work. `v*` tags cannot be deleted or force-moved, and published releases are immutable: fix a bad release with a new version, not by replacing its `.vsix`.
 
 ### Other folders
 
-- `examples/` -- sample sources for screenshots and visual checks, with `*.tokens.yaml` exports beside them
-- [`examples/src/main/markdown/`](examples/src/main/markdown/) contains `generic.md` for edge cases, `preview.md` for an ordinary document, and `generic.html` for quick browser checks.
+- `examples/` contains syntax samples for screenshots and visual checks. The optional [Gradle build](examples/build.gradle.kts) uses JDK 27 and targets JVM 26 for both Kotlin and Java. It runs separately from `just test`.
+- [`examples/src/main/markdown/`](examples/src/main/markdown/) contains `generic.md` for edge cases, `preview.md` for an ordinary document, `layout.md` for narrow-pane and code block checks, and `generic.html` for quick browser checks.
 - `img/` -- screenshots and the extension icon
-- `references/` -- local reference for VS Code theme colors, syntax scopes, and Markdown extension points
+- `references/` contains the [VS Code theme reference](references/vscode-theme-docs.md) and [ColorAide reference](references/coloraide-docs.md).
 - `scripts_old/` -- legacy scripts that predate `theme_gen/`; gitignored and not part of the build. Do not edit, run, or add to them
-- `work/` -- gitignored scratch space; throwaway scripts go in `work/scripts/`
+- `work/` is gitignored. Put throwaway scripts in `work/scripts/` and completed reviews with their evidence in dated folders under `work/archive/`. Update the archive index and relative links when moving reports.
 
 ## Workflows
 
-Run from the repo root; `just` lists every recipe.
+Run from the repo root. Use `just` to list recipes and `uv sync` to set up the Python environment.
 
 ```bash
 just gen  # Regenerate themes/*.json and styles/markdown-variables.css
@@ -80,22 +81,36 @@ just test  # Every check -- the gate after any change
 just py-verify  # Python gate only: lint, type-check, tests
 just js-test  # Extension behavior tests only
 just fmt  # Format TOML, Python, and JS
-just update  # Refresh the Python build backend, Python lockfile, and npm tools and lockfile, then run just package
-uv run -m theme_gen.token_query FILE SNIPPET  # Query a .tokens.yaml export (or FILE --scope PATTERN)
+just update  # Refresh the Python build backend, uv lockfile, npm tools and npm lockfile
 ```
 
-Type checking fails only on diagnostics missing from `.basedpyright/baseline.json`. When a run pays off recorded debt, it shrinks the baseline; commit that diff.
+After `just update`, review the dependency changes and run `just package` separately. If basedpyright removes resolved diagnostics from `.basedpyright/baseline.json`, include that diff with the fix.
+
+### Check syntax samples
+
+Use the scopes VS Code actually emits. Editor highlighting comes from TextMate and semantic tokens. Markdown preview code fences use the host highlighter. Keep language recognition in the host and style the resulting spans in `styles/markdown-highlight.css`.
+
+When editing a sample with a matching `*.tokens.yaml`, ask the user at the end to re-export that file from VS Code. Name the exact path. [The export test](theme_gen/tests/test_token_query.py) checks line counts, source text and UTF-16 spans, so even whitespace changes can invalidate an export.
+
+```bash
+uv run -m theme_gen.token_query FILE SNIPPET  # Search source lines in a .tokens.yaml export
+uv run -m theme_gen.token_query FILE --scope PATTERN  # Search the most specific TextMate scope
+just py-test -k test_export_tracks_source_text_and_utf16_spans  # Check all exports
+```
 
 ### Check the Markdown preview locally
 
-1. For a quick CSS check, open [`examples/src/main/markdown/generic.html`](examples/src/main/markdown/generic.html) in a browser and reload it after editing CSS. It loads the repository stylesheets directly and fetches the pinned VS Code base styles over the network. The HTML is a static export of [`generic.md`](examples/src/main/markdown/generic.md). Refresh the export when the sample or rendered markup changes.
+1. For a quick CSS check, open [`generic.html`](examples/src/main/markdown/generic.html) in a browser and reload after edits. It loads local styles and `src/markdown-preview.js` directly. The pinned VS Code base styles and Mermaid renderer need network access. Keep the theme switch and host emulation in the HTML file. The stylesheets in `styles/` target the native preview exclusively. Refresh the mirror when [`generic.md`](examples/src/main/markdown/generic.md) or the rendered markup changes.
 2. To check the live renderer or extension integration, open the workspace root in VS Code and press `F5` to launch the Extension Development Host. Run **Preferences: Color Theme** and pick **Rider Light Minimal** or **Rider Light Minimal Dark**.
-3. Open the built-in Markdown preview for `generic.md` to check wide tables, long code blocks, and nested task lists. Use [`preview.md`](examples/src/main/markdown/preview.md) to check an ordinary document. Use the live preview to verify keyboard scrolling, editor-to-preview scroll sync, and the preview setting toggle.
+3. Open the built-in Markdown preview for `generic.md` to check wide tables, long code blocks, and nested task lists. Use [`layout.md`](examples/src/main/markdown/layout.md) to check numbered lists, links, diffs and the copy button with word wrap on and off.
+4. Use [`preview.md`](examples/src/main/markdown/preview.md) for ordinary prose. Verify keyboard scrolling, editor-to-preview scroll sync and the preview setting toggle in the live preview.
 
 ### Package
 
 ```bash
 just package  # test + gen + vsce package -> vscode-rider-light-minimal-theme-{version}.vsix
+just install  # Build and force-install the VSIX in local VS Code using the code CLI
+just remove   # Uninstall the extension from local VS Code
 ```
 
 `publish.yml` cuts releases. Release steps (version bump, CHANGELOG entry) and the one-time setup per registry (Open VSX: the first upload and the trusted publisher; Marketplace: the Entra app registration) are in [CONTRIBUTING.md](CONTRIBUTING.md#publishing).

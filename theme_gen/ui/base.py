@@ -40,6 +40,10 @@ class BaseSection(UISection):
             "textPreformat.foreground": fg,
             "textPreformat.background": p.panel_bg,
             "textSeparator.foreground": p.text_separator,
+            # The native Mermaid preview uses these for labels, edges and group outlines.
+            "charts.foreground": fg,
+            "chart.line": p.accent,
+            "chart.guide": p.fg_muted,
             # Button
             "button.background": button_bg,
             "button.foreground": p.fg_on_accent,

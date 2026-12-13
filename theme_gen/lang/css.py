@@ -39,7 +39,7 @@ class CssLang(BaseLanguage):
                     "support.type.vendored.property-name",
                     "source.css variable",
                 ],
-                s.keyword,
+                s.field,
             ),
             tcr(
                 "CSS property values",

@@ -34,8 +34,10 @@ class TokenColorRule:
         if self.style is not None:
             settings["fontStyle"] = self.style.value
         scopes = [self.scope] if isinstance(self.scope, str) else list(self.scope)
-        result: dict[str, object] = {"name": self.name, "scope": scopes, "settings": settings}
-        return result
+        # VS Code checks for the literal string "token.info-token" before appending
+        # its default Output colors. A one-element list misses that check.
+        scope = scopes[0] if len(scopes) == 1 and scopes[0].startswith("token.") else scopes
+        return {"name": self.name, "scope": scope, "settings": settings}
 
 
 def tcr(

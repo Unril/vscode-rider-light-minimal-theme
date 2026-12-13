@@ -11,8 +11,7 @@ Active/inactive distinction carried by THREE stacked cues:
   2. Accent top border (2px blue line on active only)
   3. Full-strength fg on active vs fg_muted on inactive
 
-Modified (dirty) indicators replace the accent top with secondary (warm gold)
-on active dirty tabs. Inactive dirty tabs get a half-alpha secondary line.
+Modified tabs use a warm gold line along the top edge. Inactive modified tabs use the same line at half opacity.
 """
 
 from typing import override
@@ -78,8 +77,7 @@ class TabSection(UISection):
             "tab.hoverBackground": p.hover_bg_opaque,
             "tab.hoverForeground": fg,
             "tab.unfocusedHoverBackground": p.panel_bg,
-            # Unfocused -- active at full fg, inactive at fg_muted (same as focused
-            # inactive) so unfocused-inactive tabs stay legible.
+            # Unfocused groups use muted text for both states. Backgrounds distinguish the active tab.
             "tab.unfocusedActiveForeground": p.fg_muted,
             "tab.unfocusedInactiveForeground": p.fg_muted,
             "tab.selectedBackground": p.selected_tab_bg,

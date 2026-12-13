@@ -4,6 +4,20 @@ All notable changes to the "vscode-rider-light-minimal-theme" extension will be 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.5.3] - 2026-12-12
+
+### Fixed
+
+- In SQL files and Markdown `sql` fences, the editor shows data types in purple and variables such as `@id` in teal.
+- Mermaid participants, services and nodes now use teal, including in Markdown and MDX fences. Class diagrams show field names in teal and types in purple.
+- Mermaid diagrams fit the Markdown preview column without an extra gap below them. Chart labels, lines and guides now follow the theme colors.
+- In the Markdown preview, long list numbers stay visible in narrow panes, and widening the pane past 480 px no longer shrinks the text column.
+- Short diff lines keep their background when you scroll horizontally to read longer lines. The copy button stays clear of wrapped and scrolling code.
+- Links in headings and bold links in dark mode have a thin underline. Ordinary links in paragraphs keep their existing appearance.
+- HTML attribute names and CSS property names now use teal. Macro declarations match the color of macro references.
+- Peek References and Call Hierarchy use outlined matches to keep code readable on the current line in both themes.
+- The light theme improves contrast for unexpected brackets and selected log levels and timestamps in the Output panel.
+
 ## [0.5.2] - 2026-12-10
 
 ### Fixed

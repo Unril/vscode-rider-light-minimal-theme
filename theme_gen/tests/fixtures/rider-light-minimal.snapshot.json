@@ -27,6 +27,9 @@
     "textPreformat.foreground": "#161616",
     "textPreformat.background": "#F4F3F2",
     "textSeparator.foreground": "#E4E4E4",
+    "charts.foreground": "#161616",
+    "chart.line": "#3E6BC3",
+    "chart.guide": "#676767",
     "button.background": "#3E6BC3",
     "button.foreground": "#FFFFFF",
     "button.border": "#1616160D",
@@ -217,7 +220,7 @@
     "editorBracketHighlight.foreground4": "#6756A3",
     "editorBracketHighlight.foreground5": "#7F4D93",
     "editorBracketHighlight.foreground6": "#90467A",
-    "editorBracketHighlight.unexpectedBracket.foreground": "#B8494E",
+    "editorBracketHighlight.unexpectedBracket.foreground": "#B04047",
     "editor.stackFrameHighlightBackground": "#F7F0EB",
     "editor.focusedStackFrameHighlightBackground": "#E5F1E8",
     "editorLightBulb.foreground": "#8F6700",
@@ -302,7 +305,8 @@
     "peekViewTitleDescription.foreground": "#676767",
     "peekViewResult.fileForeground": "#161616",
     "peekViewResult.lineForeground": "#676767",
-    "peekViewEditor.matchHighlightBackground": "#A35C2440",
+    "peekViewEditor.matchHighlightBackground": "#FEFDFCBF",
+    "peekViewEditor.matchHighlightBorder": "#A35C2499",
     "peekViewResult.matchHighlightBackground": "#A35C2440",
     "notifications.background": "#FFFFFF",
     "notifications.foreground": "#161616",
@@ -809,6 +813,8 @@
       "scope": [
         "entity.name.type",
         "entity.name.class",
+        "storage.type.mermaid",
+        "storage.type.sql",
         "support.class",
         "support.type",
         "entity.other.inherited-class",
@@ -884,8 +890,30 @@
       }
     },
     {
+      "name": "SQL variables",
+      "scope": [
+        "source.sql text.variable",
+        "meta.embedded.block.sql text.variable"
+      ],
+      "settings": {
+        "foreground": "#007089"
+      }
+    },
+    {
+      "name": "Mermaid identifiers",
+      "scope": [
+        "source.mermaid variable",
+        "meta.embedded.block.mermaid variable",
+        "meta.embedded.mermaid variable"
+      ],
+      "settings": {
+        "foreground": "#007089"
+      }
+    },
+    {
       "name": "Properties, fields",
       "scope": [
+        "entity.name.variable.field.mermaid",
         "variable.other.property",
         "variable.other.object.property",
         "variable.other.member",
@@ -1016,7 +1044,7 @@
         "entity.other.attribute-name"
       ],
       "settings": {
-        "foreground": "#4C711B"
+        "foreground": "#007089"
       }
     },
     {
@@ -1812,7 +1840,7 @@
         "source.css variable"
       ],
       "settings": {
-        "foreground": "#2F5CDB"
+        "foreground": "#007089"
       }
     },
     {
@@ -2298,38 +2326,75 @@
     },
     {
       "name": "Info token",
+      "scope": "token.info-token",
+      "settings": {
+        "foreground": "#325EB4"
+      }
+    },
+    {
+      "name": "Log info",
       "scope": [
-        "token.info-token"
+        "text.log log.info"
       ],
       "settings": {
-        "foreground": "#3E6BC3"
+        "foreground": "#325EB4"
       }
     },
     {
       "name": "Warn token",
+      "scope": "token.warn-token",
+      "settings": {
+        "foreground": "#954F13"
+      }
+    },
+    {
+      "name": "Log warning",
       "scope": [
-        "token.warn-token"
+        "text.log log.warning"
       ],
       "settings": {
-        "foreground": "#A35C24"
+        "foreground": "#954F13"
       }
     },
     {
       "name": "Error token",
+      "scope": "token.error-token",
+      "settings": {
+        "foreground": "#AA3B42"
+      }
+    },
+    {
+      "name": "Log error",
       "scope": [
-        "token.error-token"
+        "text.log log.error"
       ],
       "settings": {
-        "foreground": "#B8494E"
+        "foreground": "#AA3B42"
       }
     },
     {
       "name": "Debug token",
+      "scope": "token.debug-token",
+      "settings": {
+        "foreground": "#616161"
+      }
+    },
+    {
+      "name": "Log debug",
       "scope": [
-        "token.debug-token"
+        "text.log log.debug"
       ],
       "settings": {
-        "foreground": "#676767"
+        "foreground": "#616161"
+      }
+    },
+    {
+      "name": "Log timestamp",
+      "scope": [
+        "text.log log.date"
+      ],
+      "settings": {
+        "foreground": "#486B14"
       }
     },
     {
@@ -2419,7 +2484,7 @@
     "punctuation": "#505050",
     "label": "#161616",
     "macro": "#2F5CDB",
-    "macro.declaration": "#005A4A",
+    "macro.declaration": "#2F5CDB",
     "namespace": "#683D85",
     "comment": {
       "foreground": "#4C711B",

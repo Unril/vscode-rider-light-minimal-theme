@@ -8,6 +8,7 @@ import pytest
 
 from theme_gen.core.tcol import TCol
 from theme_gen.css.markdown_variables import build_css
+from theme_gen.pipeline import ThemeDocument
 from theme_gen.tests.css_rules import css_rules
 
 _HEX_RE = re.compile(r"#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?")
@@ -61,34 +62,48 @@ def _body_selector_matches(selector: str, body_classes: frozenset[str]) -> bool:
 
 class TestBuildCss:
     @pytest.mark.parametrize("kind", ["light", "dark"])
-    def test_variant_has_expected_variables(self, kind: str) -> None:
-        variables = _declarations_by_selector(build_css())[f"body.vscode-{kind}"]
+    def test_variant_has_expected_variables(self, kind: str, markdown_variables_css: str) -> None:
+        variables = _declarations_by_selector(markdown_variables_css)[f"body.vscode-{kind}"]
         assert len(variables) == _EXPECTED_VAR_COUNT
         assert all(_HEX_RE.fullmatch(value) for value in variables.values())
 
-    def test_both_variants_define_same_variable_names(self) -> None:
-        definitions = _declarations_by_selector(build_css())
+    def test_both_variants_define_same_variable_names(self, markdown_variables_css: str) -> None:
+        definitions = _declarations_by_selector(markdown_variables_css)
         assert definitions["body.vscode-light"].keys() == definitions["body.vscode-dark"].keys()
 
-    def test_contains_both_variants(self) -> None:
-        css = build_css()
-        assert "body.vscode-light" in css
-        assert "body.vscode-dark" in css
+    def test_default_css_matches_shared_variants_and_shipped_file(self, markdown_variables_css: str) -> None:
+        assert build_css() == markdown_variables_css
+        assert (_STYLES_DIR / "markdown-variables.css").read_bytes() == markdown_variables_css.encode("utf-8")
 
-    def test_contains_header_comment(self) -> None:
-        css = build_css()
+    def test_contains_header_comment(self, markdown_variables_css: str) -> None:
+        css = markdown_variables_css
         assert "Do not edit by hand" in css
 
-    def test_light_and_dark_have_different_values(self) -> None:
-        definitions = _declarations_by_selector(build_css())
+    def test_light_and_dark_have_different_values(self, markdown_variables_css: str) -> None:
+        definitions = _declarations_by_selector(markdown_variables_css)
         assert definitions["body.vscode-light"] != definitions["body.vscode-dark"]
 
     @pytest.mark.parametrize("kind", ["light", "dark"])
-    def test_inline_table_code_contrasts_with_both_row_backgrounds(self, kind: str) -> None:
-        variables = _declarations_by_selector(build_css())[f"body.vscode-{kind}"]
+    def test_inline_table_code_contrasts_with_both_row_backgrounds(
+        self, kind: str, markdown_variables_css: str
+    ) -> None:
+        variables = _declarations_by_selector(markdown_variables_css)[f"body.vscode-{kind}"]
         code = TCol(variables["--rlm-table-code"])
         for background in ("--rlm-code-bg", "--rlm-panel"):
             assert code.contrast(TCol(variables[background])) >= _AA_CONTRAST
+
+
+@pytest.mark.parametrize(("selector", "dark"), [("body", False), ("body.vscode-dark", True)])
+def test_standalone_mermaid_uses_native_node_background(
+    selector: str, theme_output: ThemeDocument, dark_theme_output: ThemeDocument, *, dark: bool
+) -> None:
+    sample = _STYLES_DIR.parent / "examples/src/main/markdown/generic.html"
+    inline = "\n".join(re.findall(r"<style\b[^>]*>(.*?)</style>", sample.read_text(encoding="utf-8"), re.DOTALL))
+    colors = (dark_theme_output if dark else theme_output)["colors"]
+    assert (
+        _declarations_by_selector(inline)[selector]["--vscode-editorWidget-background"]
+        == colors["editorWidget.background"]
+    )
 
 
 class TestShippedStylesheet:
@@ -99,18 +114,40 @@ class TestShippedStylesheet:
         assert styles[".rlm-preview .hljs-literal"]["color"] == "var(--rlm-keyword)"
         assert styles[".rlm-preview .hljs-number"]["color"] == "var(--rlm-number)"
 
-    def test_every_generated_variable_is_used_by_a_stylesheet(self) -> None:
-        defined = set(_declarations_by_selector(build_css())["body.vscode-light"])
-        used = set(_REFERENCE_RE.findall(_hand_written_css()))
-        assert defined - used == set(), f"unused variables shipped in the .vsix: {sorted(defined - used)}"
+    def test_diff_blocks_fill_the_row_and_only_expand_with_wrap_off(self) -> None:
+        styles = _declarations_by_selector(_hand_written_css())
+        diff = ".rlm-preview pre > code:has(.hljs-addition, .hljs-deletion)"
+        assert styles[diff]["display"] == "block"
+        assert "width" not in styles[diff]
+        unwrapped = styles[":where(body:not(.wordWrap)) .rlm-preview pre > code > .rlm-diff-lines"]
+        assert unwrapped["display"] == "block"
+        assert unwrapped["width"] == "max-content"
+        assert unwrapped["min-width"] == "100%"
+        scroller = styles[":where(body:not(.wordWrap)) .rlm-preview pre:has(> .code-block-copy-button) > code"]
+        assert scroller["max-width"] == "100%"
+        assert scroller["overflow-x"] == "auto"
 
-    def test_every_variable_a_stylesheet_uses_is_generated(self) -> None:
-        defined = set(_declarations_by_selector(build_css())["body.vscode-light"])
-        used = set(_REFERENCE_RE.findall(_hand_written_css()))
-        assert used - defined == set(), f"variables used but never defined: {sorted(used - defined)}"
+    def test_example_only_selectors_stay_out_of_preview_styles(self) -> None:
+        example_only = ("[data-mermaid]", ".preview-controls", "#preview-dark")
+        for rule in css_rules(_hand_written_css()):
+            selector = rule.selector
+            assert not any(name in selector for name in example_only), selector
 
-    def test_each_variable_is_declared_once_per_variant(self) -> None:
-        css = build_css()
+    def test_mermaid_rules_only_affect_outer_layout(self) -> None:
+        layout = {".rlm-preview .mermaid-wrapper": "width", ".rlm-preview .mermaid > svg": "display"}
+        for rule in css_rules(_hand_written_css()):
+            selector = rule.selector
+            if "mermaid" in selector:
+                assert selector in layout, selector
+                assert rule.declarations.keys() == {layout[selector]}, selector
+
+    def test_generated_variables_match_stylesheet_references(self, markdown_variables_css: str) -> None:
+        defined = set(_declarations_by_selector(markdown_variables_css)["body.vscode-light"])
+        used = set(_REFERENCE_RE.findall(_hand_written_css()))
+        assert defined == used
+
+    def test_each_variable_is_declared_once_per_variant(self, markdown_variables_css: str) -> None:
+        css = markdown_variables_css
         for name in _declarations_by_selector(css)["body.vscode-light"]:
             assert len(re.findall(rf"^\s+{name}:", css, flags=re.MULTILINE)) == _VARIANT_COUNT, name
 
@@ -127,8 +164,10 @@ class TestThemeKinds:
             ("high-contrast-light", "body.vscode-light"),
         ],
     )
-    def test_theme_kind_gets_exactly_its_variant_variables(self, theme_kind: str, variant_selector: str) -> None:
-        by_selector = _declarations_by_selector(build_css())
+    def test_theme_kind_gets_exactly_its_variant_variables(
+        self, theme_kind: str, variant_selector: str, markdown_variables_css: str
+    ) -> None:
+        by_selector = _declarations_by_selector(markdown_variables_css)
         body_classes = _BODY_CLASSES_BY_THEME_KIND[theme_kind]
         matched = [rules for selector, rules in by_selector.items() if _body_selector_matches(selector, body_classes)]
         assert matched == [by_selector[variant_selector]]

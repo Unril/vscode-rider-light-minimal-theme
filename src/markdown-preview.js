@@ -1,4 +1,4 @@
-// Runs in the Markdown webview. Keep the table itself and its source-line attributes intact.
+// Runs in the Markdown webview. Keep the host's source-line elements and copy buttons intact.
 (() => {
     const initialized = Symbol.for('rider-light-minimal.previewTables');
     if (window[initialized]) {
@@ -12,6 +12,18 @@
     const TABLE_HINT_CLASS = 'rlm-table-scroll-hint';
     const EXTRA_WIDTH_VAR = '--preview-table-extra-width';
 
+    // Keep code as the scroll viewport. The inner span gives every diff line the width of
+    // the longest line. Only direct children match, so a refresh cannot wrap a block twice.
+    function wrapDiffLines() {
+        const selector = `.${PREVIEW_CLASS} pre > code:has(> .hljs-addition, > .hljs-deletion)`;
+        for (const code of document.querySelectorAll(selector)) {
+            const lines = document.createElement('span');
+            lines.className = 'rlm-diff-lines';
+            while (code.firstChild) lines.append(code.firstChild);
+            code.append(lines);
+        }
+    }
+
     const tables = new Map();
     let scheduled = false;
     function scheduleRefresh() {
@@ -19,6 +31,7 @@
         scheduled = true;
         requestAnimationFrame(() => {
             scheduled = false;
+            wrapDiffLines();
             updateTables();
         });
     }
@@ -112,8 +125,10 @@
 
     function onMutations(records) {
         const related = `table, .${TABLE_SCROLL_CLASS}, .${TABLE_HINT_CLASS}`;
-        const containsTablePart = (node) =>
-            node.nodeType === 1 && (node.matches(related) || node.querySelector(related));
+        // VS Code can insert the initial Markdown after DOMContentLoaded.
+        const content = `${related}, code > .hljs-addition, code > .hljs-deletion`;
+        const containsPreviewPart = (node) =>
+            node.nodeType === 1 && (node.matches(content) || node.querySelector(content));
         for (const record of records) {
             if (record.type === 'characterData') {
                 const parent = record.target.parentElement;
@@ -128,7 +143,7 @@
             } else if (
                 record.target.closest?.(related) ||
                 record.previousSibling?.classList?.contains(TABLE_SCROLL_CLASS) ||
-                [...record.addedNodes, ...record.removedNodes].some(containsTablePart)
+                [...record.addedNodes, ...record.removedNodes].some(containsPreviewPart)
             ) {
                 scheduleRefresh();
             }
@@ -136,6 +151,7 @@
     }
 
     function start() {
+        wrapDiffLines();
         updateTables();
         resize.observe(document.documentElement);
         new MutationObserver(onMutations).observe(document.body, {

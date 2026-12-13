@@ -109,7 +109,7 @@ class EditorSection(UISection):
                 f"editorBracketHighlight.foreground{i}": color
                 for i, color in enumerate(theme.syntax.editor_depth_colors, start=1)
             },
-            "editorBracketHighlight.unexpectedBracket.foreground": p.error,
+            "editorBracketHighlight.unexpectedBracket.foreground": theme.syntax_error,
             # Stack frames
             "editor.stackFrameHighlightBackground": c.stack_frame,
             "editor.focusedStackFrameHighlightBackground": c.stack_focused,

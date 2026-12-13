@@ -1,0 +1,483 @@
+schema: token-scope-export/v1
+note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
+positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
+exportedAt: 2026-12-12T20:13:20.347Z
+source:
+  languageId: sql
+  version: 1
+  path: c:\Users\xunri\projects\vscode-rider-light-minimal-theme\examples\src\main\other\generic.sql
+grammar: source.sql
+semanticLegend: null
+stats: { lineCount: 33, semanticTokenCount: 0, textmateTokenCount: 165, exportedSegmentCount: 129 }
+lines:
+  - lineNumber: 1
+    sourceText: CREATE TABLE orders (
+    segments:
+      - text: CREATE
+        textmate: { scope: keyword.other.create.sql, rest: [ source.sql, meta.create.sql ] }
+        span: [ 0, 6 ]
+      - text: TABLE
+        textmate: { scope: keyword.other.sql, rest: [ source.sql, meta.create.sql ] }
+        span: [ 7, 12 ]
+      - text: orders
+        textmate: { scope: entity.name.function.sql, rest: [ source.sql, meta.create.sql ] }
+        span: [ 13, 19 ]
+      - text: ' ('
+        textmate: { scope: source.sql }
+        span: [ 19, 21 ]
+  - lineNumber: 2
+    sourceText: '    order_id      text PRIMARY KEY,'
+    segments:
+      - text: '    order_id      '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: text
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 22 ]
+      - text: PRIMARY KEY
+        textmate: { scope: storage.modifier.sql, rest: [ source.sql ] }
+        span: [ 23, 34 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 34, 35 ]
+  - lineNumber: 3
+    sourceText: '    status        text NOT NULL,'
+    segments:
+      - text: status
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 4, 10 ]
+      - text: text
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 22 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ source.sql ] }
+        span: [ 23, 31 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 31, 32 ]
+  - lineNumber: 4
+    sourceText: '    version       bigint NOT NULL,'
+    segments:
+      - text: version
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 4, 11 ]
+      - text: bigint
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 24 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ source.sql ] }
+        span: [ 25, 33 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 33, 34 ]
+  - lineNumber: 5
+    sourceText: '    last_key      text,'
+    segments:
+      - text: '    last_key      '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: text
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 22 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 22, 23 ]
+  - lineNumber: 6
+    sourceText: '    last_hash     text,'
+    segments:
+      - text: '    last_hash     '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: text
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 22 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 22, 23 ]
+  - lineNumber: 7
+    sourceText: '    event_id      text,'
+    segments:
+      - text: '    event_id      '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: text
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 22 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 22, 23 ]
+  - lineNumber: 8
+    sourceText: '    event_payload jsonb,'
+    segments:
+      - text: '    event_payload jsonb,'
+        textmate: { scope: source.sql }
+        span: [ 0, 24 ]
+  - lineNumber: 9
+    sourceText: '    event_pending boolean NOT NULL DEFAULT false,'
+    segments:
+      - text: '    event_pending '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: boolean
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 25 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ source.sql ] }
+        span: [ 26, 34 ]
+      - text: DEFAULT
+        textmate: { scope: storage.modifier.sql, rest: [ source.sql ] }
+        span: [ 35, 42 ]
+      - text: ' false,'
+        textmate: { scope: source.sql }
+        span: [ 42, 49 ]
+  - lineNumber: 10
+    sourceText: '    relay_bucket  int NOT NULL'
+    segments:
+      - text: '    relay_bucket  '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: int
+        textmate: { scope: storage.type.sql, rest: [ source.sql ] }
+        span: [ 18, 21 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ source.sql ] }
+        span: [ 22, 30 ]
+  - lineNumber: 11
+    sourceText: );
+    segments:
+      - text: );
+        textmate: { scope: source.sql }
+        span: [ 0, 2 ]
+  - lineNumber: 13
+    sourceText: CREATE INDEX orders_event_pending ON orders (relay_bucket, order_id)
+    segments:
+      - text: CREATE
+        textmate: { scope: keyword.other.create.sql, rest: [ source.sql, meta.create.sql ] }
+        span: [ 0, 6 ]
+      - text: INDEX
+        textmate: { scope: keyword.other.sql, rest: [ source.sql, meta.create.sql ] }
+        span: [ 7, 12 ]
+      - text: orders_event_pending
+        textmate: { scope: entity.name.function.sql, rest: [ source.sql, meta.create.sql ] }
+        span: [ 13, 33 ]
+      - text: ON
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ source.sql ] }
+        span: [ 34, 36 ]
+      - text: ' orders (relay_bucket, order_id)'
+        textmate: { scope: source.sql }
+        span: [ 36, 68 ]
+  - lineNumber: 14
+    sourceText: WHERE event_pending;
+    segments:
+      - text: WHERE
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 5 ]
+      - text: ' event_pending;'
+        textmate: { scope: source.sql }
+        span: [ 5, 20 ]
+  - lineNumber: 16
+    sourceText: BEGIN;
+    segments:
+      - text: BEGIN
+        textmate: { scope: keyword.other.LUW.sql, rest: [ source.sql ] }
+        span: [ 0, 5 ]
+      - text: ;
+        textmate: { scope: source.sql }
+        span: [ 5, 6 ]
+  - lineNumber: 17
+    sourceText: -- Lock the order before recording the event.
+    segments:
+      - text: --
+        textmate: { scope: punctuation.definition.comment.sql, rest: [ source.sql, comment.line.double-dash.sql ] }
+        span: [ 0, 2 ]
+      - text: ' Lock the order before recording the event.'
+        textmate: { scope: comment.line.double-dash.sql, rest: [ source.sql ] }
+        span: [ 2, 45 ]
+  - lineNumber: 18
+    sourceText: SELECT status, version, last_key, last_hash
+    segments:
+      - text: SELECT
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 6 ]
+      - text: status
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 7, 13 ]
+      - text: ', '
+        textmate: { scope: source.sql }
+        span: [ 13, 15 ]
+      - text: version
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 15, 22 ]
+      - text: ', last_key, last_hash'
+        textmate: { scope: source.sql }
+        span: [ 22, 43 ]
+  - lineNumber: 19
+    sourceText: FROM orders WHERE order_id = :order FOR UPDATE;
+    segments:
+      - text: FROM
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 4 ]
+      - text: ' orders '
+        textmate: { scope: source.sql }
+        span: [ 4, 12 ]
+      - text: WHERE
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 12, 17 ]
+      - text: ' order_id '
+        textmate: { scope: source.sql }
+        span: [ 17, 27 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 27, 28 ]
+      - text: ' :order '
+        textmate: { scope: source.sql }
+        span: [ 28, 36 ]
+      - text: FOR
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 36, 39 ]
+      - text: UPDATE
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 40, 46 ]
+      - text: ;
+        textmate: { scope: source.sql }
+        span: [ 46, 47 ]
+  - lineNumber: 21
+    sourceText: UPDATE orders SET
+    segments:
+      - text: UPDATE
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 6 ]
+      - text: ' orders '
+        textmate: { scope: source.sql }
+        span: [ 6, 14 ]
+      - text: SET
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 14, 17 ]
+  - lineNumber: 22
+    sourceText: "    status = 'CONFIRMED', version = version + 1,"
+    segments:
+      - text: status
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 4, 10 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 11, 12 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ source.sql, string.quoted.single.sql ] }
+        span: [ 13, 14 ]
+      - text: CONFIRMED
+        textmate: { scope: string.quoted.single.sql, rest: [ source.sql ] }
+        span: [ 14, 23 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ source.sql, string.quoted.single.sql ] }
+        span: [ 23, 24 ]
+      - text: ', '
+        textmate: { scope: source.sql }
+        span: [ 24, 26 ]
+      - text: version
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 26, 33 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 34, 35 ]
+      - text: version
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 36, 43 ]
+      - text: +
+        textmate: { scope: keyword.operator.math.sql, rest: [ source.sql ] }
+        span: [ 44, 45 ]
+      - text: '1'
+        textmate: { scope: constant.numeric.sql, rest: [ source.sql ] }
+        span: [ 46, 47 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 47, 48 ]
+  - lineNumber: 23
+    sourceText: '    last_key = :key, last_hash = :hash,'
+    segments:
+      - text: '    last_key '
+        textmate: { scope: source.sql }
+        span: [ 0, 13 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 13, 14 ]
+      - text: ' :'
+        textmate: { scope: source.sql }
+        span: [ 14, 16 ]
+      - text: key
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 16, 19 ]
+      - text: ', last_hash '
+        textmate: { scope: source.sql }
+        span: [ 19, 31 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 31, 32 ]
+      - text: ' :'
+        textmate: { scope: source.sql }
+        span: [ 32, 34 ]
+      - text: hash
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 34, 38 ]
+      - text: ','
+        textmate: { scope: source.sql }
+        span: [ 38, 39 ]
+  - lineNumber: 24
+    sourceText: "    event_id = 'order:' || order_id || ':v' || (version + 1),"
+    segments:
+      - text: '    event_id '
+        textmate: { scope: source.sql }
+        span: [ 0, 13 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 13, 14 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ source.sql, string.quoted.single.sql ] }
+        span: [ 15, 16 ]
+      - text: 'order:'
+        textmate: { scope: string.quoted.single.sql, rest: [ source.sql ] }
+        span: [ 16, 22 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ source.sql, string.quoted.single.sql ] }
+        span: [ 22, 23 ]
+      - text: '||'
+        textmate: { scope: keyword.operator.concatenator.sql, rest: [ source.sql ] }
+        span: [ 24, 26 ]
+      - text: ' order_id '
+        textmate: { scope: source.sql }
+        span: [ 26, 36 ]
+      - text: '||'
+        textmate: { scope: keyword.operator.concatenator.sql, rest: [ source.sql ] }
+        span: [ 36, 38 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ source.sql, string.quoted.single.sql ] }
+        span: [ 39, 40 ]
+      - text: :v
+        textmate: { scope: string.quoted.single.sql, rest: [ source.sql ] }
+        span: [ 40, 42 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ source.sql, string.quoted.single.sql ] }
+        span: [ 42, 43 ]
+      - text: '||'
+        textmate: { scope: keyword.operator.concatenator.sql, rest: [ source.sql ] }
+        span: [ 44, 46 ]
+      - text: ' ('
+        textmate: { scope: source.sql }
+        span: [ 46, 48 ]
+      - text: version
+        textmate: { scope: keyword.other.sql, rest: [ source.sql ] }
+        span: [ 48, 55 ]
+      - text: +
+        textmate: { scope: keyword.operator.math.sql, rest: [ source.sql ] }
+        span: [ 56, 57 ]
+      - text: '1'
+        textmate: { scope: constant.numeric.sql, rest: [ source.sql ] }
+        span: [ 58, 59 ]
+      - text: ),
+        textmate: { scope: source.sql }
+        span: [ 59, 61 ]
+  - lineNumber: 25
+    sourceText: '    event_payload = :payload, event_pending = true'
+    segments:
+      - text: '    event_payload '
+        textmate: { scope: source.sql }
+        span: [ 0, 18 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 18, 19 ]
+      - text: ' :payload, event_pending '
+        textmate: { scope: source.sql }
+        span: [ 19, 44 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 44, 45 ]
+      - text: ' true'
+        textmate: { scope: source.sql }
+        span: [ 45, 50 ]
+  - lineNumber: 26
+    sourceText: WHERE order_id = :order;
+    segments:
+      - text: WHERE
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 5 ]
+      - text: ' order_id '
+        textmate: { scope: source.sql }
+        span: [ 5, 15 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 15, 16 ]
+      - text: ' :order;'
+        textmate: { scope: source.sql }
+        span: [ 16, 24 ]
+  - lineNumber: 27
+    sourceText: COMMIT;
+    segments:
+      - text: COMMIT
+        textmate: { scope: keyword.other.LUW.sql, rest: [ source.sql ] }
+        span: [ 0, 6 ]
+      - text: ;
+        textmate: { scope: source.sql }
+        span: [ 6, 7 ]
+  - lineNumber: 29
+    sourceText: -- Fetch the next batch for this relay.
+    segments:
+      - text: --
+        textmate: { scope: punctuation.definition.comment.sql, rest: [ source.sql, comment.line.double-dash.sql ] }
+        span: [ 0, 2 ]
+      - text: ' Fetch the next batch for this relay.'
+        textmate: { scope: comment.line.double-dash.sql, rest: [ source.sql ] }
+        span: [ 2, 39 ]
+  - lineNumber: 30
+    sourceText: SELECT order_id, event_id, event_payload FROM orders
+    segments:
+      - text: SELECT
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 6 ]
+      - text: ' order_id, event_id, event_payload '
+        textmate: { scope: source.sql }
+        span: [ 6, 41 ]
+      - text: FROM
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 41, 45 ]
+      - text: ' orders'
+        textmate: { scope: source.sql }
+        span: [ 45, 52 ]
+  - lineNumber: 31
+    sourceText: WHERE event_pending AND relay_bucket = :bucket
+    segments:
+      - text: WHERE
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 5 ]
+      - text: ' event_pending '
+        textmate: { scope: source.sql }
+        span: [ 5, 20 ]
+      - text: AND
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 20, 23 ]
+      - text: ' relay_bucket '
+        textmate: { scope: source.sql }
+        span: [ 23, 37 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ source.sql ] }
+        span: [ 37, 38 ]
+      - text: ' :bucket'
+        textmate: { scope: source.sql }
+        span: [ 38, 46 ]
+  - lineNumber: 32
+    sourceText: ORDER BY order_id LIMIT 10;
+    segments:
+      - text: ORDER BY
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 0, 8 ]
+      - text: ' order_id '
+        textmate: { scope: source.sql }
+        span: [ 8, 18 ]
+      - text: LIMIT
+        textmate: { scope: keyword.other.DML.sql, rest: [ source.sql ] }
+        span: [ 18, 23 ]
+      - text: '10'
+        textmate: { scope: constant.numeric.sql, rest: [ source.sql ] }
+        span: [ 24, 26 ]
+      - text: ;
+        textmate: { scope: source.sql }
+        span: [ 26, 27 ]

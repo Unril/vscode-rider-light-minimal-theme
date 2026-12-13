@@ -5,7 +5,7 @@ steps. No hardcoded hex values.
 
 Sub-palettes group related fields:
   SymbolColors   -- symbol icon colors mapped from syntax roles
-  OutputColors   -- terminal/output panel log-level tokens
+  OutputColors   -- Output and log file tokens
   EditorChrome   -- caret, line numbers, brackets, guides, inlay hints
   SelectionColors -- selections, highlights, and diff backgrounds
   WidgetColors   -- status bar, peek view, settings, chat, notebook
@@ -17,13 +17,12 @@ from typing import Self
 
 from theme_gen.core.tcol import TCol
 from theme_gen.palette.ansi import AnsiColors
-from theme_gen.palette.palette import Palette
+from theme_gen.palette.palette import TEXT_CONTRAST_FLOOR, Palette
 from theme_gen.palette.syntax import SyntaxPalette
 
 # Match editor overlay visibility to the variant's background.
 _ALPHA_LIGHT = (0.05, 0.15, 0.25)
 _ALPHA_DARK = (0.10, 0.18, 0.35)
-_CHAT_LINE_CONTRAST_FLOOR = 4.6  # Allow for quantization to 8-bit sRGB.
 
 
 def _tint(color: TCol, *, is_dark: bool) -> TCol:
@@ -57,12 +56,13 @@ class SymbolColors:
 
 @dataclass(frozen=True)
 class OutputColors:
-    """Terminal and output panel log-level token colors."""
+    """Log levels and timestamps in the editor and Output panel."""
 
     info: TCol
     warn: TCol
     error: TCol
     debug: TCol
+    timestamp: TCol
 
 
 @dataclass(frozen=True)
@@ -120,7 +120,9 @@ class SelectionColors:
 class WidgetColors:
     """UI chrome for peek view, settings, chat, and notebook."""
 
-    peek_match_hl: TCol
+    peek_editor_match: TCol
+    peek_editor_match_border: TCol
+    peek_result_match: TCol
     settings_modified: TCol
     chat_edited_fg: TCol
     notebook_cell_bg: TCol
@@ -163,12 +165,17 @@ class EditorPalette:
         find_match = accent.with_alpha(0.15 if is_dark else 0.12).over(background)
         notebook_base = _tint(accent, is_dark=is_dark).muted.a80
 
-        # Symbol icons appear in sidebar (outline, breadcrumbs, symbol picker)
-        # which sits on panel_bg. Ensure each symbol color meets 4.6:1 there.
         panel_bg = palette.panel_bg
+        primary = _overlay(accent, 1, is_dark=is_dark)
+        inactive = accent.with_alpha(0.10 if is_dark else 0.08)
+        # The log grammar is shared by Output channels and files opened in the editor.
+        output_surfaces = tuple(
+            surface for base in (panel_bg, background) for surface in (base, primary.over(base), inactive.over(base))
+        )
 
+        # Symbols appear in the sidebar, outline, breadcrumbs and symbol picker.
         def _sym(c: TCol) -> TCol:
-            return c.with_min_contrast(panel_bg, 4.6)
+            return c.with_min_contrast(panel_bg, TEXT_CONTRAST_FLOOR)
 
         symbol_type = _sym(syntax.type)
         symbol_field = _sym(syntax.field)
@@ -189,10 +196,11 @@ class EditorPalette:
                 number=_sym(syntax.number),
             ),
             output=OutputColors(
-                info=accent,
-                warn=warning,
-                error=error,
-                debug=palette.fg_muted,
+                info=accent.with_min_contrast(output_surfaces, TEXT_CONTRAST_FLOOR),
+                warn=warning.with_min_contrast(output_surfaces, TEXT_CONTRAST_FLOOR),
+                error=error.with_min_contrast(output_surfaces, TEXT_CONTRAST_FLOOR),
+                debug=palette.fg_muted.with_min_contrast(output_surfaces, TEXT_CONTRAST_FLOOR),
+                timestamp=syntax.comment.with_min_contrast(output_surfaces, TEXT_CONTRAST_FLOOR),
             ),
             chrome=EditorChrome(
                 caret=accent,
@@ -225,10 +233,10 @@ class EditorPalette:
                 debug_command_bg=success.with_alpha(0.18 if is_dark else 0.08),
             ),
             selection=SelectionColors(
-                primary=_overlay(accent, 1, is_dark=is_dark),
+                primary=primary,
                 # Keep the inactive selection and its other occurrences below
                 # the current find match and focused selection.
-                inactive=accent.with_alpha(0.10 if is_dark else 0.08),
+                inactive=inactive,
                 highlight=accent.with_alpha(0.12 if is_dark else 0.10),
                 # Neutral reads and warm writes are visually distinct from blue selection.
                 word_read=palette.foreground.with_alpha(0.10 if is_dark else 0.06),
@@ -250,14 +258,17 @@ class EditorPalette:
                 ruler_range=accent.with_alpha(0.78),
             ),
             widgets=WidgetColors(
-                peek_match_hl=warning.a25,
+                # Soften the current line under word highlights. The border identifies the match.
+                peek_editor_match=(panel_bg if is_dark else background).with_alpha(0.75),
+                peek_editor_match_border=warning.with_alpha(0.60),
+                peek_result_match=warning.a25,
                 settings_modified=secondary.vivid,
                 chat_edited_fg=secondary.shade(700) if not is_dark else secondary.shade(300),
                 notebook_cell_bg=notebook_base,
                 slash_cmd_fg=accent.darker.vivid if not is_dark else palette.accent_hover,
                 # VS Code requires translucent chat diff counts. Measure contrast over the sidebar.
-                chat_lines_add=success.a80.with_min_contrast(palette.panel_bg, _CHAT_LINE_CONTRAST_FLOOR),
-                chat_lines_remove=error.a80.with_min_contrast(palette.panel_bg, _CHAT_LINE_CONTRAST_FLOOR),
+                chat_lines_add=success.a80.with_min_contrast(palette.panel_bg, TEXT_CONTRAST_FLOOR),
+                chat_lines_remove=error.a80.with_min_contrast(palette.panel_bg, TEXT_CONTRAST_FLOOR),
             ),
             ansi=AnsiColors.for_dark(palette.background) if is_dark else AnsiColors.for_light(palette.background),
         )

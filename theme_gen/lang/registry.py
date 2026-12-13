@@ -1,7 +1,7 @@
 """LanguageRegistry -- aggregates Language instances into final token structures.
 
 Owns two cross-cutting concerns:
-  - _output_tokens(): 4 terminal/output panel rules
+  - _output_tokens(): Output and log file rules
   - _style_reset(): font-style reset (must be last)
 
 Aggregation order for equally specific TextMate rules:
@@ -59,7 +59,11 @@ class LanguageRegistry:
 
 
 def _serialize_rules(rules: dict[str, SemanticTokenValue], *, suffix: str = "") -> SemanticTokenColors:
-    result = {f"{selector}{suffix}": _serialize_value(value) for selector, value in rules.items()}
+    result: SemanticTokenColors = {}
+    for selector, value in rules.items():
+        if suffix and ":" in selector:
+            raise ValueError(f"Semantic selector {selector!r} already has a language suffix")
+        result[f"{selector}{suffix}"] = _serialize_value(value)
     for selector, value in rules.items():
         # A specific fontStyle resets every flag. Give deprecated tokens a more specific strike flag.
         if (
@@ -80,15 +84,16 @@ def _serialize_value(value: SemanticTokenValue) -> str | SemanticTokenSettings:
 
 
 def _output_tokens(theme: Theme) -> list[TokenColorRule]:
-    """Terminal and output panel log-level tokens."""
-    e = theme.editor
-    o = e.output
-    return [
-        tcr("Info token", "token.info-token", o.info),
-        tcr("Warn token", "token.warn-token", o.warn),
-        tcr("Error token", "token.error-token", o.error),
-        tcr("Debug token", "token.debug-token", o.debug),
-    ]
+    """Keep the workbench's literal token scopes separate from the built-in log grammar."""
+    output = theme.editor.output
+    levels = (("info", output.info), ("warn", output.warn), ("error", output.error), ("debug", output.debug))
+    rules: list[TokenColorRule] = []
+    for level, color in levels:
+        log_level = "warning" if level == "warn" else level
+        rules.append(tcr(f"{level.capitalize()} token", f"token.{level}-token", color))
+        rules.append(tcr(f"Log {log_level}", f"text.log log.{log_level}", color))
+    rules.append(tcr("Log timestamp", "text.log log.date", output.timestamp))
+    return rules
 
 
 def _style_reset() -> list[TokenColorRule]:

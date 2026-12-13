@@ -6,7 +6,7 @@ Each value lives in two hand-maintained places, so a change in only one of them 
 import json
 import re
 from pathlib import Path, PurePosixPath
-from typing import NamedTuple, TypedDict, cast
+from typing import TypedDict, cast
 
 import pytest
 
@@ -14,16 +14,6 @@ from theme_gen.tests.css_rules import css_rules
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _GENERATED_STYLESHEET = "styles/markdown-variables.css"  # variables on body only; nothing to scope
-_CONFIGURATION_SECTION_RE = re.compile(r"getConfiguration\((\w+)")
-_SETTING_GET_RE = re.compile(r"\.get\((\w+), (true|false)\)")
-
-
-class _Setting(TypedDict):
-    default: object
-
-
-class _Configuration(TypedDict):
-    properties: dict[str, _Setting]
 
 
 class _Theme(TypedDict):
@@ -37,7 +27,6 @@ _Contributes = TypedDict(
         "markdown.markdownItPlugins": bool,
         "markdown.previewStyles": list[str],
         "markdown.previewScripts": list[str],
-        "configuration": _Configuration,
         "themes": list[_Theme],
     },
 )
@@ -53,11 +42,6 @@ class _Manifest(TypedDict):
     contributes: _Contributes
 
 
-class _SettingRead(NamedTuple):
-    key: str
-    fallback: bool
-
-
 def _manifest() -> _Manifest:
     return cast("_Manifest", json.loads((_REPO_ROOT / "package.json").read_text(encoding="utf-8")))
 
@@ -70,18 +54,6 @@ def _string_constant(source: str, name: str) -> str:
     match = re.search(rf"const {name} = '([^']*)';", source)
     assert match is not None, f"extension.js no longer declares `const {name} = '...';`"
     return match.group(1)
-
-
-def _setting_read_by_extension() -> _SettingRead:
-    """The full setting key extension.js reads via getConfiguration(section).get(key, fallback), and that fallback."""
-    source = _extension_source()
-    sections = list(_CONFIGURATION_SECTION_RE.finditer(source))
-    gets = list(_SETTING_GET_RE.finditer(source))
-    # With a second setting read, a first-match search would silently check the wrong pair; extend the tests instead.
-    assert len(sections) == 1, "expected exactly one getConfiguration(<constant>, ...) call in extension.js"
-    assert len(gets) == 1, "expected exactly one .get(<constant>, true|false) call in extension.js"
-    key = f"{_string_constant(source, sections[0].group(1))}.{_string_constant(source, gets[0].group(1))}"
-    return _SettingRead(key=key, fallback=gets[0].group(2) == "true")
 
 
 def _selectors(css: str) -> list[str]:
@@ -119,10 +91,33 @@ class TestPreviewWrapperClass:
     @pytest.mark.parametrize("stylesheet", _hand_written_preview_stylesheets())
     def test_every_selector_is_scoped_to_the_wrapper_class(self, stylesheet: str) -> None:
         wrapper_class = _string_constant(_extension_source(), "PREVIEW_CLASS")
-        scope = re.compile(rf"\.{re.escape(wrapper_class)}(?![\w-])")
-        selectors = _selectors((_REPO_ROOT / stylesheet).read_text(encoding="utf-8"))
-        assert selectors, f"no rules parsed from {stylesheet}"
-        assert [selector for selector in selectors if not scope.search(selector)] == []
+        rules = list(css_rules((_REPO_ROOT / stylesheet).read_text(encoding="utf-8")))
+        assert rules, f"no rules parsed from {stylesheet}"
+        assert [rule.selector for rule in rules if not rule.requires_wrapper(wrapper_class)] == []
+
+    @pytest.mark.parametrize(
+        ("selector", "requires_wrapper"),
+        [
+            (".rlm-preview", True),
+            ("body.vscode-dark .rlm-preview:hover > table", True),
+            (":where(body:not(.wordWrap)) .rlm-preview pre", True),
+            (".rlm-preview td + td", True),
+            (".rlm-preview/**/>a", True),
+            (":not(.rlm-preview) p", False),
+            (":is(.rlm-preview, .global) a", False),
+            ('[title=".rlm-preview"] p', False),
+            (".rlm-preview + p", False),
+            (".rlm-preview:hover~p", False),
+        ],
+    )
+    def test_requires_wrapper_checks_each_selector_path(self, selector: str, *, requires_wrapper: bool) -> None:
+        # Exercise the token check inside a grouping at-rule and independently for each selector.
+        _, rule = css_rules(f"@scope (body) {{ .rlm-preview, {selector} {{ color: red; }} }}")
+        assert rule.requires_wrapper("rlm-preview") is requires_wrapper
+
+    def test_nested_rules_cannot_be_silently_skipped(self) -> None:
+        with pytest.raises(AssertionError, match="Nested CSS rule"):
+            _ = list(css_rules(".rlm-preview { & + a { display: none; } }"))
 
     def test_table_scroll_class_has_a_preview_rule(self) -> None:
         source = _extension_source()
@@ -142,17 +137,6 @@ class TestPreviewWrapperClass:
             assert re.search(rf"\.{re.escape(class_name)}(?![\w-])", css), class_name
         extra_width = _string_constant(preview_script, "EXTRA_WIDTH_VAR")
         assert f"var({extra_width}," in css
-
-
-class TestPreviewSetting:
-    def test_extension_reads_the_setting_the_manifest_declares(self) -> None:
-        declared = _manifest()["contributes"]["configuration"]["properties"]
-        assert _setting_read_by_extension().key in declared
-
-    def test_extension_fallback_matches_the_manifest_default(self) -> None:
-        setting = _setting_read_by_extension()
-        declared = _manifest()["contributes"]["configuration"]["properties"]
-        assert declared[setting.key]["default"] is setting.fallback
 
 
 class TestManifestWiring:

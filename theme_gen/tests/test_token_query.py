@@ -60,11 +60,24 @@ def test_normalizes_non_string_semantic_modifiers(
     assert out == "L3: import math\n  'import' tm=keyword.control.import.python sem=keyword.declaration.123\n"
 
 
-def test_empty_semantic_type_is_absent() -> None:
+def test_empty_scope_and_type_are_absent_but_numeric_zero_is_a_scope() -> None:
     segments = all_segments(
-        {"lines": [{"lineNumber": 1, "sourceText": "x", "segments": [{"text": "x", "semantic": {"type": ""}}]}]}
+        {
+            "lines": [
+                {
+                    "lineNumber": 1,
+                    "sourceText": "xy",
+                    "segments": [
+                        {"text": "x", "semantic": {"type": ""}, "textmate": {"scope": ""}},
+                        {"text": "y", "textmate": {"scope": 0}},
+                    ],
+                }
+            ]
+        }
     )
     assert segments[0].semantic_type is None
+    assert segments[0].textmate_most_specific is None
+    assert segments[1].textmate_most_specific == "0"
 
 
 def test_scope_query_searches_numeric_yaml_scope_as_text(
@@ -91,12 +104,40 @@ def test_scalar_scope_collections_report_an_input_error(
     assert f"{field} must be a YAML sequence" in capsys.readouterr().err
 
 
-def test_accepts_unquoted_equals_tokens(
+@pytest.mark.parametrize("token", ["=", "<<"])
+def test_accepts_unquoted_yaml_value_and_merge_tokens(
+    token: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    segment = _SEGMENT.replace("- text: import", f"- text: {token}")
+    out = _run_cli(_EXPORT_HEADER + segment, tmp_path, monkeypatch, capsys)
+    assert out == f"L3: import math\n  {token!r} tm=keyword.control.import.python\n"
+
+
+@pytest.mark.parametrize("query", [("import",), ("--scope", "python")], ids=["snippet", "scope"])
+@pytest.mark.parametrize("number", ["true", "false", "0", "-1", "1.75", ".inf", '"1.75"', "null"])
+def test_invalid_line_numbers_report_input_error(
+    number: str,
+    query: tuple[str, ...],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    header = _EXPORT_HEADER.replace("lineNumber: 3", f"lineNumber: {number}")
+    with pytest.raises(SystemExit) as exc_info:
+        _ = _run_cli(header + _SEGMENT, tmp_path, monkeypatch, capsys, *query)
+    assert exc_info.value.code == 2  # noqa: PLR2004
+    _, error = capsys.readouterr()
+    assert "sample.py.tokens.yaml" in error
+    assert "lineNumber must be a positive integer" in error
+
+
+def test_snippet_accepts_decimal_strings_and_skips_unmatched_invalid_lines(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    segment = _SEGMENT.replace("- text: import", "- text: =")
-    out = _run_cli(_EXPORT_HEADER + segment, tmp_path, monkeypatch, capsys)
-    assert out == "L3: import math\n  '=' tm=keyword.control.import.python\n"
+    header = _EXPORT_HEADER.replace("lineNumber: 3", 'lineNumber: "003"')
+    export = header + _SEGMENT + "  - lineNumber: .inf\n    sourceText: unrelated\n    segments:\n" + _SEGMENT
+    out = _run_cli(export, tmp_path, monkeypatch, capsys)
+    assert out == "L3: import math\n  'import' tm=keyword.control.import.python\n"
 
 
 @pytest.mark.parametrize("contents", ["", "lines: null\n", _EXPORT_HEADER + "      null\n"])
@@ -140,7 +181,7 @@ def test_export_tracks_source_text_and_utf16_spans(export: Path) -> None:
     assert "stats" in data
     assert data["stats"]["lineCount"] == len(lines), source
     for line in data.get("lines") or ():
-        number = int(line["lineNumber"])
+        number = int(str(line["lineNumber"]))
         assert 1 <= number <= len(lines)
         assert line["sourceText"] == lines[number - 1], (source, number)
     for segment in all_segments(data):

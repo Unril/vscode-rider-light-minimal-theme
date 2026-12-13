@@ -4,6 +4,7 @@ import pytest
 
 from theme_gen.core.tcol import TCol
 from theme_gen.palette.palette import Palette
+from theme_gen.palette.theme import Theme
 
 _ACHROMATIC_CHROMA_MAX = 0.01
 
@@ -46,10 +47,9 @@ class TestTColRampSteps:
 
 
 class TestPalette:
-    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
-    def test_list_foreground_contrasts_across_surfaces(self, *, is_dark: bool) -> None:
-        palette = Palette.for_dark() if is_dark else Palette.for_light()
-        color = TCol("#000000" if is_dark else "#FFFFFF")
+    def test_list_foreground_contrasts_across_surfaces(self, theme_variant: Theme) -> None:
+        palette = theme_variant.palette
+        color = TCol("#000000" if theme_variant.is_dark else "#FFFFFF")
         actual = palette.list_foreground(color)
         surfaces = (
             palette.panel_bg,
@@ -61,8 +61,8 @@ class TestPalette:
         floor = 4.6
         assert all(actual.rendered_contrast(surface) >= floor for surface in surfaces)
 
-    def test_for_light_produces_valid_fields(self) -> None:
-        p = Palette.for_light()
+    def test_palette_fields(self, theme_variant: Theme) -> None:
+        p = theme_variant.palette
         assert isinstance(p.accent, TCol)
         assert isinstance(p.error, TCol)
         assert isinstance(p.warning, TCol)
@@ -79,8 +79,8 @@ class TestPalette:
         assert isinstance(p.hover_bg, TCol)
         assert isinstance(p.selection_bg, TCol)
 
-    def test_for_light_background_is_warm_off_white(self) -> None:
-        p = Palette.for_light()
+    def test_for_light_background_is_warm_off_white(self, light_theme: Theme) -> None:
+        p = light_theme.palette
         # Not pure white -- a small warm yellow tint at hue 85.
         # Imperceptible as "colored" but avoids the blue-screen glow of #FFFFFF.
         assert p.background.lightness > _BG_MIN_LIGHTNESS
@@ -89,58 +89,48 @@ class TestPalette:
         # depend on sRGB gamut projection at whatever chroma we settle on.
         assert p.background.hex.startswith(("#FF", "#FE"))
 
-    def test_surface_hierarchy(self) -> None:
-        p = Palette.for_light()
+    def test_surface_hierarchy(self, light_theme: Theme) -> None:
+        p = light_theme.palette
         # elevated > default > subtle > sunken
         assert p.surface_elevated.lightness >= p.background.lightness
         assert p.background.lightness > p.panel_bg.lightness > p.surface_sunken.lightness
 
-    def test_for_light_foreground_is_dark_grey(self) -> None:
-        p = Palette.for_light()
+    def test_for_light_foreground_is_dark_grey(self, light_theme: Theme) -> None:
+        p = light_theme.palette
         assert p.foreground.lightness < _FG_MAX_LIGHTNESS
 
-    def test_hover_bg_is_distinct_from_panel(self) -> None:
-        p = Palette.for_light()
+    def test_hover_bg_is_distinct_from_panel(self, light_theme: Theme) -> None:
+        p = light_theme.palette
         assert p.hover_bg.over(p.panel_bg).lightness < p.panel_bg.lightness
 
-    def test_selection_bg_is_darker_than_panel(self) -> None:
-        p = Palette.for_light()
+    def test_selection_bg_is_darker_than_panel(self, light_theme: Theme) -> None:
+        p = light_theme.palette
         assert p.selection_bg.over(p.panel_bg).lightness < p.panel_bg.lightness
 
-    def test_for_dark_produces_valid_fields(self) -> None:
-        p = Palette.for_dark()
-        assert isinstance(p.accent, TCol)
-        assert isinstance(p.error, TCol)
-        assert isinstance(p.foreground, TCol)
-        assert isinstance(p.background, TCol)
-        assert isinstance(p.panel_bg, TCol)
-        assert isinstance(p.shadow, TCol)
-
-    def test_for_dark_background_is_dark(self) -> None:
-        p = Palette.for_dark()
+    def test_for_dark_background_is_dark(self, dark_theme: Theme) -> None:
+        p = dark_theme.palette
         assert p.background.lightness < _DARK_BG_MAX_LIGHTNESS
 
-    def test_for_dark_foreground_is_light(self) -> None:
-        p = Palette.for_dark()
+    def test_for_dark_foreground_is_light(self, dark_theme: Theme) -> None:
+        p = dark_theme.palette
         assert p.foreground.lightness > _FG_DARK_MIN_LIGHTNESS
 
-    def test_for_dark_accent_contrast(self) -> None:
-        p = Palette.for_dark()
+    def test_for_dark_accent_contrast(self, dark_theme: Theme) -> None:
+        p = dark_theme.palette
         assert p.accent.contrast(p.background) >= _WCAG_AA_FLOOR
 
-    def test_for_dark_panel_darker_than_editor(self) -> None:
-        p = Palette.for_dark()
+    @pytest.mark.parametrize("hue", [15.0, 150.0, 330.0])
+    def test_custom_dark_accent_and_secondary_on_panel(self, hue: float) -> None:
+        palette = Palette.for_dark(accent_hue=hue)
+        for label in (palette.accent, palette.secondary):
+            assert label.rendered_contrast(palette.panel_bg) >= _WCAG_AA_FLOOR
+
+    def test_for_dark_panel_darker_than_editor(self, dark_theme: Theme) -> None:
+        p = dark_theme.palette
         assert p.panel_bg.lightness < p.background.lightness
 
-    def test_for_dark_derived_alpha_fields(self) -> None:
-        p = Palette.for_dark()
-        assert p.gutter_add.a < 1.0
-        assert p.diff_insert.a < 1.0
-        assert p.error_bg.a == p.warn_bg.a == p.info_bg.a == 1.0
-        assert p.scrollbar_thumb.a < 1.0
-
-    def test_git_decorations_step_away_from_sidebar_surface(self) -> None:
-        light, dark = Palette.for_light(), Palette.for_dark()
+    def test_git_decorations_step_away_from_sidebar_surface(self, light_theme: Theme, dark_theme: Theme) -> None:
+        light, dark = light_theme.palette, dark_theme.palette
         assert light.git_added.lightness < light.success.lightness
         assert light.git_modified.lightness < light.accent.lightness
         assert light.git_deleted.lightness < light.error.lightness
@@ -148,18 +138,18 @@ class TestPalette:
         assert dark.git_modified.lightness > dark.accent.lightness
         assert dark.git_deleted.lightness > dark.error.lightness
 
-    def test_welcome_tile_hover_moves_away_from_resting_tile(self) -> None:
-        light, dark = Palette.for_light(), Palette.for_dark()
+    def test_welcome_tile_hover_moves_away_from_resting_tile(self, light_theme: Theme, dark_theme: Theme) -> None:
+        light, dark = light_theme.palette, dark_theme.palette
         assert light.welcome_tile_hover.lightness < light.panel_bg.lightness
         assert dark.welcome_tile_hover.lightness > dark.panel_bg.lightness
 
-    def test_neutral_derived_fields(self) -> None:
-        p = Palette.for_light()
+    def test_neutral_derived_fields(self, theme_variant: Theme) -> None:
+        p = theme_variant.palette
         assert isinstance(p.btn_secondary_bg, TCol)
         assert isinstance(p.scrollbar_thumb, TCol)
 
-    def test_derived_alpha_fields(self) -> None:
-        p = Palette.for_light()
+    def test_derived_alpha_fields(self, theme_variant: Theme) -> None:
+        p = theme_variant.palette
         assert p.gutter_add.a < 1.0
         assert p.diff_insert.a < 1.0
         assert p.error_bg.a == p.warn_bg.a == p.info_bg.a == 1.0

@@ -277,3 +277,156 @@ This paragraph should fit the preview width while the command wraps or scrolls a
 | ---: | --- | ---: | :---: | --- | --- |
 | 12 | A long description wraps while the status column has room to spare. | 980 | ✅ | UI | Short status labels leave enough room for both prose columns to stay readable. |
 | 13 | The last columns disappear when the editor and preview share a narrow window. | 400 | ⏸️ | Docs | Focus the table and scroll to its last column while the surrounding paragraphs stay in place. |
+
+## SQL highlighting
+
+```sql
+CREATE TABLE customers (
+    customer_id INTEGER PRIMARY KEY,
+    full_name   VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE invoices (
+    invoice_id  INTEGER PRIMARY KEY,
+    customer_id INTEGER NOT NULL,
+    amount      DECIMAL(10, 2) NOT NULL CHECK (amount > 0),
+    paid_on     DATE,
+    FOREIGN KEY (customer_id) REFERENCES customers (customer_id)
+);
+```
+
+```sql
+INSERT INTO customers (customer_id, full_name)
+VALUES (1, 'Sam O''Neil'), (2, 'Lee Chen');
+
+INSERT INTO invoices (invoice_id, customer_id, amount, paid_on)
+VALUES (101, 1, 125.50, NULL),
+       (102, 1,  40.00, DATE '2026-12-01'),
+       (103, 2,  75.25, NULL);
+```
+
+```sql
+-- Show customers with more than 100 outstanding.
+SELECT c.full_name, COUNT(*) AS invoice_count, SUM(i.amount) AS balance
+FROM customers AS c
+JOIN invoices AS i ON i.customer_id = c.customer_id
+WHERE i.paid_on IS NULL
+GROUP BY c.customer_id, c.full_name
+HAVING SUM(i.amount) > 100
+ORDER BY balance DESC;
+```
+
+## PostgreSQL highlighting
+
+The Markdown preview highlights `pgsql` fences. The built-in Markdown editor leaves their contents as plain text.
+
+```pgsql
+CREATE TABLE orders (
+    order_id      text PRIMARY KEY,
+    status        text NOT NULL,
+    version       bigint NOT NULL,
+    last_key      text,
+    last_hash     text,
+    event_id      text,
+    event_payload jsonb,
+    event_pending boolean NOT NULL DEFAULT false,
+    relay_bucket  int NOT NULL
+);
+
+CREATE INDEX orders_event_pending ON orders (relay_bucket, order_id)
+WHERE event_pending;
+```
+
+```pgsql
+BEGIN;
+-- Lock the order before recording the event.
+SELECT status, version, last_key, last_hash
+FROM orders WHERE order_id = :order FOR UPDATE;
+
+UPDATE orders SET
+    status = 'CONFIRMED', version = version + 1,
+    last_key = :key, last_hash = :hash,
+    event_id = 'order:' || order_id || ':v' || (version + 1),
+    event_payload = :payload, event_pending = true
+WHERE order_id = :order;
+COMMIT;
+
+-- Fetch the next batch for this relay.
+SELECT order_id, event_id, event_payload FROM orders
+WHERE event_pending AND relay_bucket = :bucket
+ORDER BY order_id LIMIT 10;
+```
+
+## Mermaid sequence diagram
+
+```mermaid
+---
+config:
+  look: classic
+  layout: dagre
+---
+sequenceDiagram
+    accTitle: A production flag change
+    accDescr: An engineer proposes a change and a second engineer approves it.
+    autonumber
+    participant E as Engineer
+    participant A as Approver
+    participant API as Flag API
+    participant DB as Database
+
+    %% Save the proposal before asking for approval.
+    E->>API: Propose a flag change
+    API->>DB: Store the proposal
+    API-->>E: Change ID
+    A->>API: Approve the change
+    API->>DB: Check the version and apply the change
+    alt Committed
+        DB-->>API: New version
+        API-->>A: Change accepted
+        Note over API,DB: Publish the new version
+    else Version conflict
+        API-->>A: Request a new proposal
+    end
+```
+
+## Mermaid architecture diagram
+
+```mermaid
+architecture-beta
+    group flags(cloud)[Feature flags]
+    service admin(internet)[Admin console]
+    service api(server)[Flag API] in flags
+    service db(database)[Flag store] in flags
+    service relay(server)[Event relay] in flags
+    service cache(disk)[Flag cache] in flags
+
+    %% The relay publishes committed changes to the cache.
+    admin:R --> L:api{group}
+    api:R --> L:db
+    db:B --> T:relay
+    relay:L --> R:cache
+```
+
+## Mermaid flowchart
+
+```mermaid
+flowchart TD
+    accTitle: Approving a flag change
+    accDescr: A second engineer reviews the proposal. A stale version requires a new proposal.
+
+    propose([Propose a change]) --> review{Approved?}
+    review -->|No| rejected([Keep the current flag])
+    review -->|Yes| check{Version still current?}
+    check -->|No| reload[Reload the latest version]
+    reload -.-> propose
+    check -->|Yes| commit[Save the flag and event]
+    commit --> publish([Publish the new version])
+```
+
+## Wide code block
+
+```typescript
+const reportUrl = "https://reports.example.com/v1/deployments/export?environment=production&regions=eu-central-1,eu-west-1,us-east-1,us-west-2,ap-southeast-1&services=orders,payments,shipping,notifications,inventory&fields=environment,service,deploymentRegion,tenantIdentifier,version,healthCheckUrl,workerCount,timeoutMs,retryPolicy,logLevel,buildArtifact,lastVerified,status&sort=deploymentRegion,service,tenantIdentifier&includeArchived=false&timezone=Europe%2FBerlin&format=csv&filename=deployment-summary.csv";
+```
+
+The URL should wrap or scroll inside the code block. Its last segment is `deployment-summary.csv`. This paragraph should stay in place.

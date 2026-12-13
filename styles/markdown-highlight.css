@@ -22,7 +22,7 @@
 }
 
 /* Inline highlighted code (rare, but possible via markdown-it plugins) */
-.rlm-preview :not(pre)>code.hljs {
+.rlm-preview :not(pre) > code.hljs {
     padding: 3px 5px;
 }
 
@@ -37,22 +37,16 @@
     color: var(--rlm-keyword);
 }
 
-/* ── Titles: generic fallback (functions), then specific overrides ── */
-/* hljs uses title for both function and class names.
-   title.function -> hljs-title function_   (function color)
-   title.class    -> hljs-title class_      (type color)
-   bare title     -> hljs-title             (function color fallback) */
+/* Titles default to functions. Highlight.js adds class_ for types. */
 
-.rlm-preview .hljs-title,
-.rlm-preview .hljs-title.function_ {
+.rlm-preview .hljs-title {
     color: var(--rlm-function);
 }
 
 /* ── Types / classes (higher specificity overrides bare .hljs-title) ── */
 
 .rlm-preview .hljs-type,
-.rlm-preview .hljs-title.class_,
-.rlm-preview .hljs-title.class_.inherited__ {
+.rlm-preview .hljs-title.class_ {
     color: var(--rlm-type);
 }
 
@@ -73,21 +67,12 @@
     color: var(--rlm-fg);
 }
 
-/* ── Properties, attributes, variables ── */
+/* ── Properties, attributes, variables and built-ins ── */
 
 .rlm-preview .hljs-property,
 .rlm-preview .hljs-attr,
-.rlm-preview .hljs-attribute {
-    color: var(--rlm-field);
-}
-
+.rlm-preview .hljs-attribute,
 .rlm-preview .hljs-variable,
-.rlm-preview .hljs-variable.constant_ {
-    color: var(--rlm-field);
-}
-
-/* ── Built-ins, symbols ── */
-
 .rlm-preview .hljs-built_in,
 .rlm-preview .hljs-symbol {
     color: var(--rlm-field);
@@ -169,7 +154,12 @@
  * VS Code also gives high contrast light the vscode-high-contrast class, hence the :not().
  */
 
-:where(body:not(.wordWrap)) .rlm-preview pre > code:has(.hljs-addition, .hljs-deletion) {
+.rlm-preview pre > code:has(.hljs-addition, .hljs-deletion) {
+    display: block;
+}
+
+/* Share one width across all lines even when the code viewport scrolls under a fixed copy button. */
+:where(body:not(.wordWrap)) .rlm-preview pre > code > .rlm-diff-lines {
     display: block;
     width: max-content;
     min-width: 100%;

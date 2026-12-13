@@ -11,7 +11,6 @@ class DebugSection(UISection):
     @override
     def build(self, theme: Theme) -> dict[str, TCol]:
         p = theme.palette
-        s = theme.syntax
         e = theme.editor
         fg = p.foreground
 
@@ -30,7 +29,7 @@ class DebugSection(UISection):
             # 4.6:1 on panel_bg (same as sidebar symbol icons).
             "debugTokenExpression.name": e.symbols.variable,
             "debugTokenExpression.type": e.symbols.cls,
-            "debugTokenExpression.value": s.foreground,
+            "debugTokenExpression.value": fg,
             "debugTokenExpression.string": e.symbols.string,
             "debugTokenExpression.number": e.symbols.number,
             "debugTokenExpression.boolean": e.symbols.keyword,

@@ -1,7 +1,6 @@
 """TCol -- immutable OKLCH color wrapper for theme generation.
 
-Wraps coloraide.Color in OKLCH space. All operations return new TCol
-instances. Hex output uses perceptual gamut mapping to sRGB.
+Wraps coloraide.Color in OKLCH space. Color operations leave the original instance unchanged. Hex output uses perceptual gamut mapping to sRGB.
 """
 
 import math
@@ -17,9 +16,7 @@ _SRGB = "srgb"
 _CH_L = "lightness"
 _CH_C = "chroma"
 _CH_H = "hue"
-_CH_R = "red"
-_CH_G = "green"
-_CH_B = "blue"
+_FULL_HUE_ROTATION = 360.0
 _MAX_CHANNEL = 255
 _LAB_D65 = "lab-d65"
 _LAB_MAX_LIGHTNESS = 100.0
@@ -43,10 +40,6 @@ _SHADE_STEPS = {
 }
 
 
-def _to_oklch(c: Color) -> Color:
-    return c.convert(_OKLCH) if c.space() != _OKLCH else c.clone()
-
-
 def _validate_chroma_and_hue(chroma: float, hue: float) -> None:
     if not math.isfinite(chroma) or chroma < 0.0:
         raise ValueError(f"chroma must be finite and >= 0.0, got {chroma}")
@@ -56,13 +49,11 @@ def _validate_chroma_and_hue(chroma: float, hue: float) -> None:
 
 def _build_hex(srgb: Color) -> str:
     """Uppercase hex from a gamut-fitted sRGB Color."""
-    r = round(srgb.get(_CH_R) * _MAX_CHANNEL)
-    g = round(srgb.get(_CH_G) * _MAX_CHANNEL)
-    b = round(srgb.get(_CH_B) * _MAX_CHANNEL)
-    a = round(srgb.alpha() * _MAX_CHANNEL)
-    if a < _MAX_CHANNEL:
-        return f"#{r:02X}{g:02X}{b:02X}{a:02X}"
-    return f"#{r:02X}{g:02X}{b:02X}"
+    # Keep half-even rounding and omit alpha if it rounds to opaque.
+    channels = bytes(round(value * _MAX_CHANNEL) for value in srgb[:])
+    if channels[-1] == _MAX_CHANNEL:
+        channels = channels[:3]
+    return "#" + channels.hex().upper()
 
 
 def _wcag_contrast(foreground: Color, background: Color) -> float:
@@ -95,7 +86,8 @@ class TCol:
     _a: float
 
     def __init__(self, value: Color | str) -> None:
-        oklch = _to_oklch(Color("#" + value.strip().lstrip("#")) if isinstance(value, str) else value)
+        color = Color("#" + value.strip().lstrip("#")) if isinstance(value, str) else value
+        oklch = color.convert(_OKLCH)
         lightness, chroma, hue = oklch.coords()
         alpha = oklch.alpha()
         if not math.isfinite(lightness):
@@ -108,9 +100,16 @@ class TCol:
             _ = oklch.set(_CH_L, bounded)
         if not 0.0 <= alpha <= 1.0:
             raise ValueError(f"alpha must be 0.0-1.0, got {alpha}")
-        # ColorAide uses an undefined hue for neutral colors and resolves it to zero for conversion.
-        hue = 0.0 if math.isnan(hue) else hue
+        # Preserve a neutral seed's explicit hue for operations that add chroma later.
+        if math.isnan(hue):
+            hue = 0.0
         _validate_chroma_and_hue(chroma, hue)
+        if not 0.0 <= hue < _FULL_HUE_ROTATION:
+            hue %= _FULL_HUE_ROTATION
+            # A tiny negative angle can round to 360 after taking the remainder.
+            if hue == _FULL_HUE_ROTATION:
+                hue = 0.0
+            _ = oklch.set(_CH_H, hue)
         srgb = oklch.convert(_SRGB).fit(_SRGB, method=_SRGB_FIT_METHOD)
 
         object.__setattr__(self, "_color", oklch)
@@ -135,7 +134,7 @@ class TCol:
         if not 0.0 <= lightness <= 1.0:
             raise ValueError(f"lightness must be 0.0-1.0, got {lightness}")
         _validate_chroma_and_hue(chroma, hue)
-        return cls(Color(_OKLCH, [lightness, chroma, hue % 360]))
+        return cls(Color(_OKLCH, [lightness, chroma, hue]))
 
     @property
     def hex(self) -> str:
@@ -154,9 +153,9 @@ class TCol:
 
     @property
     def h(self) -> float:
-        """OKLCH hue (0-360).
+        """OKLCH hue in [0, 360).
 
-        0.0 for achromatic colors.
+        0.0 when the hue is undefined.
         """
         return self._h
 
@@ -283,10 +282,10 @@ class TCol:
         """
         if not math.isfinite(degrees):
             raise ValueError(f"degrees must be finite, got {degrees}")
-        if math.isclose(math.remainder(degrees, 360.0), 0.0, abs_tol=1e-9):
+        if math.isclose(math.remainder(degrees, _FULL_HUE_ROTATION), 0.0, abs_tol=1e-9):
             return self
         c = self.color
-        _ = c.set(_CH_H, (self._h + degrees) % 360)
+        _ = c.set(_CH_H, (self._h + degrees) % _FULL_HUE_ROTATION)
         return type(self)(c)
 
     def with_chroma(self, chroma: float) -> Self:
@@ -346,7 +345,7 @@ class TCol:
         _validate_chroma_and_hue(chroma, hue)
         if target_lab_l in (0.0, _LAB_MAX_LIGHTNESS):
             return cls.from_oklch(target_lab_l / _LAB_MAX_LIGHTNESS, 0.0, hue)
-        hue %= 360.0
+        hue %= _FULL_HUE_ROTATION
 
         def residual(ok_l: float) -> float:
             return Color(_OKLCH, [ok_l, chroma, hue]).convert(_LAB_D65).get(_CH_L) - target_lab_l

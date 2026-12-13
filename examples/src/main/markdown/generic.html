@@ -4,9 +4,32 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Generic Markdown — Rider Light Minimal Preview</title>
-	<!-- Load the pinned VS Code preview styles independently so either can fail without blocking the page. -->
-	<style id="vscode-base-styles"></style>
-	<style id="vscode-highlight-styles"></style>
+	<!-- Keep the preview usable offline. A successful fetch replaces these base styles. -->
+	<style id="vscode-base-styles">
+		html, body { padding: 0 26px; }
+		body { padding-top: 1em; }
+		blockquote { margin: 0; border-radius: 2px; }
+		:is(ul, ol) :is(ul, ol):first-child { margin-bottom: 0; }
+		a { text-decoration: none; }
+		a:hover { text-decoration: underline; }
+		h1, h2, h3, h4, h5, h6 { font-weight: 600; margin-block: 24px 16px; line-height: 1.25; }
+		h1, h2 { padding-bottom: 0.3em; }
+		h1 { margin-top: 0; }
+		hr { border: 0; height: 1px; }
+		code { font-family: var(--vscode-editor-font-family); font-size: 1em; line-height: 1.357em; }
+		pre { position: relative; }
+		body.wordWrap pre { white-space: pre-wrap; }
+		pre code { display: inline-block; tab-size: 4; }
+		.code-block-copy-button {
+			position: absolute; top: 8px; right: 8px; width: 28px; height: 28px;
+			border: 1px solid var(--vscode-widget-border); border-radius: 4px;
+			background: var(--vscode-textCodeBlock-background); color: inherit; cursor: pointer; opacity: 0;
+		}
+		pre:hover > .code-block-copy-button, .code-block-copy-button:focus { opacity: 1; }
+	</style>
+	<style id="vscode-highlight-styles">
+		.hljs-addition, .hljs-deletion { display: inline-block; width: 100%; }
+	</style>
 	<script>
 		const vscodeStyles = 'https://raw.githubusercontent.com/microsoft/vscode/b26542a094/extensions/markdown-language-features/media/';
 		for (const [id, file] of [
@@ -29,6 +52,8 @@
 	<link rel="stylesheet" type="text/css" href="../../../../styles/markdown-preview.css">
 	<link rel="stylesheet" type="text/css" href="../../../../styles/markdown-highlight.css">
 	<script defer src="../../../../src/markdown-preview.js"></script>
+	<script defer src="https://cdn.jsdelivr.net/npm/mermaid@12.2.0/dist/mermaid.min.js"
+		integrity="sha384-8xUhuLNMjW/cI2Dacg3DR4WliYznvIg0LVG1stctThKD/YVrJFI9TNCFxft5NYgp" crossorigin="anonymous"></script>
 	<style>
 		:root {
 			--markdown-font-family: 'Segoe UI', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -41,6 +66,8 @@
 			--vscode-editor-font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
 			--vscode-editor-background: var(--rlm-code-bg);
 			--vscode-editor-foreground: var(--rlm-fg);
+			/* Exported widget surfaces are checked against the generated themes in test_css.py. */
+			--vscode-editorWidget-background: #FFFFFF;
 			--vscode-textCodeBlock-background: var(--rlm-panel);
 			--vscode-widget-border: var(--rlm-border);
 			--vscode-textLink-foreground: var(--rlm-accent);
@@ -54,6 +81,7 @@
 		}
 
 		body.vscode-dark {
+			--vscode-editorWidget-background: #322D24;
 			color-scheme: dark;
 		}
 
@@ -78,6 +106,20 @@
 		.rlm-preview pre,
 		.rlm-preview pre code {
 			font-family: var(--vscode-editor-font-family);
+		}
+
+		/* Reproduce the resting viewport supplied by VS Code's Mermaid renderer. */
+		.mermaid-wrapper {
+			position: relative;
+			width: 100%;
+			overflow: hidden;
+			border: 1px solid transparent;
+			border-radius: 4px;
+			margin-bottom: 1em;
+		}
+
+		:where(.mermaid-content) svg {
+			margin-inline: auto;
 		}
 	</style>
 </head>
@@ -209,7 +251,7 @@
 <tr data-line="65" class="code-line" dir="auto">
 <td>port</td>
 <td style="text-align:center">number</td>
-<td style="text-align:right">&quot;5432.123&quot;</td>
+<td style="text-align:right">“5432.123”</td>
 </tr>
 </tbody>
 </table>
@@ -651,7 +693,213 @@ preview-check --theme <span class="hljs-string">&quot;<span class="hljs-variable
 </tbody>
 </table>
 </div>
-</div><div class="code-line" data-line="280"></div></div>
+<h2 data-line="280" class="code-line" dir="auto" id="sql-highlighting">SQL highlighting</h2>
+<pre><code data-line="282" class="code-line language-sql" dir="auto"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> customers (
+    customer_id <span class="hljs-type">INTEGER</span> <span class="hljs-keyword">PRIMARY</span> KEY,
+    full_name   <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">100</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>
+);
 
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> invoices (
+    invoice_id  <span class="hljs-type">INTEGER</span> <span class="hljs-keyword">PRIMARY</span> KEY,
+    customer_id <span class="hljs-type">INTEGER</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>,
+    amount      <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">10</span>, <span class="hljs-number">2</span>) <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">CHECK</span> (amount <span class="hljs-operator">&gt;</span> <span class="hljs-number">0</span>),
+    paid_on     <span class="hljs-type">DATE</span>,
+    <span class="hljs-keyword">FOREIGN</span> KEY (customer_id) <span class="hljs-keyword">REFERENCES</span> customers (customer_id)
+);
+</code></pre>
+<pre><code data-line="297" class="code-line language-sql" dir="auto"><span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> customers (customer_id, full_name)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;Sam O&#x27;&#x27;Neil&#x27;</span>), (<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;Lee Chen&#x27;</span>);
+
+<span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> invoices (invoice_id, customer_id, amount, paid_on)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-number">101</span>, <span class="hljs-number">1</span>, <span class="hljs-number">125.50</span>, <span class="hljs-keyword">NULL</span>),
+       (<span class="hljs-number">102</span>, <span class="hljs-number">1</span>,  <span class="hljs-number">40.00</span>, <span class="hljs-type">DATE</span> <span class="hljs-string">&#x27;2026-12-01&#x27;</span>),
+       (<span class="hljs-number">103</span>, <span class="hljs-number">2</span>,  <span class="hljs-number">75.25</span>, <span class="hljs-keyword">NULL</span>);
+</code></pre>
+<pre><code data-line="307" class="code-line language-sql" dir="auto"><span class="hljs-comment">-- Show customers with more than 100 outstanding.</span>
+<span class="hljs-keyword">SELECT</span> c.full_name, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> invoice_count, <span class="hljs-built_in">SUM</span>(i.amount) <span class="hljs-keyword">AS</span> balance
+<span class="hljs-keyword">FROM</span> customers <span class="hljs-keyword">AS</span> c
+<span class="hljs-keyword">JOIN</span> invoices <span class="hljs-keyword">AS</span> i <span class="hljs-keyword">ON</span> i.customer_id <span class="hljs-operator">=</span> c.customer_id
+<span class="hljs-keyword">WHERE</span> i.paid_on <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> c.customer_id, c.full_name
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">SUM</span>(i.amount) <span class="hljs-operator">&gt;</span> <span class="hljs-number">100</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> balance <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<h2 data-line="318" class="code-line" dir="auto" id="postgresql-highlighting">PostgreSQL highlighting</h2>
+<p data-line="320" class="code-line" dir="auto">The Markdown preview highlights <code>pgsql</code> fences. The built-in Markdown editor leaves their contents as plain text.</p>
+<pre><code data-line="322" class="code-line language-pgsql" dir="auto"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TABLE</span> orders (
+    order_id      <span class="hljs-type">text</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+    status        <span class="hljs-type">text</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>,
+    <span class="hljs-keyword">version</span>       <span class="hljs-type">bigint</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>,
+    last_key      <span class="hljs-type">text</span>,
+    last_hash     <span class="hljs-type">text</span>,
+    event_id      <span class="hljs-type">text</span>,
+    event_payload <span class="hljs-type">jsonb</span>,
+    event_pending <span class="hljs-type">boolean</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">false</span>,
+    relay_bucket  <span class="hljs-type">int</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>
+);
+
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">INDEX</span> orders_event_pending <span class="hljs-keyword">ON</span> orders (relay_bucket, order_id)
+<span class="hljs-keyword">WHERE</span> event_pending;
+</code></pre>
+<pre><code data-line="339" class="code-line language-pgsql" dir="auto"><span class="hljs-keyword">BEGIN</span>;
+<span class="hljs-comment">-- Lock the order before recording the event.</span>
+<span class="hljs-keyword">SELECT</span> status, <span class="hljs-keyword">version</span>, last_key, last_hash
+<span class="hljs-keyword">FROM</span> orders <span class="hljs-keyword">WHERE</span> order_id = :<span class="hljs-keyword">order</span> <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">UPDATE</span>;
+
+<span class="hljs-keyword">UPDATE</span> orders <span class="hljs-keyword">SET</span>
+    status = <span class="hljs-string">&#x27;CONFIRMED&#x27;</span>, version = <span class="hljs-keyword">version</span> + <span class="hljs-number">1</span>,
+    last_key = :key, last_hash = :hash,
+    event_id = <span class="hljs-string">&#x27;order:&#x27;</span> || order_id || <span class="hljs-string">&#x27;:v&#x27;</span> || (<span class="hljs-keyword">version</span> + <span class="hljs-number">1</span>),
+    event_payload = :payload, event_pending = <span class="hljs-keyword">true</span>
+<span class="hljs-keyword">WHERE</span> order_id = :<span class="hljs-keyword">order</span>;
+<span class="hljs-keyword">COMMIT</span>;
+
+<span class="hljs-comment">-- Fetch the next batch for this relay.</span>
+<span class="hljs-keyword">SELECT</span> order_id, event_id, event_payload <span class="hljs-keyword">FROM</span> orders
+<span class="hljs-keyword">WHERE</span> event_pending <span class="hljs-keyword">AND</span> relay_bucket = :bucket
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> order_id <span class="hljs-keyword">LIMIT</span> <span class="hljs-number">10</span>;
+</code></pre>
+<h2 data-line="359" class="code-line" dir="auto" id="mermaid-sequence-diagram">Mermaid sequence diagram</h2>
+<pre data-line="361" class="code-line" data-mermaid dir="auto">---
+config:
+  look: classic
+  layout: dagre
+---
+sequenceDiagram
+    accTitle: A production flag change
+    accDescr: An engineer proposes a change and a second engineer approves it.
+    autonumber
+    participant E as Engineer
+    participant A as Approver
+    participant API as Flag API
+    participant DB as Database
+
+    %% Save the proposal before asking for approval.
+    E-&gt;&gt;API: Propose a flag change
+    API-&gt;&gt;DB: Store the proposal
+    API--&gt;&gt;E: Change ID
+    A-&gt;&gt;API: Approve the change
+    API-&gt;&gt;DB: Check the version and apply the change
+    alt Committed
+        DB--&gt;&gt;API: New version
+        API--&gt;&gt;A: Change accepted
+        Note over API,DB: Publish the new version
+    else Version conflict
+        API--&gt;&gt;A: Request a new proposal
+    end</pre>
+<h2 data-line="391" class="code-line" dir="auto" id="mermaid-architecture-diagram">Mermaid architecture diagram</h2>
+<pre data-line="393" class="code-line" data-mermaid dir="auto">architecture-beta
+    group flags(cloud)[Feature flags]
+    service admin(internet)[Admin console]
+    service api(server)[Flag API] in flags
+    service db(database)[Flag store] in flags
+    service relay(server)[Event relay] in flags
+    service cache(disk)[Flag cache] in flags
+
+    %% The relay publishes committed changes to the cache.
+    admin:R --&gt; L:api{group}
+    api:R --&gt; L:db
+    db:B --&gt; T:relay
+    relay:L --&gt; R:cache</pre>
+<h2 data-line="409" class="code-line" dir="auto" id="mermaid-flowchart">Mermaid flowchart</h2>
+<pre data-line="411" class="code-line" data-mermaid dir="auto">flowchart TD
+    accTitle: Approving a flag change
+    accDescr: A second engineer reviews the proposal. A stale version requires a new proposal.
+
+    propose([Propose a change]) --&gt; review{Approved?}
+    review --&gt;|No| rejected([Keep the current flag])
+    review --&gt;|Yes| check{Version still current?}
+    check --&gt;|No| reload[Reload the latest version]
+    reload -.-&gt; propose
+    check --&gt;|Yes| commit[Save the flag and event]
+    commit --&gt; publish([Publish the new version])</pre>
+<h2 data-line="425" class="code-line" dir="auto" id="wide-code-block">Wide code block</h2>
+<pre><code data-line="427" class="code-line language-typescript" dir="auto"><span class="hljs-keyword">const</span> reportUrl = <span class="hljs-string">&quot;https://reports.example.com/v1/deployments/export?environment=production&amp;regions=eu-central-1,eu-west-1,us-east-1,us-west-2,ap-southeast-1&amp;services=orders,payments,shipping,notifications,inventory&amp;fields=environment,service,deploymentRegion,tenantIdentifier,version,healthCheckUrl,workerCount,timeoutMs,retryPolicy,logLevel,buildArtifact,lastVerified,status&amp;sort=deploymentRegion,service,tenantIdentifier&amp;includeArchived=false&amp;timezone=Europe%2FBerlin&amp;format=csv&amp;filename=deployment-summary.csv&quot;</span>;
+</code></pre>
+<p data-line="431" class="code-line" dir="auto">The URL should wrap or scroll inside the code block. Its last segment is <code>deployment-summary.csv</code>. This paragraph should stay in place.</p>
+</div><div class="code-line" data-line="433"></div></div>
+	<script type="module">
+		// The native preview adds these buttons after rendering the Markdown.
+		for (const code of document.querySelectorAll('.rlm-preview pre > code')) {
+			const button = document.createElement('button');
+			button.className = 'code-block-copy-button';
+			button.setAttribute('aria-label', 'Copy code block');
+			button.textContent = '⧉';
+			button.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(code.textContent);
+					button.textContent = '✓';
+					setTimeout(() => { button.textContent = '⧉'; }, 2000);
+				} catch {
+					window.getSelection().selectAllChildren(code);
+				}
+			});
+			code.after(button);
+		}
+
+		const { mermaid } = window;
+		if (mermaid) {
+			const toggle = document.getElementById('preview-dark');
+			const diagrams = [...document.querySelectorAll('pre[data-mermaid]')].map(node => ({
+				node, source: node.textContent
+			}));
+			let revision = 0;
+			async function renderDiagrams() {
+				const current = ++revision;
+				// Mirror the native renderer's chart, surface and label colors without a VS Code host.
+				const styles = getComputedStyle(document.body);
+				const color = name => styles.getPropertyValue(`--rlm-${name}`).trim();
+				const widget = styles.getPropertyValue('--vscode-editorWidget-background').trim();
+				mermaid.initialize({
+					startOnLoad: false,
+					look: 'classic',
+					flowchart: { layout: 'dagre' },
+					theme: 'base',
+					themeVariables: {
+						darkMode: toggle.checked,
+						fontFamily: 'Segoe UI',
+						fontSize: styles.fontSize,
+						background: color('code-bg'),
+						textColor: color('fg'),
+						primaryColor: widget,
+						primaryTextColor: color('fg'),
+						mainBkg: widget,
+						primaryBorderColor: color('accent'),
+						nodeBorder: color('accent'),
+						secondaryColor: color('code-bg'),
+						secondaryTextColor: color('fg'),
+						secondaryBorderColor: color('border'),
+						tertiaryColor: color('panel'),
+						tertiaryTextColor: color('fg'),
+						tertiaryBorderColor: color('border'),
+						lineColor: color('accent'),
+						edgeLabelBackground: color('code-bg'),
+						clusterBkg: color('code-bg'),
+						clusterBorder: color('muted'),
+						noteBkgColor: color('panel'),
+						noteTextColor: color('fg'),
+						noteBorderColor: color('border'),
+					},
+					suppressErrorRendering: true,
+				});
+				for (const { node, source } of diagrams) {
+					try {
+						const { svg } = await mermaid.render(`diagram-${node.dataset.line}-${current}`, source);
+						if (current !== revision) return;
+						// Match the native DOM so the linked preview CSS controls the result.
+						node.style.all = 'unset';
+						node.innerHTML = `<div class="mermaid-wrapper"><div class="mermaid-content"><div class="mermaid">${svg}</div></div></div>`;
+					} catch (error) {
+						if (current !== revision) return;
+						node.style.removeProperty('all');
+						node.textContent = source;
+						console.error('Could not render Mermaid diagram', error);
+					}
+				}
+			}
+			toggle.addEventListener('change', renderDiagrams);
+			renderDiagrams();
+		}
+	</script>
 </body>
 </html>

@@ -4,8 +4,10 @@ const assert = require('node:assert/strict');
 const Module = require('node:module');
 const { beforeEach, describe, test } = require('node:test');
 const MarkdownIt = require('markdown-it');
+const { contributes } = require('../package.json');
 
 const SETTING = 'rider-light-minimal.markdownPreview.enabled';
+const settingDefault = contributes.configuration.properties[SETTING].default;
 const TABLE = '| Name | Value |\n| --- | ---: |\n| Port | 5432 |\n';
 
 const fake = {
@@ -23,6 +25,8 @@ const vscodeFake = {
             return {
                 get(key, fallback) {
                     const fullKey = `${section}.${key}`;
+                    assert.equal(fullKey, SETTING);
+                    assert.equal(fallback, settingDefault);
                     return fake.settings.has(fullKey) ? fake.settings.get(fullKey) : fallback;
                 },
             };
@@ -98,12 +102,35 @@ describe('extendMarkdownIt', () => {
         assert.equal(api.extendMarkdownIt(md), md);
     });
 
+    test('honors the manifest default when no setting override is supplied', () => {
+        assert.equal(contributes.configuration.properties[SETTING].scope, 'window');
+        const { api } = activate();
+        const md = api.extendMarkdownIt(new MarkdownIt());
+        const stock = stockRender('# Title');
+        const expected = settingDefault ? `<div class="rlm-preview">${stock}</div>` : stock;
+
+        assert.equal(md.render('# Title'), expected);
+    });
+
     test('wraps the rendered preview in the rlm-preview container when the setting is enabled', () => {
         fake.settings.set(SETTING, true);
         const { api } = activate();
         const md = api.extendMarkdownIt(new MarkdownIt());
 
         assert.equal(md.render('# Title'), `<div class="rlm-preview">${stockRender('# Title')}</div>`);
+    });
+
+    test('preserves the host highlighter and its rendered code', () => {
+        const { api } = activate();
+        const highlight = () => '<span class="hljs-keyword">SELECT</span> :id\n';
+        const md = new MarkdownIt({ highlight });
+        const source = '~~~sql\nSELECT :id\n~~~';
+        const original = md.render(source);
+
+        api.extendMarkdownIt(md);
+
+        assert.equal(md.options.highlight, highlight);
+        assert.equal(md.render(source), `<div class="rlm-preview">${original}</div>`);
     });
 
     test('renders byte-identical to stock markdown-it when the setting is disabled', () => {

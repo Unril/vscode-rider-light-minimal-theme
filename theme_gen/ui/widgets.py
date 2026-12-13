@@ -60,8 +60,9 @@ class WidgetSection(UISection):
             "peekViewTitleDescription.foreground": p.fg_muted,
             "peekViewResult.fileForeground": fg,
             "peekViewResult.lineForeground": p.fg_muted,
-            "peekViewEditor.matchHighlightBackground": e.widgets.peek_match_hl,
-            "peekViewResult.matchHighlightBackground": e.widgets.peek_match_hl,
+            "peekViewEditor.matchHighlightBackground": e.widgets.peek_editor_match,
+            "peekViewEditor.matchHighlightBorder": e.widgets.peek_editor_match_border,
+            "peekViewResult.matchHighlightBackground": e.widgets.peek_result_match,
             # Notifications -- elevated (float on top of the UI)
             "notifications.background": p.surface_elevated,
             "notifications.foreground": fg,

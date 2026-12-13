@@ -1,5 +1,6 @@
 """Tests for SyntaxPalette, EditorPalette, and Theme."""
 
+from collections.abc import Iterator
 from dataclasses import fields as dc_fields
 from typing import cast
 
@@ -19,7 +20,7 @@ from theme_gen.palette.editor import (
 from theme_gen.palette.palette import Palette
 from theme_gen.palette.syntax import SyntaxPalette
 from theme_gen.palette.theme import Theme
-from theme_gen.pipeline import build_theme_document
+from theme_gen.pipeline import ThemeDocument
 
 _WCAG_AA = 4.5
 _DARK_SYNTAX_CONTRAST_CEILING = 8.6
@@ -170,9 +171,8 @@ class TestSyntaxPalette:
         assert all(color.c == 0.0 for color in syntax.editor_depth_colors)
         assert all(color.c == 0.0 for color in syntax.hue_shifted_quote)
 
-    def test_create_produces_all_roles(self) -> None:
-        bg = TCol.from_hex("#FFFFFF")
-        sp = SyntaxPalette.create(background=bg)
+    def test_create_produces_all_roles(self, theme_variant: Theme) -> None:
+        sp = theme_variant.syntax
         roles = [
             "keyword",
             "control",
@@ -205,30 +205,6 @@ class TestSyntaxPalette:
 class TestSyntaxPaletteDark:
     _DARK_BG: TCol = TCol.from_oklch(0.25, 0.018, 82.0)
 
-    def test_create_produces_all_roles(self) -> None:
-        sp = SyntaxPalette.create(background=self._DARK_BG, is_dark=True)
-        roles = [
-            "keyword",
-            "control",
-            "type",
-            "function",
-            "string",
-            "number",
-            "comment",
-            "function_decl",
-            "namespace",
-            "field",
-            "field_const",
-            "escape",
-            "metadata",
-            "enum_member",
-            "param",
-            "punct",
-            "deprecated",
-        ]
-        for role in roles:
-            assert isinstance(getattr(sp, role), TCol)
-
     def test_foreground_is_light(self) -> None:
         sp = SyntaxPalette.create(background=self._DARK_BG, is_dark=True)
         assert sp.foreground.lightness > _FG_LIGHT_MIN
@@ -246,11 +222,8 @@ class TestSyntaxPaletteDark:
 
 
 class TestEditorPalette:
-    def test_create_produces_all_fields(self) -> None:
-        bg = TCol.from_hex("#FFFFFF")
-        sp = SyntaxPalette.create(background=bg)
-        p = Palette.for_light()
-        ep = EditorPalette.create(sp, p)
+    def test_create_produces_all_fields(self, theme_variant: Theme) -> None:
+        ep = theme_variant.editor
         assert isinstance(ep.chrome.caret, TCol)
         assert isinstance(ep.selection.primary, TCol)
         assert isinstance(ep.symbols.cls, TCol)
@@ -264,19 +237,8 @@ class TestEditorPalette:
         assert ep.symbols.cls == sp.type
         assert ep.symbols.function == sp.function
 
-
-class TestEditorPaletteDark:
-    def test_create_produces_all_fields(self) -> None:
-        t = Theme.create(is_dark=True)
-        ep = t.editor
-        assert isinstance(ep.chrome.caret, TCol)
-        assert isinstance(ep.selection.primary, TCol)
-        assert isinstance(ep.symbols.cls, TCol)
-        assert isinstance(ep.output.error, TCol)
-
-    def test_all_opaque_colors_in_lightness_range(self) -> None:
-        t = Theme.create(is_dark=True)
-        ep = t.editor
+    def test_dark_opaque_colors_in_lightness_range(self, dark_theme: Theme) -> None:
+        ep = dark_theme.editor
         sub_palettes: list[
             tuple[str, SymbolColors | OutputColors | EditorChrome | SelectionColors | WidgetColors | AnsiColors]
         ] = [
@@ -298,16 +260,42 @@ class TestEditorPaletteDark:
 
 
 class TestAnsiColors:
-    def test_neutral_ramp_is_ordered_in_both_variants(self) -> None:
-        for is_dark in (False, True):
-            ansi = Theme.create(is_dark=is_dark).editor.ansi
-            assert ansi.bright_white.lightness > ansi.white.lightness > ansi.bright_black.lightness
+    def test_neutral_ramp_is_ordered_in_both_variants(self, theme_variant: Theme) -> None:
+        ansi = theme_variant.editor.ansi
+        assert ansi.bright_white.lightness > ansi.white.lightness > ansi.bright_black.lightness
 
-    def test_black_sits_on_the_variant_side_of_the_terminal_background(self) -> None:
-        light, dark = Theme.create(is_dark=False), Theme.create(is_dark=True)
-        assert light.editor.ansi.black.lightness < light.palette.background.lightness
-        # Dark: ANSI black must sit ABOVE the terminal background or dim CLI output vanishes.
-        assert dark.editor.ansi.black.lightness > dark.palette.background.lightness
+    def test_black_sits_on_the_variant_side_of_the_terminal_background(
+        self, light_theme: Theme, dark_theme: Theme
+    ) -> None:
+        assert light_theme.editor.ansi.black.lightness < light_theme.palette.background.lightness
+        assert dark_theme.editor.ansi.black.lightness > dark_theme.palette.background.lightness
+
+
+def _token_foregrounds(document: ThemeDocument, *, include_output: bool = False) -> Iterator[tuple[str, str]]:
+    for rule in document["tokenColors"]:
+        scope = rule["scope"]
+        if not include_output and isinstance(scope, str) and scope.startswith("token."):
+            continue
+        if fg := cast("dict[str, str]", rule["settings"]).get("foreground"):
+            yield f"TextMate {rule['name']}", fg
+    for scope, style in document["semanticTokenColors"].items():
+        if fg := style if isinstance(style, str) else style.get("foreground"):
+            yield f"semantic {scope}", fg
+    for key, fg in document["colors"].items():
+        if key.startswith("editorBracketHighlight."):
+            yield key, fg
+
+
+def _peek_surfaces(colors: dict[str, str]) -> Iterator[tuple[str, TCol]]:
+    # Peek References and Call Hierarchy paint the match between line and word highlights.
+    panel = TCol(colors["peekViewEditor.background"])
+    current = TCol(colors["editor.lineHighlightBackground"]).over(panel)
+    match = TCol(colors["peekViewEditor.matchHighlightBackground"])
+    for line, backing in (("other", panel), ("current", current)):
+        surface = match.over(backing)
+        yield f"Peek {line} line", surface
+        for key in ("editor.wordHighlightBackground", "editor.wordHighlightStrongBackground"):
+            yield f"Peek {line} line + {key}", TCol(colors[key]).over(surface)
 
 
 class TestTheme:
@@ -325,13 +313,11 @@ class TestTheme:
         assert isinstance(t.editor, EditorPalette)
         assert t.is_dark is True
 
-    def test_dark_palette_background_is_dark(self) -> None:
-        t = Theme.create(is_dark=True)
-        assert t.palette.background.lightness < _DARK_BG_MAX_LIGHTNESS
+    def test_dark_palette_background_is_dark(self, dark_theme: Theme) -> None:
+        assert dark_theme.palette.background.lightness < _DARK_BG_MAX_LIGHTNESS
 
-    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
-    def test_emitted_syntax_colors_pass_wcag_aa(self, *, is_dark: bool) -> None:
-        syntax = Theme.create(is_dark=is_dark).syntax
+    def test_emitted_syntax_colors_pass_wcag_aa(self, theme_variant: Theme) -> None:
+        syntax = theme_variant.syntax
         background = Color(syntax.background.hex)
         for field in dc_fields(syntax):
             value = cast("object", getattr(syntax, field.name))
@@ -340,19 +326,9 @@ class TestTheme:
         for color in syntax.hue_shifted:
             assert Color(color.hex).contrast(background) >= _WCAG_AA, color.hex
 
-    def test_dark_syntax_and_bracket_pairs_stay_below_contrast_ceiling(self) -> None:
-        document = build_theme_document(is_dark=True)
-        colors = document["colors"]
+    def test_dark_syntax_and_bracket_pairs_stay_below_contrast_ceiling(self, dark_theme_output: ThemeDocument) -> None:
+        colors = dark_theme_output["colors"]
         background = TCol(colors["editor.background"])
-        editor_foreground = colors["editor.foreground"]
-        token_foregrounds = [
-            (f"TextMate {rule['name']}", cast("dict[str, str]", rule["settings"]).get("foreground"))
-            for rule in document["tokenColors"]
-        ]
-        token_foregrounds.extend(
-            (f"semantic {scope}", style if isinstance(style, str) else style.get("foreground"))
-            for scope, style in document["semanticTokenColors"].items()
-        )
         plain_roles = {
             "semantic label",
             "semantic preprocessorText:csharp",
@@ -363,37 +339,20 @@ class TestTheme:
             "TextMate Markdown body text",
             "TextMate Markdown fenced code body",
         }
-        foregrounds = [
-            (name, fg)
-            for name, fg in token_foregrounds
-            if fg is not None and (name not in plain_roles or fg != editor_foreground)
-        ]
-        foregrounds.extend(
-            (key, fg) for key, fg in colors.items() if key.startswith("editorBracketHighlight.foreground")
-        )
-        for name, fg in foregrounds:
+        for name, fg in _token_foregrounds(dark_theme_output, include_output=True):
+            if name in plain_roles and fg == colors["editor.foreground"]:
+                continue
             ratio = TCol(fg).rendered_contrast(background)
             assert ratio <= _DARK_SYNTAX_CONTRAST_CEILING, f"{name} ({fg}) on editor.background: {ratio:.2f}"
 
-    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
-    def test_syntax_stays_readable_on_editor_highlights(self, *, is_dark: bool) -> None:
-        syntax = Theme.create(is_dark=is_dark).syntax
-        syntax_colors = [
-            (field.name, TCol(value.hex))
-            for field in dc_fields(syntax)
-            if field.name != "background" and isinstance(value := cast("object", getattr(syntax, field.name)), TCol)
-        ]
-        document = build_theme_document(is_dark=is_dark)
-        for rule in document["tokenColors"]:
-            name = cast("str", rule["name"])
-            if name.startswith(("Markdown H", "Markdown heading ", "Invalid ")) or name == "Markup deleted":
-                settings = cast("dict[str, str]", rule["settings"])
-                syntax_colors.append((name, TCol(settings["foreground"])))
-        colors = {key: TCol(value) for key, value in document["colors"].items()}
-        syntax_colors.extend(
-            (key, color) for key, color in colors.items() if key.startswith("editorBracketHighlight.foreground")
-        )
-        editor = colors["editor.background"]
+    def test_syntax_stays_readable_on_editor_highlights(self, variant_theme_output: ThemeDocument) -> None:
+        colors = variant_theme_output["colors"]
+        editor = TCol(colors["editor.background"])
+        # Several scopes use the same foreground. Measure each emitted color once per surface.
+        roles = {fg: role for role, fg in _token_foregrounds(variant_theme_output)}
+        assert "editorBracketHighlight.unexpectedBracket.foreground" in colors
+        foregrounds = [(role, TCol(fg)) for fg, role in roles.items()]
+        surfaces = dict(_peek_surfaces(colors))
         for key in (
             "editor.selectionBackground",
             "editor.inactiveSelectionBackground",
@@ -409,16 +368,48 @@ class TestTheme:
             "diffEditor.insertedTextBackground",
             "diffEditor.removedTextBackground",
         ):
-            backing = colors[key.replace("Text", "Line")].over(editor) if key.startswith("diffEditor.") else editor
-            surface = colors[key].over(backing)
-            for role, color in syntax_colors:
+            backing = editor
+            if key.startswith("diffEditor."):
+                backing = TCol(colors[key.replace("Text", "Line")]).over(editor)
+            surfaces[key] = TCol(colors[key]).over(backing)
+        for key, surface in surfaces.items():
+            for role, color in foregrounds:
                 ratio = color.contrast(surface)
                 assert ratio >= _WCAG_AA, f"{role} on {key}: {ratio:.2f}"
 
-    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
-    def test_editor_selection_and_find_fills_increase_in_strength(self, *, is_dark: bool) -> None:
-        colors = {key: TCol(value) for key, value in build_theme_document(is_dark=is_dark)["colors"].items()}
-        editor = colors["editor.background"]
+    def test_log_tokens_on_panel_and_editor_selections(self, variant_theme_output: ThemeDocument) -> None:
+        colors = variant_theme_output["colors"]
+        # The workbench only suppresses its fallback rules when the info scope is a string.
+        tokens = {
+            scope: TCol(cast("dict[str, str]", rule["settings"])["foreground"])
+            for rule in variant_theme_output["tokenColors"]
+            if isinstance(scope := rule["scope"], str) and scope.startswith("token.")
+        }
+        assert tokens.keys() == {"token.info-token", "token.warn-token", "token.error-token", "token.debug-token"}
+        # Native log channels and .log files use the built-in text.log grammar.
+        log = {
+            scope: TCol(cast("dict[str, str]", rule["settings"])["foreground"])
+            for rule in variant_theme_output["tokenColors"]
+            if isinstance(scopes := rule["scope"], list)
+            for scope in cast("list[str]", scopes)
+            if scope.startswith("text.log ")
+        }
+        assert log["text.log log.info"] == tokens["token.info-token"]
+        assert log["text.log log.warning"] == tokens["token.warn-token"]
+        assert log["text.log log.error"] == tokens["token.error-token"]
+        assert log["text.log log.debug"] == tokens["token.debug-token"]
+        assert "text.log log.date" in log
+        for key in ("outputView.background", "editor.background"):
+            base = TCol(colors[key])
+            active = TCol(colors["editor.selectionBackground"]).over(base)
+            inactive = TCol(colors["editor.inactiveSelectionBackground"]).over(base)
+            for name, color in log.items():
+                for surface in (base, active, inactive):
+                    assert color.contrast(surface) >= _WCAG_AA, (name, key, surface.hex)
+
+    def test_editor_selection_and_find_fills_increase_in_strength(self, variant_theme_output: ThemeDocument) -> None:
+        colors = variant_theme_output["colors"]
+        editor = TCol(colors["editor.background"])
         keys = (
             "editor.hoverHighlightBackground",
             "editor.inactiveSelectionBackground",
@@ -426,14 +417,12 @@ class TestTheme:
             "editor.findMatchBackground",
             "editor.selectionBackground",
         )
-        contrasts = [colors[key].over(editor).contrast(editor) for key in keys]
+        contrasts = [TCol(colors[key]).over(editor).contrast(editor) for key in keys]
         assert contrasts == sorted(set(contrasts))
 
-    @pytest.mark.parametrize("is_dark", [False, True], ids=["light", "dark"])
-    def test_emitted_chromatic_ansi_colors_pass_wcag_aa(self, *, is_dark: bool) -> None:
-        theme = Theme.create(is_dark=is_dark)
-        colors = theme.editor.ansi
-        background = Color(theme.palette.background.hex)
+    def test_emitted_chromatic_ansi_colors_pass_wcag_aa(self, theme_variant: Theme) -> None:
+        colors = theme_variant.editor.ansi
+        background = Color(theme_variant.palette.background.hex)
         for field in dc_fields(colors):
             # The neutral slots intentionally preserve a terminal black-to-white ramp.
             if not field.name.endswith(("black", "white")):

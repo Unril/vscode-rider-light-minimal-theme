@@ -1,14 +1,14 @@
 schema: token-scope-export/v1
 note: Semantic tokens come from VS Code built-in semantic-token commands. TextMate scopes are re-tokenized from the contributed grammar.
 positionEncoding: { lines: 1-based, columns: 0-based, endColumn: exclusive }
-exportedAt: 2026-12-10T19:04:40.889Z
+exportedAt: 2026-12-13T00:15:48.170Z
 source:
   languageId: markdown
-  version: 5
+  version: 2
   path: c:\Users\xunri\projects\vscode-rider-light-minimal-theme\examples\src\main\markdown\generic.md
 grammar: text.html.markdown
 semanticLegend: null
-stats: { lineCount: 280, semanticTokenCount: 0, textmateTokenCount: 2179, exportedSegmentCount: 1380 }
+stats: { lineCount: 433, semanticTokenCount: 0, textmateTokenCount: 2833, exportedSegmentCount: 1881 }
 lines:
   - lineNumber: 1
     sourceText: ---
@@ -4768,3 +4768,1890 @@ lines:
       - text: '|'
         textmate: { scope: punctuation.definition.table.markdown, rest: [ text.html.markdown, markup.table.markdown ] }
         span: [ 199, 200 ]
+  - lineNumber: 281
+    sourceText: '## SQL highlighting'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: SQL highlighting
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 19 ]
+  - lineNumber: 283
+    sourceText: '```sql'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: sql
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 6 ]
+  - lineNumber: 284
+    sourceText: CREATE TABLE customers (
+    segments:
+      - text: CREATE
+        textmate: { scope: keyword.other.create.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, meta.create.sql ] }
+        span: [ 0, 6 ]
+      - text: TABLE
+        textmate: { scope: keyword.other.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, meta.create.sql ] }
+        span: [ 7, 12 ]
+      - text: customers
+        textmate: { scope: entity.name.function.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, meta.create.sql ] }
+        span: [ 13, 22 ]
+      - text: ' ('
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 22, 24 ]
+  - lineNumber: 285
+    sourceText: '    customer_id INTEGER PRIMARY KEY,'
+    segments:
+      - text: '    customer_id '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 16 ]
+      - text: INTEGER
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 23 ]
+      - text: PRIMARY KEY
+        textmate: { scope: storage.modifier.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 35 ]
+      - text: ','
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 35, 36 ]
+  - lineNumber: 286
+    sourceText: '    full_name   VARCHAR(100) NOT NULL'
+    segments:
+      - text: '    full_name   '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 16 ]
+      - text: VARCHAR
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 23 ]
+      - text: (
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 23, 24 ]
+      - text: '100'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 27 ]
+      - text: )
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 27, 28 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 29, 37 ]
+  - lineNumber: 287
+    sourceText: );
+    segments:
+      - text: );
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 2 ]
+  - lineNumber: 289
+    sourceText: CREATE TABLE invoices (
+    segments:
+      - text: CREATE
+        textmate: { scope: keyword.other.create.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, meta.create.sql ] }
+        span: [ 0, 6 ]
+      - text: TABLE
+        textmate: { scope: keyword.other.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, meta.create.sql ] }
+        span: [ 7, 12 ]
+      - text: invoices
+        textmate: { scope: entity.name.function.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, meta.create.sql ] }
+        span: [ 13, 21 ]
+      - text: ' ('
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 21, 23 ]
+  - lineNumber: 290
+    sourceText: '    invoice_id  INTEGER PRIMARY KEY,'
+    segments:
+      - text: '    invoice_id  '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 16 ]
+      - text: INTEGER
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 23 ]
+      - text: PRIMARY KEY
+        textmate: { scope: storage.modifier.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 35 ]
+      - text: ','
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 35, 36 ]
+  - lineNumber: 291
+    sourceText: '    customer_id INTEGER NOT NULL,'
+    segments:
+      - text: '    customer_id '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 16 ]
+      - text: INTEGER
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 23 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 32 ]
+      - text: ','
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 32, 33 ]
+  - lineNumber: 292
+    sourceText: '    amount      DECIMAL(10, 2) NOT NULL CHECK (amount > 0),'
+    segments:
+      - text: '    amount      '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 16 ]
+      - text: DECIMAL
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 23 ]
+      - text: (
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 23, 24 ]
+      - text: '10'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 26 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 26, 28 ]
+      - text: '2'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 28, 29 ]
+      - text: ') '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 29, 31 ]
+      - text: NOT NULL
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 31, 39 ]
+      - text: CHECK
+        textmate: { scope: storage.modifier.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 40, 45 ]
+      - text: ' (amount '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 45, 54 ]
+      - text: '>'
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 54, 55 ]
+      - text: '0'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 56, 57 ]
+      - text: ),
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 57, 59 ]
+  - lineNumber: 293
+    sourceText: '    paid_on     DATE,'
+    segments:
+      - text: '    paid_on     '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 16 ]
+      - text: DATE
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 20 ]
+      - text: ','
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 20, 21 ]
+  - lineNumber: 294
+    sourceText: '    FOREIGN KEY (customer_id) REFERENCES customers (customer_id)'
+    segments:
+      - text: FOREIGN KEY
+        textmate: { scope: storage.modifier.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 4, 15 ]
+      - text: ' (customer_id) '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 15, 30 ]
+      - text: REFERENCES
+        textmate: { scope: storage.modifier.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 30, 40 ]
+      - text: ' customers (customer_id)'
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 40, 64 ]
+  - lineNumber: 295
+    sourceText: );
+    segments:
+      - text: );
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 2 ]
+  - lineNumber: 296
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 298
+    sourceText: '```sql'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: sql
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 6 ]
+  - lineNumber: 299
+    sourceText: INSERT INTO customers (customer_id, full_name)
+    segments:
+      - text: INSERT INTO
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 11 ]
+      - text: ' customers (customer_id, full_name)'
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 11, 46 ]
+  - lineNumber: 300
+    sourceText: VALUES (1, 'Sam O''Neil'), (2, 'Lee Chen');
+    segments:
+      - text: VALUES
+        textmate: { scope: keyword.other.DML.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 6 ]
+      - text: ' ('
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 6, 8 ]
+      - text: '1'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 8, 9 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 9, 11 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 11, 12 ]
+      - text: Sam O
+        textmate: { scope: string.quoted.single.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 12, 17 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 17, 18 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 18, 19 ]
+      - text: Neil
+        textmate: { scope: string.quoted.single.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 19, 23 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 23, 24 ]
+      - text: ), (
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 24, 28 ]
+      - text: '2'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 28, 29 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 29, 31 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 31, 32 ]
+      - text: Lee Chen
+        textmate: { scope: string.quoted.single.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 32, 40 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 40, 41 ]
+      - text: );
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 41, 43 ]
+  - lineNumber: 302
+    sourceText: INSERT INTO invoices (invoice_id, customer_id, amount, paid_on)
+    segments:
+      - text: INSERT INTO
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 11 ]
+      - text: ' invoices (invoice_id, customer_id, amount, paid_on)'
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 11, 63 ]
+  - lineNumber: 303
+    sourceText: VALUES (101, 1, 125.50, NULL),
+    segments:
+      - text: VALUES
+        textmate: { scope: keyword.other.DML.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 6 ]
+      - text: ' ('
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 6, 8 ]
+      - text: '101'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 8, 11 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 11, 13 ]
+      - text: '1'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 13, 14 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 14, 16 ]
+      - text: '125'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 19 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 19, 20 ]
+      - text: '50'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 20, 22 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 22, 24 ]
+      - text: 'NULL'
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 28 ]
+      - text: ),
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 28, 30 ]
+  - lineNumber: 304
+    sourceText: "       (102, 1,  40.00, DATE '2026-12-01'),"
+    segments:
+      - text: '       ('
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 8 ]
+      - text: '102'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 8, 11 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 11, 13 ]
+      - text: '1'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 13, 14 ]
+      - text: ',  '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 14, 17 ]
+      - text: '40'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 17, 19 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 19, 20 ]
+      - text: '00'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 20, 22 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 22, 24 ]
+      - text: DATE
+        textmate: { scope: storage.type.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 28 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.begin.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 29, 30 ]
+      - text: 2026-12-01
+        textmate: { scope: string.quoted.single.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 30, 40 ]
+      - text: "'"
+        textmate: { scope: punctuation.definition.string.end.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, string.quoted.single.sql ] }
+        span: [ 40, 41 ]
+      - text: ),
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 41, 43 ]
+  - lineNumber: 305
+    sourceText: '       (103, 2,  75.25, NULL);'
+    segments:
+      - text: '       ('
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 8 ]
+      - text: '103'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 8, 11 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 11, 13 ]
+      - text: '2'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 13, 14 ]
+      - text: ',  '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 14, 17 ]
+      - text: '75'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 17, 19 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 19, 20 ]
+      - text: '25'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 20, 22 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 22, 24 ]
+      - text: 'NULL'
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 28 ]
+      - text: );
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 28, 30 ]
+  - lineNumber: 306
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 308
+    sourceText: '```sql'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: sql
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 6 ]
+  - lineNumber: 309
+    sourceText: -- Show customers with more than 100 outstanding.
+    segments:
+      - text: --
+        textmate: { scope: punctuation.definition.comment.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql, comment.line.double-dash.sql ] }
+        span: [ 0, 2 ]
+      - text: ' Show customers with more than 100 outstanding.'
+        textmate: { scope: comment.line.double-dash.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 2, 49 ]
+  - lineNumber: 310
+    sourceText: SELECT c.full_name, COUNT(*) AS invoice_count, SUM(i.amount) AS balance
+    segments:
+      - text: SELECT
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 6 ]
+      - text: c
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 7, 8 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 8, 9 ]
+      - text: full_name
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 9, 18 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 18, 20 ]
+      - text: COUNT
+        textmate: { scope: support.function.aggregate.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 20, 25 ]
+      - text: (
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 25, 26 ]
+      - text: '*'
+        textmate: { scope: keyword.operator.star.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 26, 27 ]
+      - text: ') '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 27, 29 ]
+      - text: AS
+        textmate: { scope: keyword.other.alias.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 29, 31 ]
+      - text: ' invoice_count, '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 31, 47 ]
+      - text: SUM
+        textmate: { scope: support.function.aggregate.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 47, 50 ]
+      - text: (
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 50, 51 ]
+      - text: i
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 51, 52 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 52, 53 ]
+      - text: amount
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 53, 59 ]
+      - text: ') '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 59, 61 ]
+      - text: AS
+        textmate: { scope: keyword.other.alias.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 61, 63 ]
+      - text: ' balance'
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 63, 71 ]
+  - lineNumber: 311
+    sourceText: FROM customers AS c
+    segments:
+      - text: FROM
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 4 ]
+      - text: ' customers '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 4, 15 ]
+      - text: AS
+        textmate: { scope: keyword.other.alias.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 15, 17 ]
+      - text: ' c'
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 17, 19 ]
+  - lineNumber: 312
+    sourceText: JOIN invoices AS i ON i.customer_id = c.customer_id
+    segments:
+      - text: JOIN
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 4 ]
+      - text: ' invoices '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 4, 14 ]
+      - text: AS
+        textmate: { scope: keyword.other.alias.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 14, 16 ]
+      - text: ' i '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 16, 19 ]
+      - text: ON
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 19, 21 ]
+      - text: i
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 22, 23 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 23, 24 ]
+      - text: customer_id
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 35 ]
+      - text: =
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 36, 37 ]
+      - text: c
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 38, 39 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 39, 40 ]
+      - text: customer_id
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 40, 51 ]
+  - lineNumber: 313
+    sourceText: WHERE i.paid_on IS NULL
+    segments:
+      - text: WHERE
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 5 ]
+      - text: i
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 6, 7 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 7, 8 ]
+      - text: paid_on
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 8, 15 ]
+      - text: IS
+        textmate: { scope: keyword.other.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 16, 18 ]
+      - text: 'NULL'
+        textmate: { scope: keyword.other.DDL.create.II.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 19, 23 ]
+  - lineNumber: 314
+    sourceText: GROUP BY c.customer_id, c.full_name
+    segments:
+      - text: GROUP BY
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 8 ]
+      - text: c
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 9, 10 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 10, 11 ]
+      - text: customer_id
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 11, 22 ]
+      - text: ', '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 22, 24 ]
+      - text: c
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 24, 25 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 25, 26 ]
+      - text: full_name
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 26, 35 ]
+  - lineNumber: 315
+    sourceText: HAVING SUM(i.amount) > 100
+    segments:
+      - text: HAVING
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 6 ]
+      - text: SUM
+        textmate: { scope: support.function.aggregate.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 7, 10 ]
+      - text: (
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 10, 11 ]
+      - text: i
+        textmate: { scope: constant.other.database-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 11, 12 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 12, 13 ]
+      - text: amount
+        textmate: { scope: constant.other.table-name.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 13, 19 ]
+      - text: ') '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 19, 21 ]
+      - text: '>'
+        textmate: { scope: keyword.operator.comparison.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 21, 22 ]
+      - text: '100'
+        textmate: { scope: constant.numeric.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 23, 26 ]
+  - lineNumber: 316
+    sourceText: ORDER BY balance DESC;
+    segments:
+      - text: ORDER BY
+        textmate: { scope: keyword.other.DML.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 0, 8 ]
+      - text: ' balance '
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 8, 17 ]
+      - text: DESC
+        textmate: { scope: keyword.other.order.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.sql ] }
+        span: [ 17, 21 ]
+      - text: ;
+        textmate: { scope: meta.embedded.block.sql, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 21, 22 ]
+  - lineNumber: 317
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 319
+    sourceText: '## PostgreSQL highlighting'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: PostgreSQL highlighting
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 26 ]
+  - lineNumber: 321
+    sourceText: The Markdown preview highlights `pgsql` fences. The built-in Markdown editor leaves their contents as plain text.
+    segments:
+      - text: 'The Markdown preview highlights '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 32 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 32, 33 ]
+      - text: pgsql
+        textmate: { scope: markup.inline.raw.string.markdown, rest: [ text.html.markdown, meta.paragraph.markdown ] }
+        span: [ 33, 38 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 38, 39 ]
+      - text: ' fences. The built-in Markdown editor leaves their contents as plain text.'
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 39, 113 ]
+  - lineNumber: 323
+    sourceText: '```pgsql'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: pgsql
+        textmate: { scope: fenced_code.block.language, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 8 ]
+  - lineNumber: 324
+    sourceText: CREATE TABLE orders (
+    segments:
+      - text: CREATE TABLE orders (
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 21 ]
+  - lineNumber: 325
+    sourceText: '    order_id      text PRIMARY KEY,'
+    segments:
+      - text: '    order_id      text PRIMARY KEY,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 35 ]
+  - lineNumber: 326
+    sourceText: '    status        text NOT NULL,'
+    segments:
+      - text: '    status        text NOT NULL,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 32 ]
+  - lineNumber: 327
+    sourceText: '    version       bigint NOT NULL,'
+    segments:
+      - text: '    version       bigint NOT NULL,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 34 ]
+  - lineNumber: 328
+    sourceText: '    last_key      text,'
+    segments:
+      - text: '    last_key      text,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 23 ]
+  - lineNumber: 329
+    sourceText: '    last_hash     text,'
+    segments:
+      - text: '    last_hash     text,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 23 ]
+  - lineNumber: 330
+    sourceText: '    event_id      text,'
+    segments:
+      - text: '    event_id      text,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 23 ]
+  - lineNumber: 331
+    sourceText: '    event_payload jsonb,'
+    segments:
+      - text: '    event_payload jsonb,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 24 ]
+  - lineNumber: 332
+    sourceText: '    event_pending boolean NOT NULL DEFAULT false,'
+    segments:
+      - text: '    event_pending boolean NOT NULL DEFAULT false,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 49 ]
+  - lineNumber: 333
+    sourceText: '    relay_bucket  int NOT NULL'
+    segments:
+      - text: '    relay_bucket  int NOT NULL'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 30 ]
+  - lineNumber: 334
+    sourceText: );
+    segments:
+      - text: );
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 2 ]
+  - lineNumber: 336
+    sourceText: CREATE INDEX orders_event_pending ON orders (relay_bucket, order_id)
+    segments:
+      - text: CREATE INDEX orders_event_pending ON orders (relay_bucket, order_id)
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 68 ]
+  - lineNumber: 337
+    sourceText: WHERE event_pending;
+    segments:
+      - text: WHERE event_pending;
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 20 ]
+  - lineNumber: 338
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 340
+    sourceText: '```pgsql'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: pgsql
+        textmate: { scope: fenced_code.block.language, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 8 ]
+  - lineNumber: 341
+    sourceText: BEGIN;
+    segments:
+      - text: BEGIN;
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 6 ]
+  - lineNumber: 342
+    sourceText: -- Lock the order before recording the event.
+    segments:
+      - text: -- Lock the order before recording the event.
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 45 ]
+  - lineNumber: 343
+    sourceText: SELECT status, version, last_key, last_hash
+    segments:
+      - text: SELECT status, version, last_key, last_hash
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 43 ]
+  - lineNumber: 344
+    sourceText: FROM orders WHERE order_id = :order FOR UPDATE;
+    segments:
+      - text: FROM orders WHERE order_id = :order FOR UPDATE;
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 47 ]
+  - lineNumber: 346
+    sourceText: UPDATE orders SET
+    segments:
+      - text: UPDATE orders SET
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 17 ]
+  - lineNumber: 347
+    sourceText: "    status = 'CONFIRMED', version = version + 1,"
+    segments:
+      - text: "    status = 'CONFIRMED', version = version + 1,"
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 48 ]
+  - lineNumber: 348
+    sourceText: '    last_key = :key, last_hash = :hash,'
+    segments:
+      - text: '    last_key = :key, last_hash = :hash,'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 39 ]
+  - lineNumber: 349
+    sourceText: "    event_id = 'order:' || order_id || ':v' || (version + 1),"
+    segments:
+      - text: "    event_id = 'order:' || order_id || ':v' || (version + 1),"
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 61 ]
+  - lineNumber: 350
+    sourceText: '    event_payload = :payload, event_pending = true'
+    segments:
+      - text: '    event_payload = :payload, event_pending = true'
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 50 ]
+  - lineNumber: 351
+    sourceText: WHERE order_id = :order;
+    segments:
+      - text: WHERE order_id = :order;
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 24 ]
+  - lineNumber: 352
+    sourceText: COMMIT;
+    segments:
+      - text: COMMIT;
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 7 ]
+  - lineNumber: 354
+    sourceText: -- Fetch the next batch for this relay.
+    segments:
+      - text: -- Fetch the next batch for this relay.
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 39 ]
+  - lineNumber: 355
+    sourceText: SELECT order_id, event_id, event_payload FROM orders
+    segments:
+      - text: SELECT order_id, event_id, event_payload FROM orders
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 52 ]
+  - lineNumber: 356
+    sourceText: WHERE event_pending AND relay_bucket = :bucket
+    segments:
+      - text: WHERE event_pending AND relay_bucket = :bucket
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 46 ]
+  - lineNumber: 357
+    sourceText: ORDER BY order_id LIMIT 10;
+    segments:
+      - text: ORDER BY order_id LIMIT 10;
+        textmate: { scope: markup.fenced_code.block.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 27 ]
+  - lineNumber: 358
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 360
+    sourceText: '## Mermaid sequence diagram'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Mermaid sequence diagram
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 27 ]
+  - lineNumber: 362
+    sourceText: '```mermaid'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: mermaid
+        textmate: { scope: fenced_code.block.language, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 10 ]
+  - lineNumber: 363
+    sourceText: ---
+    segments:
+      - text: ---
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 364
+    sourceText: 'config:'
+    segments:
+      - text: 'config:'
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 7 ]
+  - lineNumber: 365
+    sourceText: '  look: classic'
+    segments:
+      - text: '  look: classic'
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 15 ]
+  - lineNumber: 366
+    sourceText: '  layout: dagre'
+    segments:
+      - text: '  layout: dagre'
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 15 ]
+  - lineNumber: 367
+    sourceText: ---
+    segments:
+      - text: ---
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 368
+    sourceText: sequenceDiagram
+    segments:
+      - text: sequenceDiagram
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 0, 15 ]
+  - lineNumber: 369
+    sourceText: '    accTitle: A production flag change'
+    segments:
+      - text: '    acc'
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 7 ]
+      - text: Title
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 7, 12 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 13 ]
+      - text: A production flag change
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 38 ]
+  - lineNumber: 370
+    sourceText: '    accDescr: An engineer proposes a change and a second engineer approves it.'
+    segments:
+      - text: '    accDescr: An engineer proposes a change'
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 43 ]
+      - text: and
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 44, 47 ]
+      - text: a second engineer approves it.
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 48, 78 ]
+  - lineNumber: 371
+    sourceText: '    autonumber'
+    segments:
+      - text: autonumber
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 14 ]
+  - lineNumber: 372
+    sourceText: '    participant E as Engineer'
+    segments:
+      - text: participant
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 15 ]
+      - text: E
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: as
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 20 ]
+      - text: Engineer
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 21, 29 ]
+  - lineNumber: 373
+    sourceText: '    participant A as Approver'
+    segments:
+      - text: participant
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 15 ]
+      - text: A
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: as
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 20 ]
+      - text: Approver
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 21, 29 ]
+  - lineNumber: 374
+    sourceText: '    participant API as Flag API'
+    segments:
+      - text: participant
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 15 ]
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 19 ]
+      - text: as
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 20, 22 ]
+      - text: Flag API
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 23, 31 ]
+  - lineNumber: 375
+    sourceText: '    participant DB as Database'
+    segments:
+      - text: participant
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 15 ]
+      - text: DB
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 18 ]
+      - text: as
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 19, 21 ]
+      - text: Database
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 30 ]
+  - lineNumber: 377
+    sourceText: '    %% Save the proposal before asking for approval.'
+    segments:
+      - text: '%% Save the proposal before asking for approval.'
+        textmate: { scope: comment, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 52 ]
+  - lineNumber: 378
+    sourceText: '    E->>API: Propose a flag change'
+    segments:
+      - text: E
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 5 ]
+      - text: ->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 5, 8 ]
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 11 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 12 ]
+      - text: Propose a flag change
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 13, 34 ]
+  - lineNumber: 379
+    sourceText: '    API->>DB: Store the proposal'
+    segments:
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 7 ]
+      - text: ->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 7, 10 ]
+      - text: DB
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 12 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 13 ]
+      - text: Store the proposal
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 32 ]
+  - lineNumber: 380
+    sourceText: '    API-->>E: Change ID'
+    segments:
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 7 ]
+      - text: -->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 7, 11 ]
+      - text: E
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 12 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 13 ]
+      - text: Change ID
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 23 ]
+  - lineNumber: 381
+    sourceText: '    A->>API: Approve the change'
+    segments:
+      - text: A
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 5 ]
+      - text: ->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 5, 8 ]
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 11 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 12 ]
+      - text: Approve the change
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 13, 31 ]
+  - lineNumber: 382
+    sourceText: '    API->>DB: Check the version and apply the change'
+    segments:
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 7 ]
+      - text: ->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 7, 10 ]
+      - text: DB
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 12 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 13 ]
+      - text: Check the version and apply the change
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 52 ]
+  - lineNumber: 383
+    sourceText: '    alt Committed'
+    segments:
+      - text: alt
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 7 ]
+      - text: Committed
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 17 ]
+  - lineNumber: 384
+    sourceText: '        DB-->>API: New version'
+    segments:
+      - text: DB
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 10 ]
+      - text: -->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 14 ]
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 17 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: New version
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 19, 30 ]
+  - lineNumber: 385
+    sourceText: '        API-->>A: Change accepted'
+    segments:
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 11 ]
+      - text: -->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 15 ]
+      - text: A
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 16 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: Change accepted
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 33 ]
+  - lineNumber: 386
+    sourceText: '        Note over API,DB: Publish the new version'
+    segments:
+      - text: Note
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 12 ]
+      - text: over
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 13, 17 ]
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 21 ]
+      - text: ','
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 21, 22 ]
+      - text: DB
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 24 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 25 ]
+      - text: Publish the new version
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 26, 49 ]
+  - lineNumber: 387
+    sourceText: '    else Version conflict'
+    segments:
+      - text: else
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 8 ]
+      - text: Version conflict
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 9, 25 ]
+  - lineNumber: 388
+    sourceText: '        API-->>A: Request a new proposal'
+    segments:
+      - text: API
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 11 ]
+      - text: -->>
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 15 ]
+      - text: A
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 16 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: Request a new proposal
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 40 ]
+  - lineNumber: 389
+    sourceText: '    end'
+    segments:
+      - text: end
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 7 ]
+  - lineNumber: 390
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 392
+    sourceText: '## Mermaid architecture diagram'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Mermaid architecture diagram
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 31 ]
+  - lineNumber: 394
+    sourceText: '```mermaid'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: mermaid
+        textmate: { scope: fenced_code.block.language, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 10 ]
+  - lineNumber: 395
+    sourceText: architecture-beta
+    segments:
+      - text: architecture-beta
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 0, 17 ]
+  - lineNumber: 396
+    sourceText: '    group flags(cloud)[Feature flags]'
+    segments:
+      - text: group
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 9 ]
+      - text: flags
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 15 ]
+      - text: (
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 16 ]
+      - text: cloud
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 21 ]
+      - text: )
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 21, 22 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 23 ]
+      - text: Feature flags
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 23, 36 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 36, 37 ]
+  - lineNumber: 397
+    sourceText: '    service admin(internet)[Admin console]'
+    segments:
+      - text: service
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: admin
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 17 ]
+      - text: (
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: internet
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 26 ]
+      - text: )
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 26, 27 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 27, 28 ]
+      - text: Admin console
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 28, 41 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 41, 42 ]
+  - lineNumber: 398
+    sourceText: '    service api(server)[Flag API] in flags'
+    segments:
+      - text: service
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: api
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 15 ]
+      - text: (
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 16 ]
+      - text: server
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 22 ]
+      - text: )
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 23 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 23, 24 ]
+      - text: Flag API
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 32 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 32, 33 ]
+      - text: in
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 34, 36 ]
+      - text: flags
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 37, 42 ]
+  - lineNumber: 399
+    sourceText: '    service db(database)[Flag store] in flags'
+    segments:
+      - text: service
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: db
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 14 ]
+      - text: (
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 15 ]
+      - text: database
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 23 ]
+      - text: )
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 23, 24 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 25 ]
+      - text: Flag store
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 25, 35 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 35, 36 ]
+      - text: in
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 37, 39 ]
+      - text: flags
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 40, 45 ]
+  - lineNumber: 400
+    sourceText: '    service relay(server)[Event relay] in flags'
+    segments:
+      - text: service
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: relay
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 17 ]
+      - text: (
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: server
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 24 ]
+      - text: )
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 25 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 25, 26 ]
+      - text: Event relay
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 26, 37 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 37, 38 ]
+      - text: in
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 39, 41 ]
+      - text: flags
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 42, 47 ]
+  - lineNumber: 401
+    sourceText: '    service cache(disk)[Flag cache] in flags'
+    segments:
+      - text: service
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: cache
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 17 ]
+      - text: (
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: disk
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 22 ]
+      - text: )
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 23 ]
+      - text: '['
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 23, 24 ]
+      - text: Flag cache
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 34 ]
+      - text: ']'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 34, 35 ]
+      - text: in
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 36, 38 ]
+      - text: flags
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 39, 44 ]
+  - lineNumber: 403
+    sourceText: '    %% The relay publishes committed changes to the cache.'
+    segments:
+      - text: '%% The relay publishes committed changes to the cache.'
+        textmate: { scope: comment, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 58 ]
+  - lineNumber: 404
+    sourceText: '    admin:R --> L:api{group}'
+    segments:
+      - text: admin
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 9 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 9, 10 ]
+      - text: R
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 11 ]
+      - text: -->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 15 ]
+      - text: L
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: api
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 21 ]
+      - text: '{'
+        textmate: { scope: punctuation.definition.typeparameters.begin.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 21, 22 ]
+      - text: group
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 27 ]
+      - text: '}'
+        textmate: { scope: punctuation.definition.typeparameters.end.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 27, 28 ]
+  - lineNumber: 405
+    sourceText: '    api:R --> L:db'
+    segments:
+      - text: api
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 7 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 7, 8 ]
+      - text: R
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 8, 9 ]
+      - text: -->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 13 ]
+      - text: L
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 15 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 16 ]
+      - text: db
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 18 ]
+  - lineNumber: 406
+    sourceText: '    db:B --> T:relay'
+    segments:
+      - text: db
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 6 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 6, 7 ]
+      - text: B
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 7, 8 ]
+      - text: -->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 9, 12 ]
+      - text: T
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 13, 14 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 15 ]
+      - text: relay
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 20 ]
+  - lineNumber: 407
+    sourceText: '    relay:L --> R:cache'
+    segments:
+      - text: relay
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 9 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 9, 10 ]
+      - text: L
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 11 ]
+      - text: -->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 12, 15 ]
+      - text: R
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: ':'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: cache
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 23 ]
+  - lineNumber: 408
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 410
+    sourceText: '## Mermaid flowchart'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Mermaid flowchart
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 20 ]
+  - lineNumber: 412
+    sourceText: '```mermaid'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: mermaid
+        textmate: { scope: fenced_code.block.language, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 10 ]
+  - lineNumber: 413
+    sourceText: flowchart TD
+    segments:
+      - text: flowchart
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 0, 9 ]
+      - text: TD
+        textmate: { scope: entity.name.function.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 12 ]
+  - lineNumber: 414
+    sourceText: '    accTitle: Approving a flag change'
+    segments:
+      - text: accTitle
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 12 ]
+      - text: ': '
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 12, 14 ]
+      - text: 'Approving '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 24 ]
+      - text: 'a '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 26 ]
+      - text: 'flag '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 26, 31 ]
+      - text: change
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 31, 37 ]
+  - lineNumber: 415
+    sourceText: '    accDescr: A second engineer reviews the proposal. A stale version requires a new proposal.'
+    segments:
+      - text: accDescr
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 12 ]
+      - text: ': '
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 12, 14 ]
+      - text: 'A '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 16 ]
+      - text: 'second '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 23 ]
+      - text: 'engineer '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 23, 32 ]
+      - text: 'reviews '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 32, 40 ]
+      - text: 'the '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 40, 44 ]
+      - text: proposal
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 44, 52 ]
+      - text: '. '
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 52, 54 ]
+      - text: 'A '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 54, 56 ]
+      - text: 'stale '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 56, 62 ]
+      - text: 'version '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 62, 70 ]
+      - text: 'requires '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 70, 79 ]
+      - text: 'a '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 79, 81 ]
+      - text: 'new '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 81, 85 ]
+      - text: proposal
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 85, 93 ]
+      - text: .
+        textmate: { scope: meta.embedded.block.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 93, 94 ]
+  - lineNumber: 417
+    sourceText: '    propose([Propose a change]) --> review{Approved?}'
+    segments:
+      - text: propose
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: ([
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 13 ]
+      - text: Propose a change
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 13, 29 ]
+      - text: '])'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 29, 31 ]
+      - text: -->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 32, 35 ]
+      - text: review
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 36, 42 ]
+      - text: '{'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 42, 43 ]
+      - text: Approved?
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 43, 52 ]
+      - text: '}'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 52, 53 ]
+  - lineNumber: 418
+    sourceText: '    review -->|No| rejected([Keep the current flag])'
+    segments:
+      - text: 'review '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: -->|
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 15 ]
+      - text: No
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 17 ]
+      - text: '|'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: rejected
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 19, 27 ]
+      - text: ([
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 27, 29 ]
+      - text: Keep the current flag
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 29, 50 ]
+      - text: '])'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 50, 52 ]
+  - lineNumber: 419
+    sourceText: '    review -->|Yes| check{Version still current?}'
+    segments:
+      - text: 'review '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: -->|
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 15 ]
+      - text: Yes
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 18 ]
+      - text: '|'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 19 ]
+      - text: check
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 20, 25 ]
+      - text: '{'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 25, 26 ]
+      - text: Version still current?
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 26, 48 ]
+      - text: '}'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 48, 49 ]
+  - lineNumber: 420
+    sourceText: '    check -->|No| reload[Reload the latest version]'
+    segments:
+      - text: 'check '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 10 ]
+      - text: -->|
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 14 ]
+      - text: No
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 16 ]
+      - text: '|'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 17 ]
+      - text: reload
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 18, 24 ]
+      - text: '['
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 25 ]
+      - text: Reload the latest version
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 25, 50 ]
+      - text: ']'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 50, 51 ]
+  - lineNumber: 421
+    sourceText: '    reload -.-> propose'
+    segments:
+      - text: 'reload '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: -.->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 15 ]
+      - text: propose
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 16, 23 ]
+  - lineNumber: 422
+    sourceText: '    check -->|Yes| commit[Save the flag and event]'
+    segments:
+      - text: 'check '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 10 ]
+      - text: -->|
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 10, 14 ]
+      - text: Yes
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 14, 17 ]
+      - text: '|'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 17, 18 ]
+      - text: commit
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 19, 25 ]
+      - text: '['
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 25, 26 ]
+      - text: Save the flag and event
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 26, 49 ]
+      - text: ']'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 49, 50 ]
+  - lineNumber: 423
+    sourceText: '    commit --> publish([Publish the new version])'
+    segments:
+      - text: 'commit '
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 4, 11 ]
+      - text: -->
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 11, 14 ]
+      - text: publish
+        textmate: { scope: variable, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 15, 22 ]
+      - text: ([
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 22, 24 ]
+      - text: Publish the new version
+        textmate: { scope: string, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 24, 47 ]
+      - text: '])'
+        textmate: { scope: keyword.control.mermaid, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.mermaid ] }
+        span: [ 47, 49 ]
+  - lineNumber: 424
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 426
+    sourceText: '## Wide code block'
+    segments:
+      - text: '##'
+        textmate: { scope: punctuation.definition.heading.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 0, 2 ]
+      - text: Wide code block
+        textmate: { scope: entity.name.section.markdown, rest: [ text.html.markdown, markup.heading.markdown, heading.2.markdown ] }
+        span: [ 3, 18 ]
+  - lineNumber: 428
+    sourceText: '```typescript'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+      - text: typescript
+        textmate: { scope: fenced_code.block.language.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 3, 13 ]
+  - lineNumber: 429
+    sourceText: const reportUrl = "https://reports.example.com/v1/deployments/export?environment=production&regions=eu-central-1,eu-west-1,us-east-1,us-west-2,ap-southeast-1&services=orders,payments,shipping,notifications,inventory&fields=environment,service,deploymentRegion,tenantIdentifier,version,healthCheckUrl,workerCount,timeoutMs,retryPolicy,logLevel,buildArtifact,lastVerified,status&sort=deploymentRegion,service,tenantIdentifier&includeArchived=false&timezone=Europe%2FBerlin&format=csv&filename=deployment-summary.csv";
+    segments:
+      - text: const
+        textmate: { scope: storage.type.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript, meta.var.expr.ts ] }
+        span: [ 0, 5 ]
+      - text: reportUrl
+        textmate: { scope: variable.other.constant.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript, meta.var.expr.ts, meta.var-single-variable.expr.ts, meta.definition.variable.ts ] }
+        span: [ 6, 15 ]
+      - text: =
+        textmate: { scope: keyword.operator.assignment.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript, meta.var.expr.ts ] }
+        span: [ 16, 17 ]
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.begin.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript, meta.var.expr.ts, string.quoted.double.ts ] }
+        span: [ 18, 19 ]
+      - text: https://reports.example.com/v1/deployments/export?environment=production&regions=eu-central-1,eu-west-1,us-east-1,us-west-2,ap-southeast-1&services=orders,payments,shipping,notifications,inventory&fields=environment,service,deploymentRegion,tenantIdentifier,version,healthCheckUrl,workerCount,timeoutMs,retryPolicy,logLevel,buildArtifact,lastVerified,status&sort=deploymentRegion,service,tenantIdentifier&includeArchived=false&timezone=Europe%2FBerlin&format=csv&filename=deployment-summary.csv
+        textmate: { scope: string.quoted.double.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript, meta.var.expr.ts ] }
+        span: [ 19, 513 ]
+      - text: '"'
+        textmate: { scope: punctuation.definition.string.end.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript, meta.var.expr.ts, string.quoted.double.ts ] }
+        span: [ 513, 514 ]
+      - text: ;
+        textmate: { scope: punctuation.terminator.statement.ts, rest: [ text.html.markdown, markup.fenced_code.block.markdown, meta.embedded.block.typescript ] }
+        span: [ 514, 515 ]
+  - lineNumber: 430
+    sourceText: '```'
+    segments:
+      - text: '```'
+        textmate: { scope: punctuation.definition.markdown, rest: [ text.html.markdown, markup.fenced_code.block.markdown ] }
+        span: [ 0, 3 ]
+  - lineNumber: 432
+    sourceText: The URL should wrap or scroll inside the code block. Its last segment is `deployment-summary.csv`. This paragraph should stay in place.
+    segments:
+      - text: 'The URL should wrap or scroll inside the code block. Its last segment is '
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 0, 73 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 73, 74 ]
+      - text: deployment-summary.csv
+        textmate: { scope: markup.inline.raw.string.markdown, rest: [ text.html.markdown, meta.paragraph.markdown ] }
+        span: [ 74, 96 ]
+      - text: '`'
+        textmate: { scope: punctuation.definition.raw.markdown, rest: [ text.html.markdown, meta.paragraph.markdown, markup.inline.raw.string.markdown ] }
+        span: [ 96, 97 ]
+      - text: . This paragraph should stay in place.
+        textmate: { scope: meta.paragraph.markdown, rest: [ text.html.markdown ] }
+        span: [ 97, 135 ]

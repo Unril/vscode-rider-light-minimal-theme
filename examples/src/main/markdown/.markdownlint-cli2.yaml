@@ -1,0 +1,6 @@
+overrides:
+  # The layout sample tests wide markers and lists starting above one.
+  - filter: ["layout.md"]
+    config:
+      MD029: false
+    combine: merge

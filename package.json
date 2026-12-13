@@ -2,7 +2,7 @@
   "name": "vscode-rider-light-minimal-theme",
   "displayName": "Rider Light Minimal",
   "description": "Light and dark color themes for VS Code. Consistent syntax highlighting across languages with a themed markdown preview style. Inspired by JetBrains Rider.",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "publisher": "NikolaiFedorov",
   "repository": {
     "type": "git",
@@ -68,6 +68,7 @@
       "properties": {
         "rider-light-minimal.markdownPreview.enabled": {
           "type": "boolean",
+          "scope": "window",
           "default": true,
           "description": "Apply Rider Light Minimal styling to the Markdown preview. Disable to use the default VS Code preview style."
         }
