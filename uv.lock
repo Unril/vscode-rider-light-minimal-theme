@@ -455,14 +455,14 @@ wheels = [
 
 [[package]]
 name = "types-tinycss2"
-version = "1.5.1.20261122"
+version = "1.5.1.20261220"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "types-webencodings" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/19/a9/20bee12423be18b0b2f05c075b147e574057c41d070e16e970ef0ca1dc27/types_tinycss2-1.5.1.20261122.tar.gz", hash = "sha256:f9353077443ba13c5a37e9fa86164d8712e0296fb2aed6dce7b146070a06f455", size = 9769, upload-time = "2026-11-22T09:01:02.737Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/87/c5ff4710df7581f29de25210d921114c44655624b711c943cff22edfc83a/types_tinycss2-1.5.1.20261220.tar.gz", hash = "sha256:f14800f4a649ab28f49be6ba7f5f661dd304aa91e139342d158b2d556a30f7bc", size = 9993, upload-time = "2026-12-20T07:18:27.846Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/99/0f/d514e9c2574cf71651895add9fa66209a6dce8f0b3ef93c8b980104c9878/types_tinycss2-1.5.1.20261122-py3-none-any.whl", hash = "sha256:dfa48ecb45f410648e067b19036874241b05afc789c0a3452841c5f54e929010", size = 11493, upload-time = "2026-11-22T09:01:02.009Z" },
+    { url = "https://files.pythonhosted.org/packages/02/f0/0c038303a6ba4a639e63aa83e7ce9bd9ceb5252e99cc9454ea0a15f97fdd/types_tinycss2-1.5.1.20261220-py3-none-any.whl", hash = "sha256:3afcbcf80c0a1ad0ee4a3161a4d445cc3ceb8f4a12dbcb518d85f0258c7e863b", size = 11395, upload-time = "2026-12-20T07:18:26.939Z" },
 ]
 
 [[package]]
